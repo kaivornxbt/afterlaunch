@@ -100,8 +100,76 @@
   .warn { margin-top: 28px; padding: 16px 18px; border-left: 3px solid var(--amber); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 14px; line-height: 1.55; color: var(--body); }
   footer { margin: 80px 0 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--mute); }
   .err { font-family: var(--mono); color: var(--red); margin: 40px 0; }
+
+  /* sticky glass header, nav pills that follow the scroll */
+  header { position: sticky; top: 0; z-index: 20; margin: 0 -24px; padding: 14px 24px; background: rgba(216,217,215,.62); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transition: box-shadow .3s; }
+  header.scrolled { box-shadow: 0 10px 30px -18px rgba(0,0,0,.35); }
+  header nav { gap: 4px; }
+  header nav a { padding: 6px 11px; border-radius: 99px; transition: background .25s, color .25s; }
+  header nav a:hover { text-decoration: none; background: rgba(255,255,255,.55); }
+  header nav a.on { background: var(--ink); color: var(--paper); }
+
+  /* hero intro */
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  h1 { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; } h1 span { display: inline-block; animation: rise .9s .12s cubic-bezier(.2,.7,.2,1) both; }
+  .lede { animation: rise .9s .25s cubic-bezier(.2,.7,.2,1) both; }
+  /* scroll reveal */
+  .rv { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+  .stage .bar { background: none !important; }
+  .stage .bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform-origin: left center; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--d, 0s) + .15s); }
+  .stage.s2 .bar::before { background: #4b4b49; } .stage.s3 .bar::before { background: #7a7a77; } .stage.s4 .bar::before { background: var(--green); }
+  .stage .bar span { opacity: 0; transition: opacity .5s ease; transition-delay: calc(var(--d, 0s) + .8s); }
+  .stage.in .bar::before { transform: scaleX(1); } .stage.in .bar span { opacity: 1; }
+  .meter i { transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.16,1,.3,1) calc(var(--d, 0s) + .2s); }
+  .check.in .meter i { transform: scaleX(1); }
+  .stat, .check, .card, .spark { transition-property: opacity, transform, box-shadow, border-color; }
+  .stat.in:hover, .check.in:hover, .card.in:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -22px rgba(0,0,0,.45); border-color: #b3b4b1; }
+  .check { cursor: pointer; }
+  #tb tr[data-k] { cursor: pointer; transition: background .2s; }
+  #tb tr[data-k]:hover { background: rgba(255,255,255,.5); }
+
+  /* popups */
+  .pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; visibility: hidden; }
+  .pop.open { visibility: visible; }
+  .pop .veil { position: absolute; inset: 0; background: rgba(18,18,18,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+  .pop.open .veil { opacity: 1; }
+  .pop .box { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px 26px 22px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.5); opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .25s, transform .45s cubic-bezier(.2,1.25,.4,1); }
+  .pop.open .box { opacity: 1; transform: none; }
+  .pop .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink); }
+  .pop .x:hover { background: var(--ink); color: var(--paper); }
+  .pop h3 { margin: 0 40px 4px 0; font-size: 26px; letter-spacing: -.02em; }
+  .pop .meta { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-bottom: 18px; }
+  .pop .verdict { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 99px; margin-bottom: 16px; background: rgba(220,38,38,.12); color: var(--red); }
+  .pop .verdict.ok { background: rgba(22,163,74,.14); color: var(--green); }
+  .pop .verdict.bc { background: var(--bg); color: var(--mute); }
+  .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .kv div { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  .kv b { display: block; font-family: var(--mono); font-size: 15px; white-space: nowrap; }
+  .kv span { font-size: 11px; color: var(--mute); }
+  .clist { display: grid; gap: 6px; margin-bottom: 18px; }
+  .clist div { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+  .clist i { flex: none; width: 18px; height: 18px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 11px; color: #fff; background: var(--green); }
+  .clist i.x { background: var(--red); }
+  .clist small { color: var(--mute); font-size: 12px; }
+  .pop .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pop .links a, .pop .links button { font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; cursor: pointer; color: var(--ink); }
+  .pop .links a:hover, .pop .links button:hover { background: var(--ink); color: var(--paper); }
+  .pop p { font-size: 15px; line-height: 1.55; color: var(--body); margin: 0 0 14px; }
+  .bignum { font-family: var(--mono); font-size: 44px; font-weight: 700; letter-spacing: -.04em; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .stage .bar::before, .stage .bar span, .meter i, .pop .box, .pop .veil, h1, h1 span, .lede { animation: none !important; transition: none !important; opacity: 1; transform: none !important; }
+  }
+  @media (max-width: 1100px) {
+    .stage { padding-bottom: 30px; } .stage .bar { height: 40px; }
+    .stage .bar span { left: 0; top: calc(100% + 7px); transform: none; font-size: 13px; }
+  }
   @media (max-width: 760px) {
-    header nav { display: none; }
+    header { flex-wrap: wrap; row-gap: 8px; }
+    header nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; font-size: 13px; }
+    header nav::-webkit-scrollbar { display: none; }
+    header nav a { white-space: nowrap; }
+    .kv { grid-template-columns: 1fr 1fr; }
     .stage { grid-template-columns: 1fr; gap: 6px; } .stage .n { text-align: left; }
     .stage { padding-bottom: 34px; } .stage .bar { height: 16px; border-radius: 6px; }
     .stage .bar span { left: 0; top: calc(100% + 8px); transform: none; width: 80vw; white-space: normal; font-size: 13px; }
@@ -218,7 +286,7 @@ function anchors(log) {
 
 function rows(list, d) {
   if (!list.length) return `<tr><td colspan="10" style="text-align:left;color:var(--mute)">No tokens match.</td></tr>`;
-  return list.map(t => `<tr>
+  return list.map(t => `<tr data-k="${t._k}">
     <td><span class="sym">${esc(t.symbol || t.name)}</span>${t.pool_type === "bonding_curve" ? `<span class="tag">bonding curve</span>` : ""}${(t.risky_extensions || []).map(x => `<span class="tag warn">${esc(x)}</span>`).join("")}
       <span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a></span></td>
     <td>${t.age_h ?? "–"}h</td>
@@ -231,6 +299,150 @@ function rows(list, d) {
     <td>${t.gt_score ?? "–"}</td>
     <td><span class="dots">${d.checks.map(c => `<i class="${t.checks[c.id] ? "" : "x"}" title="${esc(c.label)}"></i>`).join("")}</span></td>
   </tr>`).join("");
+}
+
+const RULES = {
+  mint_revoked: ["Mint authority revoked", "Nobody can print more of this token. Read straight from the mint account on Solana: the mint authority field must be empty."],
+  freeze_revoked: ["Freeze authority revoked", "Nobody can freeze holders' token accounts, which is how many honeypots stop people from selling. Read from Solana RPC."],
+  holders: ["100+ holders", "At least 100 wallets hold the token, per Coingecko token info. Most day-one survivors have only a handful."],
+  top10: ["Top 10 own 3% to 50%", "Above 50% means a few wallets can dump on everyone. Below 3% usually means holder counts padded with dust airdrops."],
+  buyers: ["50+ unique buyers in 24h", "Real demand from distinct wallets, not one wallet looping trades."],
+  sellers: ["Sellers can sell", "At least 10 unique sellers and at least 10% of the buyer count. Buys with no sells is the classic sign that selling is blocked."],
+  turnover: ["Liquidity actually trades", "24h volume is at least 5% of pool liquidity. A big pool nobody trades is often parked liquidity for show."],
+  token2022: ["No risky Token-2022 extensions", "No transfer fee, transfer hook, permanent delegate, default-frozen accounts, non-transferable flag, pausable or mint close authority. Each lets someone tax, block, seize or run code on transfers."],
+};
+
+function popup() {
+  let el = document.getElementById("pop");
+  if (el) return el;
+  el = document.createElement("div");
+  el.id = "pop"; el.className = "pop";
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="veil"></div><div class="box"><button class="x" aria-label="Close">×</button><div class="body"></div></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.classList.remove("open"); document.body.style.overflow = ""; };
+  el.querySelector(".veil").onclick = close;
+  el.querySelector(".x").onclick = close;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  return el;
+}
+function openPop(html) {
+  const el = popup();
+  el.querySelector(".body").innerHTML = html;
+  el.querySelector(".box").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => el.classList.add("open"));
+  return el;
+}
+
+function tokenPop(t, d) {
+  const bc = t.pool_type === "bonding_curve";
+  const fails = d.checks.filter(c => !t.checks[c.id]).length;
+  const verdict = bc ? `<span class="verdict bc">still on a bonding curve · not scored</span>`
+    : fails ? `<span class="verdict">fails ${fails} of ${d.checks.length} checks</span>`
+    : `<span class="verdict ok">passes all ${d.checks.length} checks</span>`;
+  const kv = [
+    [usd(t.liquidity_usd), "liquidity"], [usd(t.volume_24h_usd), "24h volume"], [`${t.age_h ?? "–"}h`, "pool age"],
+    [`${fmt(t.buyers_24h)} / ${fmt(t.sellers_24h)}`, "buyers / sellers 24h"], [fmt(t.holders), "holders"],
+    [t.top10_pct == null ? "–" : t.top10_pct.toFixed(1) + "%", "top 10 share"],
+    [t.dev_holding_pct == null ? "–" : t.dev_holding_pct.toFixed(1) + "%", "dev wallet"], [t.gt_score ?? "–", "GT score"],
+    [(t.risky_extensions || []).length ? t.risky_extensions.length : "none", "risky extensions"],
+  ].map(([v, l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+  const cl = d.checks.map(c => `<div><i class="${t.checks[c.id] ? "" : "x"}">${t.checks[c.id] ? "✓" : "✕"}</i><span>${esc(c.label)} <small>${esc(c.source)}</small></span></div>`).join("");
+  const el = openPop(`
+    <h3>${esc(t.symbol || t.name || "token")}</h3>
+    <div class="meta">${esc(t.name || "")}${t.name ? " · " : ""}${esc(t.dex)} · ${esc((t.token || "").slice(0, 6))}…${esc((t.token || "").slice(-4))}</div>
+    ${verdict}
+    <div class="kv">${kv}</div>
+    <div class="clist">${cl}</div>
+    <div class="links">
+      <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">GeckoTerminal ↗</a>
+      <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">Solscan ↗</a>
+      <button data-copy="${esc(t.token)}">copy mint</button>
+    </div>
+    <div class="note">Snapshot from the latest hourly run. A risk filter, not a recommendation.</div>`);
+  const b = el.querySelector("[data-copy]");
+  b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "copied"; });
+}
+
+function checkPop(c, d, all, amm) {
+  const [title, text] = RULES[c.id] || [c.label, ""];
+  const failing = all.filter(t => t.pool_type !== "bonding_curve" && !t.checks[c.id]);
+  const onlyThis = failing.filter(t => d.checks.every(x => x.id === c.id || t.checks[x.id])).length;
+  openPop(`
+    <h3>${esc(title)}</h3>
+    <div class="meta">source: ${esc(c.source)}</div>
+    <div class="bignum">${pct(c.passed, amm).toFixed(0)}%</div>
+    <p>of ${fmt(amm)} AMM survivors pass this one (${fmt(c.passed)} pass, ${fmt(c.failed)} fail).</p>
+    <p>${esc(text)}</p>
+    <p>${fmt(onlyThis)} token${onlyThis === 1 ? "" : "s"} would pass everything if not for this check.</p>`);
+}
+
+function countUp(el) {
+  const raw = el.textContent, m = raw.match(/[\d,.]+/);
+  if (!m || el.dataset.done) return;
+  const target = Number(m[0].replace(/,/g, "")), dec = (m[0].split(".")[1] || "").length;
+  if (!isFinite(target) || target === 0) return;
+  el.dataset.done = 1;
+  const t0 = performance.now(), dur = 1200;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+    const v = (target * e).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    el.textContent = raw.replace(m[0], v);
+    if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+  };
+  requestAnimationFrame(step);
+}
+
+function wire(d, all, amm) {
+  // rows and check cards open popups
+  document.getElementById("tb").addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr[data-k]");
+    if (tr) tokenPop(all[+tr.dataset.k], d);
+  });
+  document.querySelectorAll(".check[data-c]").forEach(el => el.onclick = () => checkPop(d.checks.find(c => c.id === el.dataset.c), d, all, amm));
+  document.getElementById("tbnote").textContent = "Click a row for the full breakdown. Hover the squares for each check.";
+
+  // scroll reveal with stagger inside each group
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const groups = [".stage", ".stat", ".check", "h2", ".tablewrap", ".card", ".spark", ".method > div", ".warn", ".data", ".toolbar"];
+  const targets = [];
+  groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv");
+    el.style.setProperty("--d", `${Math.min(i, 8) * (sel === ".stage" ? .14 : .06)}s`);
+    targets.push(el);
+  }));
+  const reveal = el => {
+    el.classList.add("in");
+    el.querySelectorAll(".n, .v").forEach(n => reduce || countUp(n));
+    setTimeout(() => el.style.setProperty("--d", "0s"), 1600);
+  };
+  let pending = targets.slice();
+  const check = () => {
+    const edge = innerHeight * .94;
+    pending = pending.filter(el => {
+      if (reduce || el.getBoundingClientRect().top < edge) { reveal(el); return false; }
+      return true;
+    });
+  };
+  check();
+  addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", check);
+
+  // header shadow and active nav pill
+  const header = document.querySelector("header");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  const links = [...document.querySelectorAll("header nav a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = () => {
+    let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1].id;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  };
+  spy();
+  addEventListener("scroll", spy, { passive: true });
 }
 
 async function main() {
@@ -249,6 +461,7 @@ async function main() {
   const launches = d.est_launches_24h, surv = d.survivor_pools, amm = d.survivors_amm ?? surv, pass = d.passed;
   const logw = v => v ? Math.max(1.2, 100 * Math.log10(v + 1) / Math.log10(launches + 1)) : 1.2;
   const all = d.tokens;
+  all.forEach((t, i) => t._k = i);
   const passed = all.filter(t => t.passed);
   const near = all.filter(t => !t.passed && t.pool_type !== "bonding_curve").slice(0, 20);
   const holdersCheck = d.checks.find(c => c.id === "holders");
@@ -273,7 +486,7 @@ async function main() {
 
   <h2 id="checks">The ${d.checks.length} checks · ${fmt(amm)} survivor tokens in AMM pools</h2>
   <div class="checks">${d.checks.map(c => `
-    <div class="check"><div><div class="name">${esc(c.label)}</div><div class="src ${c.source.includes("RPC") ? "rpc" : ""}">${esc(c.source)}</div></div>
+    <div class="check" data-c="${esc(c.id)}"><div><div class="name">${esc(c.label)}</div><div class="src ${c.source.includes("RPC") ? "rpc" : ""}">${esc(c.source)}</div></div>
     <div class="pct">${fmt(c.passed)} pass</div>
     <div class="meter"><i style="width:${pct(c.passed, amm)}%"></i></div></div>`).join("")}
   </div>
@@ -321,7 +534,7 @@ async function main() {
       return;
     }
     tb.innerHTML = rows(tab === "pass" ? passed : tab === "near" ? near : all, d);
-    document.getElementById("tbnote").textContent = "Hover the squares for each check. Links open GeckoTerminal and Solscan.";
+    document.getElementById("tbnote").textContent = "Click a row for the full breakdown. Hover the squares for each check.";
   };
   document.querySelectorAll(".toolbar button").forEach(b => b.onclick = () => {
     tab = b.dataset.t;
@@ -329,6 +542,7 @@ async function main() {
     q.value = ""; render();
   });
   q.oninput = render;
+  wire(d, all, amm);
 }
 main();
 </script>
