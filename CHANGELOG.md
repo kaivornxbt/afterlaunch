@@ -6,6 +6,7 @@
 - Pools with a large reserve but no trading are reported apart instead of counted as alive
 - Coingecko API / GeckoTerminal attribution next to the data, `.env.example`
 - Renamed from Long Tail Radar to Afterlaunch; new home kaivorn.xyz/afterlaunch (the old URL redirects)
+- "How it works" as an expandable list, plus a short questions section
 
 ## v0.5.0 (2026-12-05)
 

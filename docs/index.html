@@ -104,6 +104,29 @@
   .data a { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); text-decoration: none; margin: 0 8px 8px 0; }
   .data a:hover { background: var(--ink); color: var(--paper); }
 
+  .faq { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
+  .qa + .qa { border-top: 1px solid var(--line); }
+  .qh { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; transition: background .2s; }
+  .qh:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .qh:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+  .qn { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: .06em; }
+  .qt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .qt b { font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .qs { font-size: 14px; color: var(--mute); }
+  .qi { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); transition: transform .35s cubic-bezier(.2,1.2,.4,1), background .2s, border-color .2s; }
+  .qi::before, .qi::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform .35s cubic-bezier(.2,1.2,.4,1); }
+  .qi::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .qa.open .qi { transform: rotate(180deg); background: var(--ink); border-color: var(--ink); }
+  .qa.open .qi::before, .qa.open .qi::after { background: var(--paper); }
+  .qa.open .qi::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .qa.open .qn { color: var(--green); }
+  .qb { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.7,.2,1); }
+  .qa.open .qb { grid-template-rows: 1fr; }
+  .qb > div { overflow: hidden; }
+  .qb p { margin: 0; padding: 0 20px 18px 78px; font-size: 15px; line-height: 1.65; color: var(--body); max-width: 860px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
+  .qa.open .qb p { opacity: 1; transform: none; transition-delay: .08s; }
+  #faq { margin-top: 48px; }
+  @media (max-width: 760px) { .qh { grid-template-columns: 30px 1fr 28px; padding: 14px 14px; gap: 10px; } .qb p { padding: 0 14px 16px 54px; } .qs { display: none; } }
   .method { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 15px; line-height: 1.6; color: var(--body); }
   .method p { margin: 0 0 14px; }
   .warn { margin-top: 28px; padding: 16px 18px; border-left: 3px solid var(--amber); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 14px; line-height: 1.55; color: var(--body); }
@@ -277,20 +300,25 @@
   <div id="app"></div>
 
   <h2 id="how">How it works</h2>
-  <div class="method">
-    <div>
-      <p><b>1. Launch rate.</b> Coingecko <code>/onchain/networks/solana/new_pools</code>: the newest 200 pools give pools per hour; the 24h estimate averages the last 24 hourly runs.</p>
-      <p><b>2. Survivors.</b> Coingecko <code>/onchain/pools/megafilter</code>: Solana pools created 6 to 24 hours ago with at least $10K liquidity.</p>
-      <p><b>3. Pool type.</b> Pools still on a launchpad bonding curve (Pump.fun, Meteora DBC, Raydium LaunchLab and similar) are counted apart: their liquidity sits in the curve, not in a market anyone can exit through. The checks score AMM pools only.</p>
-      <p><b>4. Token data.</b> Coingecko <code>/onchain/networks/solana/tokens/{address}/info</code>: holder count, top-10 share, dev wallet holding, launchpad status, GT score.</p>
-    </div>
-    <div>
-      <p><b>5. Onchain reads.</b> Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: mint authority, freeze authority, and Token-2022 extensions that let someone tax, block, seize or run code on transfers (transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority).</p>
-      <p><b>6. Activity.</b> From the pool: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign.</p>
-      <p><b>7. Survival cohorts.</b> The first run of each UTC day saves its survivors. For 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0.</p>
-      <p><b>8. 30-day curve.</b> Once a day megafilter is asked, for each age from 0 to 30 days, how many pools created that day still hold $10K+ and still trade $1K+ in 24h, by DEX and launchpad.</p>
-      <p><b>9. Anchor and publish.</b> Each daily snapshot's SHA-256 goes to Solana in a Memo transaction. A GitHub Action runs everything hourly and commits the files this page reads; keys live in repository secrets.</p>
-    </div>
+  <div class="faq">
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">01</span><span class="qt"><b>Launch rate</b><span class="qs">How many new Solana pools appear per hour</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Coingecko <code>/onchain/networks/solana/new_pools</code>: the newest 200 pools give pools per hour. The 24h estimate averages the last 24 hourly runs, so one quiet or busy hour does not swing it.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">02</span><span class="qt"><b>Day-one survivors</b><span class="qs">Pools 6 to 24 hours old that still hold $10K+</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Coingecko <code>/onchain/pools/megafilter</code> with <code>networks=solana</code>, <code>pool_created_hour_min=6</code>, <code>pool_created_hour_max=24</code>, <code>reserve_in_usd_min=10000</code>. Under 6 hours almost everything still looks alive; after 24 hours the pool leaves the day-one window.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">03</span><span class="qt"><b>Pool type</b><span class="qs">Bonding curves are counted apart from real markets</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Pools still on a launchpad bonding curve (Pump.fun, Meteora DBC, Raydium LaunchLab and similar) are split out: their liquidity sits in the curve, not in a market anyone can exit through. The checks score AMM pools only.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">04</span><span class="qt"><b>Token data</b><span class="qs">Holders, top-10 share, dev wallet, GT score</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Coingecko <code>/onchain/networks/solana/tokens/{address}/info</code>: holder count, top-10 share, dev wallet holding, launchpad status and GT score for every survivor token.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">05</span><span class="qt"><b>Onchain reads</b><span class="qs">Mint, freeze and Token-2022 read straight from Solana</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: mint authority, freeze authority, and Token-2022 extensions that let someone tax, block, seize or run code on transfers (transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority).</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">06</span><span class="qt"><b>Activity</b><span class="qs">Does anyone actually trade the pool?</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>From the pool data: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign, so it fails the activity checks.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">07</span><span class="qt"><b>Survival cohorts</b><span class="qs">Each day's survivors, rechecked for 7 days</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>The first run of each UTC day saves its survivors. For 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0, by launchpad and by launch hour.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">08</span><span class="qt"><b>30-day curve</b><span class="qs">Who is still trading at every age up to a month</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Once a day megafilter is asked, for each age from 0 to 30 days, how many pools created that day still hold $10K+ and still trade $1K+ in 24h, by DEX and launchpad. Pools with a big reserve and no trading are left out.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">09</span><span class="qt"><b>Anchor and publish</b><span class="qs">Daily SHA-256 on Solana, everything else in the open</span></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Each daily snapshot's SHA-256 goes to Solana in a Memo transaction, and the <a href="verify.html">verify page</a> checks it in your browser. A GitHub Action runs everything hourly and commits the files this page reads; keys live in repository secrets.</p></div></div></div>
+  </div>
+  <h2 id="faq">Questions</h2>
+  <div class="faq">
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Is this a list of tokens to buy?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>No. It is a risk filter and a survival study, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Not financial advice.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Why $10K of liquidity?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>It is a simple floor that drops the dust: below it a pool can be moved by a single small trade. Every threshold on this page is a heuristic and is listed next to its check, so you can disagree with it in the open data.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Why count pools, not tokens?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Survival is about markets: a token can have several pools and some of them die while one lives. Token-level checks (holders, authorities, extensions) are run once per token and attached to its pool.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Can I trust these numbers?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>You do not have to. Every run is published as JSON and CSV, every daily snapshot is hashed onto Solana, and the <a href="verify.html">verify page</a> recomputes the hash in your browser and compares it with the memo read from a public RPC node.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>How fresh is the data?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>The page updates every hour. Holder data from Coingecko can lag for tokens that are only a few hours old, and the 30-day curve is refreshed once a day.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Who built it?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p><a href="https://x.com/kaivornxbt">@kaivornxbt</a>, for the Long-Tail Solana Hackathon by Coingecko API &times; Superteam. Source code (MIT): <a href="https://github.com/kaivornxbt/afterlaunch">github.com/kaivornxbt/afterlaunch</a>.</p></div></div></div>
   </div>
   <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, listed with every check above. Not financial advice.</div>
 
@@ -301,6 +329,14 @@
 </div>
 
 <script>
+
+document.addEventListener("click", e => {
+  const h = e.target.closest(".qh");
+  if (!h) return;
+  const qa = h.parentElement, open = !qa.classList.contains("open");
+  qa.classList.toggle("open", open);
+  h.setAttribute("aria-expanded", String(open));
+});
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
 const usd = n => n == null ? "–" : "$" + (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : Math.round(n));
@@ -556,7 +592,7 @@ function wire(d, all, amm) {
 
   // scroll reveal with stagger inside each group
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const groups = [".stage", ".drop", ".stat", ".check", "h2", ".tablewrap", ".card", ".spark", ".method > div", ".warn", ".data", ".toolbar"];
+  const groups = [".stage", ".drop", ".stat", ".check", "h2", ".tablewrap", ".card", ".spark", ".faq", ".warn", ".data", ".toolbar"];
   const targets = [];
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
     el.classList.add("rv");
