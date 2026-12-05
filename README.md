@@ -34,7 +34,8 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 
 5. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
 6. **30-day age curve**: once a day, for every age from 0 to 30 days, how many pools still hold $10K+ and still trade $1K+ a day, by launchpad. Pools that keep a big reserve but never trade are counted apart, because many old pools look alive on liquidity alone.
-7. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+7. **Check any token**: paste any Solana mint or pool address on the page and the same 8 checks run live in your browser, using the GeckoTerminal public API (by Coingecko) and a public Solana RPC node. No key, no server. Share a result with `kaivorn.xyz/afterlaunch/?t=<mint>`.
+8. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
 
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 

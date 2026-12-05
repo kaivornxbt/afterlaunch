@@ -104,6 +104,18 @@
   .data a { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); text-decoration: none; margin: 0 8px 8px 0; }
   .data a:hover { background: var(--ink); color: var(--paper); }
 
+  .ck { margin: -22px 0 46px; padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); animation: rise .9s .48s cubic-bezier(.2,.7,.2,1) both; }
+  .ck label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 10px; }
+  .ckrow { display: flex; gap: 10px; }
+  .ckrow input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .ckrow input:focus { border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 8%, transparent); }
+  .ckrow button { font-family: var(--mono); font-size: 13px; font-weight: 600; padding: 0 18px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap; transition: transform .15s; }
+  .ckrow button:active { transform: scale(.97); }
+  .ckrow button[disabled] { opacity: .55; cursor: progress; }
+  .cknote { font-family: var(--mono); font-size: 11.5px; color: var(--mute); margin-top: 9px; min-height: 1em; }
+  .cknote.err { color: var(--red); }
+  .pop .badge { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--mute); margin: 0 0 16px 6px; }
+  @media (max-width: 760px) { .ckrow { flex-direction: column; } .ckrow button { padding: 12px; } }
   .faq { border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
   .qa + .qa { border-top: 1px solid var(--line); }
   .qh { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; transition: background .2s; }
@@ -297,6 +309,12 @@
     <span class="key"><span><i style="background:var(--mute)"></i>launch that fades</span><span><i style="background:var(--ink)"></i>would survive day one (1 in <span id="s1">–</span>)</span><span><i style="background:var(--green)"></i>passes all checks (1 in <span id="s2">–</span>)</span></span></div>
   </div>
 
+  <form class="ck" id="ck" autocomplete="off">
+    <label for="cki">Check any Solana token</label>
+    <div class="ckrow"><input id="cki" placeholder="paste a mint or pool address" spellcheck="false" aria-label="Solana mint or pool address"><button type="submit" id="ckb">Run the 8 checks</button></div>
+    <div class="cknote" id="ckn">Live, in your browser: GeckoTerminal public API (by Coingecko) + Solana RPC. Not financial advice.</div>
+  </form>
+
   <div id="app"></div>
 
   <h2 id="how">How it works</h2>
@@ -314,6 +332,7 @@
   <h2 id="faq">Questions</h2>
   <div class="faq">
     <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Is this a list of tokens to buy?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>No. It is a risk filter and a survival study, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Not financial advice.</p></div></div></div>
+    <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Can I check a token that is not in the table?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Yes. Paste any Solana mint or pool address into the box at the top. The same 8 checks run live in your browser: the mint is read from a public Solana RPC node, holders and pool activity come from the GeckoTerminal public API by Coingecko, using the token&#39;s largest pool. Nothing goes through our server and no key is needed. The free API allows about 30 lookups a minute.</p></div></div></div>
     <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Why $10K of liquidity?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>It is a simple floor that drops the dust: below it a pool can be moved by a single small trade. Every threshold on this page is a heuristic and is listed next to its check, so you can disagree with it in the open data.</p></div></div></div>
     <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Why count pools, not tokens?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>Survival is about markets: a token can have several pools and some of them die while one lives. Token-level checks (holders, authorities, extensions) are run once per token and attached to its pool.</p></div></div></div>
     <div class="qa"><button class="qh" aria-expanded="false"><span class="qn">?</span><span class="qt"><b>Can I trust these numbers?</b></span><span class="qi" aria-hidden="true"></span></button><div class="qb"><div><p>You do not have to. Every run is published as JSON and CSV, every daily snapshot is hashed onto Solana, and the <a href="verify.html">verify page</a> recomputes the hash in your browser and compares it with the memo read from a public RPC node.</p></div></div></div>
@@ -523,7 +542,7 @@ function tokenPop(t, d) {
     : fails ? `<span class="verdict">fails ${fails} of ${d.checks.length} checks</span>`
     : `<span class="verdict ok">passes all ${d.checks.length} checks</span>`;
   const kv = [
-    [usd(t.liquidity_usd), "liquidity"], [usd(t.volume_24h_usd), "24h volume"], [`${t.age_h ?? "–"}h`, "pool age"],
+    [usd(t.liquidity_usd), "liquidity"], [usd(t.volume_24h_usd), "24h volume"], [t.age_h == null ? "–" : t.age_h >= 48 ? `${Math.round(t.age_h / 24)}d` : `${t.age_h}h`, "pool age"],
     [`${fmt(t.buyers_24h)} / ${fmt(t.sellers_24h)}`, "buyers / sellers 24h"], [fmt(t.holders), "holders"],
     [t.top10_pct == null ? "–" : t.top10_pct.toFixed(1) + "%", "top 10 share"],
     [t.dev_holding_pct == null ? "–" : t.dev_holding_pct.toFixed(1) + "%", "dev wallet"], [t.gt_score ?? "–", "GT score"],
@@ -533,7 +552,7 @@ function tokenPop(t, d) {
   const el = openPop(`
     <h3>${esc(t.symbol || t.name || "token")}</h3>
     <div class="meta">${esc(t.name || "")}${t.name ? " · " : ""}${esc(t.dex)} · ${esc((t.token || "").slice(0, 6))}…${esc((t.token || "").slice(-4))}</div>
-    ${verdict}
+    ${verdict}${t._badge ? `<span class="badge">${esc(t._badge)}</span>` : ""}
     <div class="kv">${kv}</div>
     <div class="clist">${cl}</div>
     <div class="links">
@@ -541,7 +560,7 @@ function tokenPop(t, d) {
       <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">Solscan ↗</a>
       <button data-copy="${esc(t.token)}">copy mint</button>
     </div>
-    <div class="note">Snapshot from the latest hourly run. A risk filter, not a recommendation.</div>`);
+    <div class="note">${t._live ? `Checked live just now: ${esc(t._liveNote || "")} On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> + Solana RPC.` : "Snapshot from the latest hourly run."} A risk filter, not a recommendation.</div>`);
   const b = el.querySelector("[data-copy]");
   b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "copied"; });
 }
@@ -714,10 +733,165 @@ function countdown() {
   tick(); setInterval(tick, 30000);
 }
 
+
+// ---- live check for any Solana token (no API key: GeckoTerminal public API + public Solana RPC) ----
+const GT = "https://api.geckoterminal.com/api/v2/networks/solana";
+const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+const QUOTE_MINTS = new Set(["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]);
+const CURVE_DEXES = new Set(["pump-fun", "meteora-dbc", "raydium-launchlab", "bags-fm", "moonshot", "boop-fun", "believe", "letsbonk", "heaven", "jupiter-studio"]);
+const LIM = { holders: 100, top10Min: 3, top10Max: 50, buyers: 50, sellers: 10, sellRatio: .10, turnover: .05 };
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+let LATEST = null;
+
+class CkErr extends Error {}
+async function gt(path) {
+  let r;
+  for (let i = 0; i < 2; i++) {
+    try { r = await fetch(GT + path, { headers: { accept: "application/json" } }); break; }
+    catch (e) { r = null; await new Promise(ok => setTimeout(ok, 1500)); }  // a 429 often arrives without CORS headers
+  }
+  if (!r) throw new CkErr("Could not reach GeckoTerminal right now (its free API allows about 30 lookups a minute). Try again in a minute.");
+  if (r.status === 404) return null;
+  if (r.status === 429) throw new CkErr("GeckoTerminal rate limit hit (about 30 lookups a minute). Try again in a minute.");
+  if (!r.ok) throw new CkErr(`GeckoTerminal answered ${r.status}. Try again shortly.`);
+  return r.json();
+}
+async function rpcAccount(addr) {
+  for (const url of RPCS) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getAccountInfo", params: [addr, { encoding: "jsonParsed" }] }) });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (j.error) continue;
+      return { value: (j.result || {}).value || null };
+    } catch (e) { /* next node */ }
+  }
+  return null; // every node failed
+}
+function riskyExt(exts) {
+  const out = [];
+  for (const e of exts || []) {
+    const n = e.extension, st = e.state || {};
+    if (n === "transferFeeConfig") {
+      const bps = Math.max((st.newerTransferFee || {}).transferFeeBasisPoints || 0, (st.olderTransferFee || {}).transferFeeBasisPoints || 0);
+      if (bps > 0 || st.transferFeeConfigAuthority) out.push(`transfer_fee_${bps}bps`);
+    } else if (n === "transferHook" && st.programId) out.push("transfer_hook");
+    else if (n === "permanentDelegate" && st.delegate) out.push("permanent_delegate");
+    else if (n === "defaultAccountState" && st.accountState === "frozen") out.push("default_frozen");
+    else if (n === "nonTransferable") out.push("non_transferable");
+    else if (n === "pausableConfig" && st.authority) out.push("pausable");
+    else if (n === "mintCloseAuthority" && st.closeAuthority) out.push("mint_close_authority");
+  }
+  return out;
+}
+const numOr = x => { const v = parseFloat(x); return Number.isFinite(v) ? v : null; };
+
+async function liveCheck(input) {
+  let addr = input.trim();
+  if (!B58.test(addr)) throw new CkErr("That does not look like a Solana address (base58, 32 to 44 characters).");
+  let acc = await rpcAccount(addr);
+  if (acc === null) throw new CkErr("Could not reach a public Solana RPC node. Try again shortly.");
+  let parsed = ((acc.value || {}).data || {}).parsed;
+  let note = "";
+  if (!parsed || parsed.type !== "mint") {
+    // maybe a pool address: take its non-quote token
+    const pool = await gt(`/pools/${addr}`);
+    const rel = pool && pool.data && pool.data.relationships;
+    const ids = rel ? [rel.base_token, rel.quote_token].map(x => ((x || {}).data || {}).id || "").map(id => id.split("_").slice(1).join("_")) : [];
+    const mint = ids.find(m => m && !QUOTE_MINTS.has(m)) || ids[0];
+    if (!mint) throw new CkErr(acc.value ? "This address is not a token mint or a pool GeckoTerminal knows." : "No account at this address on Solana mainnet.");
+    note = "pool address given, checked its token. ";
+    addr = mint;
+    acc = await rpcAccount(addr);
+    if (acc === null) throw new CkErr("Could not reach a public Solana RPC node. Try again shortly.");
+    parsed = ((acc.value || {}).data || {}).parsed;
+    if (!parsed || parsed.type !== "mint") throw new CkErr("Could not read that pool's token mint from Solana.");
+  }
+  const mi = parsed.info || {};
+  const [info, pools] = await Promise.all([gt(`/tokens/${addr}/info`), gt(`/tokens/${addr}/pools?include=dex&page=1`)]);
+  const ia = (info && info.data && info.data.attributes) || {};
+  const plist = (pools && pools.data) || [];
+  const dexNames = Object.fromEntries(((pools && pools.included) || []).filter(x => x.type === "dex").map(x => [x.id, (x.attributes || {}).name || x.id]));
+  const top = plist.slice().sort((a, b) => (numOr(b.attributes.reserve_in_usd) || 0) - (numOr(a.attributes.reserve_in_usd) || 0))[0];
+  const pa = top ? top.attributes : {};
+  const dexId = top ? (((top.relationships || {}).dex || {}).data || {}).id || "" : "";
+  const tx = ((pa.transactions || {}).h24) || {};
+  const liq = numOr(pa.reserve_in_usd) || 0, vol = numOr((pa.volume_usd || {}).h24) || 0;
+  const holders = ia.holders || {};
+  const top10 = numOr((holders.distribution_percentage || {}).top_10);
+  const hcount = holders.count ?? null;
+  const risky = riskyExt(mi.extensions);
+  const buyers = tx.buyers || 0, sellers = tx.sellers || 0;
+  const checks = {
+    mint_revoked: mi.mintAuthority == null,
+    freeze_revoked: mi.freezeAuthority == null,
+    holders: hcount != null && hcount >= LIM.holders,
+    top10: top10 != null && top10 >= LIM.top10Min && top10 <= LIM.top10Max,
+    buyers: buyers >= LIM.buyers,
+    sellers: sellers >= Math.max(LIM.sellers, LIM.sellRatio * buyers),
+    turnover: liq > 0 && vol / liq >= LIM.turnover,
+    token2022: risky.length === 0,
+  };
+  const created = pa.pool_created_at ? new Date(pa.pool_created_at) : null;
+  const known = LATEST && LATEST.tokens.find(t => t.token === addr);
+  if (!top) note += "no DEX pool found, so the pool checks fail. ";
+  if (hcount == null) note += "holder data not available yet (common for tokens a few hours old). ";
+  const ageH = created ? (Date.now() - created) / 36e5 : null;
+  return {
+    _live: true, _liveNote: note + (top ? `largest pool by liquidity on ${dexNames[dexId] || dexId || "a DEX"}.` : ""),
+    _badge: known ? "also in today's day-one survivors" : null,
+    pool: pa.address || "", name: ia.name || (pa.name || "").split(" / ")[0], symbol: ia.symbol, token: addr,
+    dex: top ? (dexNames[dexId] || dexId) : "no pool", pool_type: CURVE_DEXES.has(dexId) ? "bonding_curve" : "amm",
+    age_h: ageH == null ? null : (ageH >= 48 ? Math.round(ageH) : Math.round(ageH * 10) / 10),
+    liquidity_usd: Math.round(liq), volume_24h_usd: Math.round(vol), buyers_24h: buyers, sellers_24h: sellers,
+    holders: hcount, top10_pct: top10, dev_holding_pct: numOr(ia.developer_holding_percentage),
+    gt_score: numOr(ia.gt_score) == null ? null : Math.round(numOr(ia.gt_score) * 10) / 10,
+    risky_extensions: risky, checks,
+  };
+}
+
+const CHECK_LIST = [
+  { id: "mint_revoked", label: "Mint authority revoked", source: "Solana RPC" },
+  { id: "freeze_revoked", label: "Freeze authority revoked", source: "Solana RPC" },
+  { id: "holders", label: "100+ holders", source: "GeckoTerminal token info" },
+  { id: "top10", label: "Top 10 holders own 3-50%", source: "GeckoTerminal token info" },
+  { id: "buyers", label: "50+ unique buyers in 24h", source: "GeckoTerminal pool data" },
+  { id: "sellers", label: "10+ unique sellers, at least 10% of buyers", source: "GeckoTerminal pool data" },
+  { id: "turnover", label: "24h volume is 5%+ of liquidity", source: "GeckoTerminal pool data" },
+  { id: "token2022", label: "No risky Token-2022 extensions", source: "Solana RPC" },
+];
+
+async function runCheck(value) {
+  const btn = document.getElementById("ckb"), note = document.getElementById("ckn");
+  btn.disabled = true; btn.textContent = "checking…"; note.className = "cknote"; note.textContent = "Reading the mint from Solana and the pools from GeckoTerminal…";
+  try {
+    const t = await liveCheck(value);
+    tokenPop(t, { checks: CHECK_LIST });
+    note.textContent = `Checked ${t.symbol || t.token.slice(0, 6) + "…"}. Share it: kaivorn.xyz/afterlaunch/?t=${t.token.slice(0, 6)}…`;
+    try { history.replaceState(null, "", `?t=${t.token}`); } catch (e) { /* file:// */ }
+  } catch (e) {
+    note.className = "cknote err";
+    note.textContent = e instanceof CkErr ? e.message : "Something went wrong. Check the address and try again.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Run the 8 checks";
+  }
+}
+document.getElementById("ck").addEventListener("submit", e => { e.preventDefault(); const v = document.getElementById("cki").value; if (v.trim()) runCheck(v); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-live]");
+  if (!b) return;
+  document.getElementById("cki").value = b.dataset.live;
+  runCheck(b.dataset.live);
+});
+
 async function main() {
   const app = document.getElementById("app");
   const d = await getJSON("data/latest.json", null);
   if (!d) { app.innerHTML = `<div class="err">Could not load data/latest.json</div>`; return; }
+  LATEST = d;
+  const shared = new URLSearchParams(location.search).get("t");
+  if (shared && B58.test(shared)) { document.getElementById("cki").value = shared; runCheck(shared); }
   const [hist, cohorts, onchain, changes, curve] = await Promise.all([getJSON("data/history.json", []), getJSON("data/cohorts_summary.json", []), getJSON("data/onchain.json", []), getJSON("changelog.json", []), getJSON("data/age_curve.json", null)]);
 
   const ageMin = (Date.now() - new Date(d.generated_at)) / 60000;
@@ -815,7 +989,9 @@ async function main() {
     if (s) {
       const hits = all.filter(t => [t.token, t.pool, t.symbol, t.name].some(v => String(v || "").toLowerCase().includes(s)));
       tb.innerHTML = rows(sorted(hits), d);
-      document.getElementById("tbnote").textContent = hits.length ? `${hits.length} match${hits.length > 1 ? "es" : ""} in the latest run.` : "Not among the latest run's day-one survivors: either younger than 6h, older than 24h, or under $10K liquidity.";
+      const raw = q.value.trim();
+      document.getElementById("tbnote").innerHTML = hits.length ? `${hits.length} match${hits.length > 1 ? "es" : ""} in the latest run.`
+        : `Not among the latest run's day-one survivors: either younger than 6h, older than 24h, or under $10K liquidity.${B58.test(raw) ? ` <button class="cp" data-live="${esc(raw)}">check it live →</button>` : ""}`;
       return;
     }
     tb.innerHTML = rows(sorted(tab === "pass" ? passed : tab === "near" ? near : all), d);

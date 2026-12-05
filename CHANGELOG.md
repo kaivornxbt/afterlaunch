@@ -7,6 +7,7 @@
 - Coingecko API / GeckoTerminal attribution next to the data, `.env.example`
 - Renamed from Long Tail Radar to Afterlaunch; new home kaivorn.xyz/afterlaunch (the old URL redirects)
 - "How it works" as an expandable list, plus a short questions section
+- Live token checker: any Solana mint or pool address gets the 8 checks in the browser (GeckoTerminal public API + Solana RPC), shareable with `?t=<mint>`
 
 ## v0.5.0 (2026-12-05)
 
