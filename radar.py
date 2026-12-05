@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "afterlaunch/0.6"
+UA = "afterlaunch/0.7"
 CG = "https://pro-api.coingecko.com/api/v3/onchain"
 QUOTES = {
     "So11111111111111111111111111111111111111112",   # wSOL
@@ -127,17 +127,75 @@ class Coingecko:
         return d
 
 
+CURVE_NAMES = {"Pump.fun", "Meteora DBC", "Raydium Launchlab"}  # display names of bonding-curve DEXes, extended at runtime
+
+
 def launch_rate(cg, pages=10):
-    """Pools per hour, measured over the newest launches on Solana."""
-    times = []
+    """Pools per hour over the newest Solana launches, plus how many of them each DEX / launchpad created."""
+    times, mix = [], {}
     for p in range(1, pages + 1):
-        d = cg.get(f"/networks/solana/new_pools?page={p}")
-        times += [parse_time(x["attributes"].get("pool_created_at")) for x in d.get("data", [])]
+        d = cg.get(f"/networks/solana/new_pools?page={p}&include=dex")
+        names = {inc["id"]: (inc.get("attributes") or {}).get("name") for inc in d.get("included", [])}
+        for x in d.get("data", []):
+            times.append(parse_time(x["attributes"].get("pool_created_at")))
+            dex_id = x.get("relationships", {}).get("dex", {}).get("data", {}).get("id", "")
+            name = names.get(dex_id) or dex_id or "unknown"
+            mix[name] = mix.get(name, 0) + 1
+            if dex_id in BONDING_CURVE_DEXES:
+                CURVE_NAMES.add(name)
     times = [t for t in times if t]
     if len(times) < 2:
-        return None, len(times)
+        return None, len(times), mix
     span_h = (max(times) - min(times)).total_seconds() / 3600
-    return (len(times) / span_h if span_h > 0 else None), len(times)
+    return (len(times) / span_h if span_h > 0 else None), len(times), mix
+
+
+def scoreboard(mix_runs, est_24h, by_dex_rows, curve, min_sampled=30):
+    """Survival rate per DEX / launchpad: survivors divided by the pools that DEX creates.
+
+    Launch counts come from the newest-pools sample of each hourly run (last 24 runs pooled), scaled
+    to the 24h launch estimate. Day-one survivors are pools 6-24h old (an 18h window) holding $10K+,
+    so they are compared with 18 hours of launches. Day 7 and day 30 use the daily age curve
+    (pools still holding $10K+ and trading $1K+), averaged over days 5-9 and 26-30 to damp noise.
+    A DEX needs min_sampled pools in the launch sample before it gets a row: below that the rate is noise.
+    """
+    total, counts = 0, {}
+    for run in mix_runs:
+        for name, n in (run.get("mix") or {}).items():
+            counts[name] = counts.get(name, 0) + n
+            total += n
+    if not total or not est_24h:
+        return {"runs": len(mix_runs), "sample_pools": total, "rows": []}
+    surv = {r["dex"]: r for r in by_dex_rows}
+    days = {d["day"]: d.get("active_by_dex") or {} for d in (curve or {}).get("days", []) if d.get("active") is not None}
+
+    def active(name, lo, hi):
+        got = [days[d].get(name, 0) for d in range(lo, hi + 1) if d in days]
+        return sum(got) / len(got) if got else None
+
+    rows = []
+    for name, sampled in counts.items():
+        if sampled < min_sampled:
+            continue
+        share = sampled / total
+        r = surv.get(name, {})
+        per_day = est_24h * share
+        d7, d30 = active(name, 5, 9), active(name, 26, 30)
+        rows.append({
+            "dex": name,
+            "pool_type": r.get("pool_type") or ("bonding_curve" if name in CURVE_NAMES else "amm"),
+            "sampled": sampled,
+            "share": round(share, 4),
+            "pools_per_day": round(per_day),
+            "day1_survivors": r.get("survivors", 0),
+            "day1_rate": None if per_day < 1 else round(r.get("survivors", 0) / (per_day * 18 / 24), 5),
+            "day7_active": None if d7 is None else round(d7, 1),
+            "day7_rate": None if d7 is None or per_day < 1 else round(d7 / per_day, 5),
+            "day30_active": None if d30 is None else round(d30, 1),
+            "day30_rate": None if d30 is None or per_day < 1 else round(d30 / per_day, 5),
+        })
+    rows.sort(key=lambda x: -x["pools_per_day"])
+    return {"runs": len(mix_runs), "sample_pools": total, "rows": rows}
 
 
 def survivors(cg, max_pages):
@@ -542,7 +600,7 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     t0 = time.time()
 
-    rate, sample = launch_rate(cg)
+    rate, sample, mix = launch_rate(cg)
     pools, meta, capped = survivors(cg, args.max_pages)
     print(f"launch rate {rate and round(rate)} pools/h (sample {sample}); survivors {len(pools)}"
           f"{' (capped)' if capped else ''}", file=sys.stderr)
@@ -570,6 +628,10 @@ def main():
             print(f"  checked {i}/{len(picked)}", file=sys.stderr)
 
     out = args.out
+    mix_runs = read_json(os.path.join(out, "launch_mix.json"), [])[-23:]
+    if mix:
+        mix_runs.append({"generated_at": now.isoformat(timespec="seconds"), "mix": mix})
+    write_json(os.path.join(out, "launch_mix.json"), mix_runs)
     hist = [h for h in read_json(os.path.join(out, "history.json"), []) if "survivor_pools" in h]
     rates = [h["launch_rate_per_hour"] for h in hist[-23:] if h.get("launch_rate_per_hour")]
     if rate:
@@ -607,6 +669,8 @@ def main():
                     "passed": len(amm) - fails[k]} for k, lbl, src in CHECKS],
         "checks_scope": "AMM pools only (bonding-curve pools are counted separately)",
         "by_dex": by_dex(rows),
+        "launchpads": scoreboard(mix_runs, None if avg_rate is None else avg_rate * 24, by_dex(rows),
+                                 read_json(os.path.join(out, "age_curve.json"), None)),
         "coingecko_calls": cg.calls,
         "token_info_errors": errors,
         "run_seconds": None,

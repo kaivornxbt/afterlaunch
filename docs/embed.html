@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterlaunch · live widget</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #e8e9e7; --card: #f3f3f1; --ink: #121212; --mute: #6c6a66; --line: #c4c5c2; --green: #16a34a; --bar2: #6c6a66; --bar3: #a3a3a0; }
+  html[data-theme=dark] { --bg: #121312; --card: #1b1c1b; --ink: #ecebe8; --mute: #8b8984; --line: #2d2e2c; --green: #22c55e; --bar2: #a3a3a0; --bar3: #62625f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a.card { display: block; text-decoration: none; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 14px; transition: border-color .2s; }
+  a.card:hover { border-color: var(--ink); }
+  .top { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--mute); }
+  .top b { color: var(--ink); font-size: 13px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); animation: p 2s infinite; }
+  @keyframes p { 50% { box-shadow: 0 0 0 6px transparent; } }
+  h1 { font-size: 20px; letter-spacing: -.02em; line-height: 1.15; margin: 10px 0 12px; font-weight: 700; }
+  h1 span { color: var(--mute); }
+  .rows { display: grid; gap: 7px; }
+  .row { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; }
+  .row b { font-family: "JetBrains Mono", monospace; font-size: 16px; text-align: right; }
+  .bar { position: relative; height: 22px; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--ink); transform-origin: left; animation: g .9s cubic-bezier(.2,.7,.2,1) both; }
+  .bar span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+  @keyframes g { from { transform: scaleX(0); } }
+  .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--mute); }
+  .err { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--mute); padding: 18px; }
+  @media (prefers-reduced-motion: reduce) { .bar i, .live i { animation: none; } }
+</style>
+</head>
+<body>
+<a class="card" id="w" href="https://kaivorn.xyz/afterlaunch/?utm_source=embed" target="_blank" rel="noopener">
+  <div class="err">loading Afterlaunch…</div>
+</a>
+<script>
+const qs = new URLSearchParams(location.search);
+const theme = qs.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+if (theme === "dark") document.documentElement.dataset.theme = "dark";
+const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function ago(iso) { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`; }
+fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  const L = d.est_launches_24h, S = d.survivor_pools, A = d.survivors_amm ?? S, P = d.passed;
+  const w = v => v ? Math.max(1.5, 62 * Math.log10(v + 1) / Math.log10(L + 1)) : 1.5;
+  const row = (v, label, color) => `<div class="row"><b>${fmt(v)}</b><div class="bar"><i style="width:${w(v)}%;background:${color}"></i><span style="left:calc(${w(v)}% + 8px)">${esc(label)}</span></div></div>`;
+  document.getElementById("w").innerHTML = `
+    <div class="top"><b>afterlaunch</b><span class="live"><i></i>live · hourly</span></div>
+    <h1>~${fmt(L)} new Solana pools a day. <span>${fmt(P)} pass every check.</span></h1>
+    <div class="rows">
+      ${row(L, "launched in 24h", "var(--ink)")}
+      ${row(S, "still hold $10K+ after 6-24h", "var(--bar2)")}
+      ${row(A, "trade in AMM pools", "var(--bar3)")}
+      ${row(P, "pass all 8 onchain checks", "var(--green)")}
+    </div>
+    <div class="foot"><span>updated ${ago(d.generated_at)} · Coingecko API + Solana RPC</span><span>kaivorn.xyz/afterlaunch ↗</span></div>`;
+}).catch(() => { document.getElementById("w").innerHTML = `<div class="err">Afterlaunch data is unavailable right now · kaivorn.xyz/afterlaunch</div>`; });
+</script>
+</body>
+</html>

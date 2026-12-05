@@ -35,7 +35,9 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 5. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
 6. **30-day age curve**: once a day, for every age from 0 to 30 days, how many pools still hold $10K+ and still trade $1K+ a day, by launchpad. Pools that keep a big reserve but never trade are counted apart, because many old pools look alive on liquidity alone.
 7. **Check any token**: paste any Solana mint or pool address on the page and the same 8 checks run live in your browser, using the GeckoTerminal public API (by Coingecko) and a public Solana RPC node. No key, no server. Share a result with `kaivorn.xyz/afterlaunch/?t=<mint>`.
-8. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+8. **Launchpad scoreboard**: for each DEX and launchpad, the share of new pools it creates and how many of them last: 1 in N still hold $10K+ after 6-24h, and 1 in N still trade on day 7 and day 30. Launch shares come from the newest-pools sample of the last 24 hourly runs.
+9. **Embeddable widget**: `https://kaivorn.xyz/afterlaunch/embed.html` is a live card any writer can drop into a page with one iframe.
+10. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
 
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 
@@ -45,7 +47,7 @@ It is a risk filter, not a recommendation. Passing every check does not make a t
 
 Coingecko onchain data is the backbone: it decides which pools exist, which survived, who holds the token and whether the pool still trades. Endpoints:
 
-- `GET /onchain/networks/solana/new_pools`: launch rate
+- `GET /onchain/networks/solana/new_pools` (`include=dex`): launch rate and which DEX / launchpad each new pool came from
 - `GET /onchain/pools/megafilter`: day-one survivors (`networks=solana`, `pool_created_hour_min=6`, `pool_created_hour_max=24`, `reserve_in_usd_min=10000`)
 - `GET /onchain/networks/solana/tokens/{address}/info`: holder count and distribution, dev holding, launchpad status, GT score
 - `GET /onchain/networks/solana/pools/multi/{addresses}`: daily cohort rechecks, 50 pools per call
@@ -79,6 +81,7 @@ Everything the page shows is plain files, free to reuse:
 | `docs/data/cohorts_summary.json` | daily cohorts and their day 1-7 survival |
 | `docs/data/daily/YYYY-MM-DD.json` / `.csv` | first snapshot of each day |
 | `docs/data/age_curve.json` | once a day: pools still holding $10K+ and still trading at each age 0-30 days, by launchpad |
+| `docs/data/launch_mix.json` | new pools per DEX / launchpad in the launch sample of each of the last 24 runs |
 | `docs/data/onchain.json` | Solana Memo signatures for each daily snapshot |
 | `reports/YYYY-MM-DD.md` | plain-language daily report |
 | `reports/YYYY-MM-DD-post.txt` | draft X post with the day's numbers, reviewed by a human before posting |

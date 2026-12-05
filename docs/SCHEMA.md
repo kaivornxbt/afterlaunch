@@ -70,6 +70,26 @@ One entry per UTC day: `{date, size, size_passed, alive}`. `alive["N"]` is `{che
 
 The first `latest.json` of each UTC day, frozen, plus the token rows as CSV. Daily JSON files are never rewritten, which is what makes the onchain anchor meaningful.
 
+## latest.json: launchpads
+
+`launchpads.runs`, `launchpads.sample_pools`: how many hourly launch samples (and pools) the shares are based on. Each `launchpads.rows[]`:
+
+| field | meaning |
+|---|---|
+| `dex` | DEX or launchpad name |
+| `pool_type` | `bonding_curve` or `amm` |
+| `sampled` | new pools from this DEX in the launch samples (rows need 30+) |
+| `share` | its share of new Solana pools |
+| `pools_per_day` | `share` x the 24h launch estimate |
+| `day1_survivors` | its pools 6-24h old still holding $10K+ (latest run) |
+| `day1_rate` | `day1_survivors` / 18 hours of its launches |
+| `day7_active`, `day7_rate` | pools aged 5-9 days still holding $10K+ and trading $1K+ (daily average from `age_curve.json`), and that over `pools_per_day` |
+| `day30_active`, `day30_rate` | the same for days 26-30 |
+
+## launch_mix.json
+
+The last 24 runs: `generated_at` and `mix`, new pools per DEX / launchpad among the newest ~200 Solana pools of that run.
+
 ## age_curve.json
 
 Written once per UTC day. Top level: `date`, `generated_at`, `min_liquidity_usd` (10000), `active_volume_usd` (1000), `launches_per_day` (24h launch estimate at the time), `days[]`.

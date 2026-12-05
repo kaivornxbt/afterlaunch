@@ -165,6 +165,26 @@ class AgeCurve(unittest.TestCase):
         self.assertTrue(any(f"h24_volume_usd_min={radar.ACTIVE_VOL_USD}" in q for q in cg.queries))
 
 
+class Scoreboard(unittest.TestCase):
+    def test_rates_per_launchpad(self):
+        runs = [{"mix": {"Pump.fun": 90, "PumpSwap": 30}}, {"mix": {"Pump.fun": 90, "PumpSwap": 30, "Orca": 5}}]
+        by_dex_rows = [{"dex": "Pump.fun", "pool_type": "bonding_curve", "survivors": 30},
+                       {"dex": "PumpSwap", "pool_type": "amm", "survivors": 60}]
+        curve = {"days": [{"day": d, "active": 1, "active_by_dex": {"PumpSwap": 10}} for d in range(0, 31)]}
+        sb = radar.scoreboard(runs, 24_500, by_dex_rows, curve)
+        self.assertEqual(sb["sample_pools"], 245)
+        names = [r["dex"] for r in sb["rows"]]
+        self.assertEqual(names, ["Pump.fun", "PumpSwap"])  # Orca has 5 sampled pools, below the floor
+        ps = sb["rows"][1]
+        self.assertEqual(ps["pools_per_day"], 6000)       # 60 of 245 sampled pools
+        self.assertAlmostEqual(ps["day1_rate"], 60 / (6000 * 18 / 24), places=5)
+        self.assertAlmostEqual(ps["day7_rate"], 10 / 6000, places=5)
+        self.assertEqual(sb["rows"][0]["day7_active"], 0)
+
+    def test_empty_without_launch_estimate(self):
+        self.assertEqual(radar.scoreboard([{"mix": {"Pump.fun": 50}}], None, [], None)["rows"], [])
+
+
 class Helpers(unittest.TestCase):
     def test_median(self):
         self.assertEqual(radar.median([3, None, 1, 2]), 2)

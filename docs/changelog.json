@@ -1,4 +1,5 @@
 [
+ {"date": "2026-12-06", "version": "v0.7", "text": "Launchpad scoreboard (1 in N survive by launchpad), embeddable live widget for writers"},
  {"date": "2026-12-05", "version": "v0.6", "text": "Renamed to Afterlaunch. 30-day age curve by launchpad, live checker for any Solana token, expandable how-it-works and FAQ"},
  {"date": "2026-12-05", "version": "v0.5", "text": "Survival by launchpad and launch hour, daily post draft from the data, in-browser snapshot verification, build log"},
  {"date": "2026-12-05", "version": "v0.4", "text": "Live launch stream, connected funnel, dark mode, token and check popups, sortable table, daily link preview card"},

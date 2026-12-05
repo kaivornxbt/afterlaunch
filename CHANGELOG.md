@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 (2026-12-06)
+
+- Launchpad scoreboard: share of new pools per DEX / launchpad and 1-in-N survival at 6-24h, day 7 and day 30
+- `new_pools` now read with `include=dex`; the last 24 launch samples are kept in `docs/data/launch_mix.json`
+- Embeddable live widget (`embed.html`) with copy-paste iframe code on the page
+
 ## v0.6.0 (2026-12-05)
 
 - 30-day age curve (`docs/data/age_curve.json`, once a day): for each age 0-30 days, Solana pools that still hold $10K+ (`held`) and that also trade $1K+ a day (`active`), by DEX and launchpad

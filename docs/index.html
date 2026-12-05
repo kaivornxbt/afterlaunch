@@ -200,6 +200,17 @@
   @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
   /* group survival + build log */
   #curve + .stats { margin-top: 0; }
+  .board td { vertical-align: top; }
+  .board td .sub { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; }
+  .board td .lb { display: block; margin: 6px 0 0 auto; width: 120px; }
+  .board td:first-child { text-align: left; font-family: var(--sans); font-weight: 600; }
+  .embed { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 24px; align-items: start; }
+  .embed iframe { width: 100%; height: 270px; border: 0; }
+  .emb .cp { font-family: var(--mono); font-size: 12px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; text-decoration: none; }
+  .embed p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--body); }
+  .embed pre { margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+  .emb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--mute); }
+  @media (max-width: 900px) { .embed { grid-template-columns: 1fr; } }
   .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .grow { display: grid; grid-template-columns: 130px 1fr 92px; gap: 12px; align-items: center; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--line); }
   .grow:last-child { border-bottom: 0; }
@@ -305,7 +316,7 @@
 <div class="wrap">
   <header>
     <b>afterlaunch</b>
-    <nav><a href="#checks">checks</a><a href="#tokens">tokens</a><a href="#survival">survival</a><a href="#curve">30d</a><a href="#anchors">onchain</a><a href="#data">data</a><a href="#how">how it works</a><a href="verify.html">verify</a></nav>
+    <nav><a href="#checks">checks</a><a href="#tokens">tokens</a><a href="#survival">survival</a><a href="#curve">30d</a><a href="#board">launchpads</a><a href="#anchors">onchain</a><a href="#data">data</a><a href="#how">how it works</a><a href="verify.html">verify</a></nav>
     <div class="hright"><div class="live" id="live"><i></i><span id="updated">loading…</span></div>
     <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div>
   </header>
@@ -474,6 +485,22 @@ function ageCurve(c) {
     <tbody>${top.map(([g, v]) => `<tr><td>${esc(g)}</td><td>${fmt(v[0])}</td><td>${fmt(v[1])}</td><td>${fmt(v[2])}</td></tr>`).join("")}</tbody>
   </table></div>
   <div class="note">Read across ages from one snapshot (${esc(c.date)}), so it assumes launches were roughly steady over the month. Counts pools, not tokens: at older ages some bars are new pairs for established tokens, not fresh launches. Many older pools still show $10K+ of liquidity but traded less than $${fmt(c.active_volume_usd)} in a day; they are left out, since a reserve nobody trades says little. On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> (megafilter by pool creation time), refreshed once a day.</div>`;
+}
+
+function launchBoard(lb) {
+  const rowsIn = (lb && lb.rows) || [];
+  if (!rowsIn.length) return `<div class="spark"><div class="note" style="margin:0">Which launchpads produce pools that last? This table needs a few hourly runs of launch data per DEX and fills in over the first day.</div></div>`;
+  const oneIn = r => r == null ? "–" : r <= 0 ? "none" : `1 in ${fmt(Math.round(1 / r))}`;
+  const pc = r => r == null ? "" : r <= 0 ? "0%" : (100 * r < 0.1 ? (100 * r).toFixed(2) : (100 * r).toFixed(1)) + "%";
+  const max = k => Math.max(1e-9, ...rowsIn.map(r => r[k] || 0));
+  const m1 = max("day1_rate"), m7 = max("day7_rate"), m30 = max("day30_rate");
+  const cell = (r, m) => r == null ? `<td>–</td>` : `<td><b>${oneIn(r)}</b><span class="sub">${pc(r)}</span><span class="lb"><i style="width:${r > 0 ? Math.max(2, 100 * Math.sqrt(r / m)) : 0}%"></i></span></td>`;
+  return `<div class="tablewrap"><table class="mini board">
+    <thead><tr><th>dex / launchpad</th><th>new pools a day</th><th>still $10K+ after 6-24h</th><th>still trading on day 7</th><th>still trading on day 30</th></tr></thead>
+    <tbody>${rowsIn.map(r => `<tr><td>${esc(r.dex)}${r.pool_type === "bonding_curve" ? `<span class="tag">bonding curve</span>` : ""}</td>
+      <td>~${fmt(r.pools_per_day)}<span class="sub">${(100 * r.share).toFixed(1)}% of launches</span></td>${cell(r.day1_rate, m1)}${cell(r.day7_rate, m7)}${cell(r.day30_rate, m30)}</tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note">Share of launches from the newest-pools sample of the last ${fmt(lb.runs)} hourly run${lb.runs === 1 ? "" : "s"} (${fmt(lb.sample_pools)} pools), scaled to the 24h estimate; a DEX needs 30 sampled pools to get a row. Day 7 and day 30 come from the daily age curve (still $10K+ and trading $1K+ a day), averaged over nearby days. A token that graduates from a bonding curve gets a new pool on an AMM such as PumpSwap, so curve pools rarely last by design: read the AMM rows for long-term survival. Counts pools, not tokens. Not financial advice.</div>`;
 }
 
 function buildLog(log) {
@@ -678,6 +705,8 @@ document.getElementById("theme").onclick = () => {
   const dark = document.documentElement.dataset.theme !== "dark";
   if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
   try { localStorage.setItem("ltr-theme", dark ? "dark" : "light"); } catch (e) {}
+  const fr = document.querySelector(".embed iframe");
+  if (fr) fr.src = `embed.html?theme=${dark ? "dark" : "light"}`;
 };
 
 // one dot per launch, at the measured pace; the rare dark dot would survive day one, the rarer green one passes every check
@@ -756,6 +785,13 @@ function countdown() {
 }
 
 
+
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy-el]");
+  if (!b) return;
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copyEl).textContent).then(() => { b.textContent = "copied"; setTimeout(() => { b.textContent = "copy embed code"; }, 2500); });
+});
 
 // ---- share a check: card image (canvas, no libraries) + prefilled X post ----
 function checkLink(t) { return `https://kaivorn.xyz/afterlaunch/?t=${t.token}`; }
@@ -1098,6 +1134,9 @@ async function main() {
   <h2 id="curve">30 days in one look: who is still trading</h2>
   ${ageCurve(curve)}
 
+  <h2 id="board">Launchpad scoreboard: who lasts</h2>
+  ${launchBoard(d.launchpads)}
+
   <h2>Survivors by DEX</h2>
   <div class="tablewrap"><table class="mini">
     <thead><tr><th>dex / launchpad</th><th>type</th><th>day-one survivors</th><th>passed all checks</th><th>pass rate</th></tr></thead>
@@ -1113,6 +1152,16 @@ async function main() {
 
   <h2 id="build">Build log</h2>
   ${buildLog(changes)}
+
+  <h2 id="embed">Embed the live numbers</h2>
+  <div class="embed">
+    <iframe src="embed.html?theme=${document.documentElement.dataset.theme === "dark" ? "dark" : "light"}" title="Afterlaunch live widget" loading="lazy"></iframe>
+    <div>
+      <p>Writing about Solana launches? Drop this into any page or newsletter that accepts HTML. It updates every hour by itself and links back here.</p>
+      <pre id="emc">&lt;iframe src="https://kaivorn.xyz/afterlaunch/embed.html" width="100%" height="270" style="border:0;max-width:560px" title="Afterlaunch: live Solana launch funnel" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+      <div class="emb"><button class="cp" data-copy-el="emc">copy embed code</button><span>add <code>?theme=dark</code> or <code>?theme=light</code> to fix the theme</span></div>
+    </div>
+  </div>
 
   <h2 id="data">Open data</h2>
   <div class="data">
