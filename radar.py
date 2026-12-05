@@ -302,7 +302,7 @@ def read_json(path, default):
 
 def write_json(path, obj, indent=1):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, indent=indent)
 
 
@@ -310,7 +310,7 @@ def write_csv(path, rows, cols):
     import csv
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(cols)
         for r in rows:
             w.writerow([r.get(c) for c in cols])

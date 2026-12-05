@@ -17,7 +17,6 @@ import argparse
 import base64
 import datetime as dt
 import hashlib
-import json
 import os
 import sys
 import time
@@ -26,6 +25,7 @@ from radar import HERE, http_json, load_dotenv, read_json, write_json
 
 MEMO_PROGRAM = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
 DATA = os.path.join(HERE, "docs", "data")
+CRLF, LF = bytes([13, 10]), bytes([10])
 
 
 def rpc(url, method, params):
@@ -33,6 +33,12 @@ def rpc(url, method, params):
     if "error" in r:
         raise RuntimeError(f"{method}: {r['error']}")
     return r["result"]
+
+
+def file_hash(path):
+    """SHA-256 of the file as published: LF line endings, whatever the local OS wrote."""
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read().replace(CRLF, LF)).hexdigest()
 
 
 def memo_text(date, digest_hex):
@@ -60,8 +66,7 @@ def main():
         print(f"{args.date} already anchored", file=sys.stderr)
         return
 
-    with open(path, "rb") as f:
-        digest_hex = hashlib.sha256(f.read()).hexdigest()
+    digest_hex = file_hash(path)
     text = memo_text(args.date, digest_hex)
 
     from solders.hash import Hash
