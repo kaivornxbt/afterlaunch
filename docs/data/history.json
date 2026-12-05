@@ -6,5 +6,13 @@
   "survivor_pools": 477,
   "tokens_checked": 473,
   "passed": 15
+ },
+ {
+  "generated_at": "2026-12-05T18:48:36+00:00",
+  "launch_rate_per_hour": 2155.7,
+  "est_launches_24h": 51737,
+  "survivor_pools": 472,
+  "tokens_checked": 468,
+  "passed": 14
  }
 ]
