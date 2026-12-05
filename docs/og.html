@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>og card</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; color: #121212; padding: 56px 64px; position: relative;
+    background: radial-gradient(58% 60% at 80% 18%, rgba(255,255,255,.6), transparent 60%), linear-gradient(122deg, #cfd0ce, #dcdddb 45%, #cbccca); }
+  body::after { content: ""; position: absolute; inset: 0; opacity: .18; pointer-events: none; background-size: 220px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #6c6a66; }
+  .top b { color: #121212; }
+  h1 { font-size: 60px; line-height: 1.04; letter-spacing: -.035em; margin: 34px 0 34px; max-width: 1000px; }
+  h1 span { color: #6c6a66; }
+  .row { display: grid; grid-template-columns: 230px 1fr; gap: 22px; align-items: center; margin-bottom: 12px; }
+  .n { font-family: "JetBrains Mono", monospace; font-size: 40px; font-weight: 700; text-align: right; letter-spacing: -.04em; }
+  .bar { height: 40px; border-radius: 9px; display: flex; align-items: center; }
+  .bar em { font-style: normal; font-size: 20px; color: #33322f; margin-left: calc(100% + 16px); white-space: nowrap; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 44px; display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #6c6a66; }
+</style>
+</head>
+<body>
+<div class="top"><b>long tail radar</b><span id="date">solana · hourly</span></div>
+<h1 id="h">How many new Solana pools <span>survive their first day?</span></h1>
+<div id="f"></div>
+<div class="foot"><span>kaivorn.xyz/long-tail-radar</span><span>Coingecko API + Solana RPC · anchored onchain</span></div>
+<script>
+const fmt = n => Number(n).toLocaleString("en-US");
+fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  const L = d.est_launches_24h, S = d.survivor_pools, A = d.survivors_amm ?? S, P = d.passed;
+  const w = v => Math.max(2, 62 * Math.log10(v + 1) / Math.log10(L + 1));
+  document.getElementById("h").innerHTML = `~${fmt(L)} new Solana pools a day.<br><span>${fmt(P)} pass every check.</span>`;
+  document.getElementById("date").textContent = new Date(d.generated_at).toUTCString().slice(5, 16) + " · live";
+  document.getElementById("f").innerHTML = [
+    [`~${fmt(L)}`, L, "#121212", "launched in 24h"], [fmt(S), S, "#4b4b49", "still hold $10K+ after 6–24h"],
+    [fmt(A), A, "#7a7a77", "trade in AMM pools"], [fmt(P), P, "#16a34a", `pass all ${d.checks.length} checks`],
+  ].map(([n, v, c, l]) => `<div class="row"><div class="n">${n}</div><div><div class="bar" style="width:${w(v)}%;background:${c}"><em>${l}</em></div></div></div>`).join("");
+});
+</script>
+</body>
+</html>
