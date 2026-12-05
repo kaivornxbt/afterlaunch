@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a snapshot · Long Tail Radar</title>
+<meta name="description" content="Check that a Long Tail Radar daily snapshot matches the SHA-256 written on Solana. Runs in your browser.">
+<meta property="og:title" content="Verify a Long Tail Radar snapshot against Solana">
+<meta property="og:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23e8e9e7'/%3E%3Crect x='7' y='15' width='11' height='4' rx='2' fill='%239a9a96'/%3E%3Crect x='7' y='21' width='5' height='4' rx='2' fill='%2316a34a'/%3E%3C/svg%3E">
+<script>try { if (localStorage.getItem("ltr-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #d8d9d7; --paper: #e8e9e7; --ink: #121212; --body: #33322f; --mute: #6c6a66; --line: #c4c5c2; --green: #16a34a; --red: #dc2626;
+    --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    --silk: radial-gradient(58% 42% at 74% 22%, rgba(255,255,255,.55), transparent 60%), linear-gradient(122deg, #cfd0ce, #dcdddb 45%, #cbccca); }
+  html[data-theme="dark"] { --bg: #121312; --paper: #1b1c1b; --ink: #ecebe8; --body: #c6c5c1; --mute: #8b8984; --line: #2d2e2c; --green: #22c55e;
+    --silk: radial-gradient(58% 42% at 74% 22%, rgba(255,255,255,.07), transparent 60%), linear-gradient(122deg, #0f100f, #171817 45%, #0e0f0e); color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; background: var(--silk); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px 60px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 14px; }
+  header a { text-decoration: none; } header b { font-size: 15px; }
+  h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.04; letter-spacing: -.035em; margin: 56px 0 14px; }
+  h1 span { color: var(--mute); }
+  .lede { font-size: 18px; line-height: 1.55; color: var(--body); margin: 0 0 34px; }
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  select, button { font-family: var(--mono); font-size: 14px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+  button { background: var(--ink); color: var(--paper); border-color: var(--ink); cursor: pointer; font-weight: 700; transition: transform .2s; }
+  button:hover { transform: translateY(-2px); } button:disabled { opacity: .5; cursor: default; transform: none; }
+  .steps { display: grid; gap: 10px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; opacity: .55; transition: opacity .4s, border-color .4s; }
+  .step.on { opacity: 1; } .step.ok { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); } .step.bad { border-color: var(--red); opacity: 1; }
+  .ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; background: var(--bg); color: var(--mute); }
+  .step.ok .ic { background: var(--green); color: #fff; } .step.bad .ic { background: var(--red); color: #fff; }
+  .step.run .ic { animation: spin 1s linear infinite; border: 2px solid var(--line); border-top-color: var(--ink); background: none; color: transparent; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .step h3 { margin: 4px 0 6px; font-size: 16px; }
+  .step p { margin: 0; font-size: 14px; color: var(--body); line-height: 1.5; }
+  .hash { font-family: var(--mono); font-size: 12px; word-break: break-all; color: var(--mute); margin-top: 6px; }
+  .hash b { color: var(--ink); }
+  .verdict { margin-top: 18px; padding: 22px; border-radius: 18px; font-size: 18px; font-weight: 600; display: none; }
+  .verdict.ok { display: block; background: color-mix(in srgb, var(--green) 14%, var(--paper)); color: var(--green); }
+  .verdict.bad { display: block; background: color-mix(in srgb, var(--red) 12%, var(--paper)); color: var(--red); }
+  .verdict small { display: block; font-size: 13px; font-weight: 400; color: var(--body); margin-top: 6px; }
+  h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 500; margin: 56px 0 14px; }
+  pre { font-family: var(--mono); font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; overflow-x: auto; line-height: 1.6; color: var(--body); }
+  .note { font-family: var(--mono); font-size: 12px; color: var(--mute); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="./"><b>long tail radar</b></a><a href="./">← back to the radar</a></header>
+  <h1>Don't trust the numbers. <span>Check them.</span></h1>
+  <p class="lede">Every day the radar freezes a snapshot and writes its SHA-256 to Solana in a Memo transaction. This page downloads the snapshot, hashes it in your browser, reads the transaction straight from a Solana RPC node and compares the two. Nothing goes through my server.</p>
+
+  <div class="pick"><select id="sel" aria-label="Snapshot"><option>loading…</option></select><button id="go" disabled>Verify</button></div>
+
+  <div class="steps">
+    <div class="step" id="s1"><div class="ic">1</div><div><h3>Download the snapshot</h3><p id="t1">The frozen daily JSON file, as published.</p></div></div>
+    <div class="step" id="s2"><div class="ic">2</div><div><h3>Hash it here</h3><p id="t2">SHA-256 over the file with LF line endings, computed by your browser.</p></div></div>
+    <div class="step" id="s3"><div class="ic">3</div><div><h3>Read the memo from Solana</h3><p id="t3">getTransaction from a public mainnet RPC, then the memo text inside it.</p></div></div>
+  </div>
+  <div class="verdict" id="vd"></div>
+
+  <h2>Or by hand</h2>
+  <pre id="cli"># 1. download the snapshot
+curl -sO https://kaivorn.xyz/long-tail-radar/data/daily/DATE.json
+# 2. hash it
+sha256sum DATE.json
+# 3. open the transaction and compare with the memo
+https://solscan.io/tx/SIGNATURE</pre>
+  <p class="note">Daily files are never rewritten after the memo lands, so a match means the numbers for that day were not edited later. Source: <a href="https://github.com/kaivornxbt/long-tail-radar/blob/main/memo.py">memo.py</a>.</p>
+</div>
+<script>
+const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let log = [];
+
+function state(n, cls, html) {
+  const el = $("s" + n); el.className = "step on " + cls;
+  if (html != null) $("t" + n).innerHTML = html;
+}
+async function rpc(method, params) {
+  let last;
+  for (const url of RPCS) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const j = await r.json();
+      if (j.result) return j.result;
+      last = j.error ? j.error.message : "empty result";
+    } catch (e) { last = e.message; }
+  }
+  throw new Error(last);
+}
+function memoFrom(tx) {
+  const ixs = (tx.transaction && tx.transaction.message && tx.transaction.message.instructions) || [];
+  for (const ix of ixs) if ((ix.program === "spl-memo" || ix.programId === "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr") && typeof ix.parsed === "string") return ix.parsed;
+  for (const l of (tx.meta && tx.meta.logMessages) || []) { const m = l.match(/Memo \(len \d+\): "(.*)"$/); if (m) return m[1]; }
+  return null;
+}
+
+async function verify() {
+  const e = log.find(x => x.date === $("sel").value);
+  if (!e) return;
+  $("go").disabled = true; $("vd").className = "verdict";
+  [1, 2, 3].forEach(n => { $("s" + n).className = "step"; });
+  try {
+    state(1, "run");
+    const buf = new Uint8Array(await (await fetch("data/" + e.file, { cache: "no-store" })).arrayBuffer());
+    state(1, "ok", `<a href="data/${esc(e.file)}">${esc(e.file)}</a> · ${buf.length.toLocaleString("en-US")} bytes`);
+
+    state(2, "run");
+    const lf = []; for (let i = 0; i < buf.length; i++) if (!(buf[i] === 13 && buf[i + 1] === 10)) lf.push(buf[i]);
+    const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(lf)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    state(2, "ok", `Computed in your browser:<div class="hash"><b>${digest}</b></div>`);
+
+    state(3, "run");
+    const tx = await rpc("getTransaction", [e.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]);
+    const memo = memoFrom(tx);
+    if (!memo) throw new Error("no memo found in the transaction");
+    const when = tx.blockTime ? new Date(tx.blockTime * 1000).toUTCString().slice(5, 25) + " UTC" : "slot " + tx.slot;
+    state(3, "ok", `Memo in <a href="https://solscan.io/tx/${esc(e.signature)}" target="_blank" rel="noopener">${esc(e.signature.slice(0, 10))}…</a>, written ${esc(when)}:<div class="hash">${esc(memo)}</div>`);
+
+    const onchain = (memo.match(/sha256:([0-9a-f]{64})/) || [])[1];
+    if (onchain === digest) {
+      $("vd").className = "verdict ok";
+      $("vd").innerHTML = `✓ Match. The ${esc(e.date)} snapshot is exactly what was anchored on Solana.<small>Same SHA-256 in the file and in the transaction memo.</small>`;
+    } else {
+      state(2, "bad");
+      $("vd").className = "verdict bad";
+      $("vd").innerHTML = `✕ No match.<small>File hash ${esc(digest.slice(0, 16))}…, memo hash ${esc((onchain || "missing").slice(0, 16))}….</small>`;
+    }
+  } catch (err) {
+    const running = [1, 2, 3].find(n => $("s" + n).classList.contains("run"));
+    if (running) state(running, "bad", "Could not finish: " + esc(err.message) + ". Try again, or use the manual steps below.");
+  }
+  $("go").disabled = false;
+}
+
+fetch("data/onchain.json", { cache: "no-store" }).then(r => r.json()).then(l => {
+  log = l.slice().reverse();
+  $("sel").innerHTML = log.map(e => `<option value="${esc(e.date)}">${esc(e.date)} snapshot</option>`).join("") || "<option>no anchors yet</option>";
+  $("go").disabled = !log.length;
+  if (log[0]) $("cli").textContent = $("cli").textContent.replace(/DATE/g, log[0].date).replace("SIGNATURE", log[0].signature);
+}).catch(() => { $("sel").innerHTML = "<option>could not load onchain.json</option>"; });
+$("go").onclick = verify;
+</script>
+</body>
+</html>

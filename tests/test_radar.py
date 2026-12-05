@@ -102,6 +102,39 @@ class Cohorts(unittest.TestCase):
         self.assertEqual(c[0]["alive"], {})
 
 
+class Groups(unittest.TestCase):
+    def test_launch_bucket(self):
+        self.assertEqual(radar.launch_bucket(NOW, 12.0), 4)   # 18:00 - 12h = 06:00 -> bucket 4
+        self.assertEqual(radar.launch_bucket(NOW, 19.5), 20)  # previous day 22:30 -> bucket 20
+        self.assertIsNone(radar.launch_bucket(NOW, None))
+
+    def test_survival_by_dex_and_hour(self):
+        rows = [dict(r, dex=dx, age_h=12.0) for r, dx in zip(Cohorts.rows, ["PumpSwap", "PumpSwap", "Raydium", "Pump.fun"], strict=True)]
+        c, _ = radar.update_cohorts([], rows, NOW, lambda a: set())
+        c, _ = radar.update_cohorts(c, rows, NOW + dt.timedelta(days=1), lambda a: {"A", "C"})
+        a = c[0]["alive"]["1"]
+        self.assertEqual(a["by_dex"], {"PumpSwap": [1, 2], "Raydium": [1, 1], "Pump.fun": [0, 1]})
+        self.assertEqual(a["by_hour"], {"4": [2, 4]})
+
+    def test_post_draft_has_numbers_and_no_em_dash(self):
+        import tempfile
+        d = {"generated_at": "2026-12-06T00:17:00+00:00", "est_launches_24h": 49_620, "survivor_pools": 455,
+             "min_liquidity_usd": 10_000, "passed": 14, "survivors_amm": 273, "survivors_bonding_curve": 178,
+             "median_holders": 4, "risky_extension_tokens": 5,
+             "checks": [{"id": "freeze_revoked", "failed": 14}] + [{"id": f"c{i}", "failed": 0} for i in range(7)]}
+        cohorts = [{"date": "2026-12-05", "size": 4, "size_passed": 1, "size_amm": 3,
+                    "alive": {"1": {"all": 2, "passed": 1, "failed": 1, "bonding_curve": 0}}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "post.txt")
+            radar.write_post(path, d, cohorts)
+            text = open(path, encoding="utf-8").read()
+        self.assertIn("About 50,000 new Solana pools", text)
+        self.assertIn("1 day later: 50% still hold", text)
+        self.assertIn("pass all 8 checks", text)
+        self.assertEqual(text.count("→"), 5)
+        self.assertNotIn("—", text)
+
+
 class Helpers(unittest.TestCase):
     def test_median(self):
         self.assertEqual(radar.median([3, None, 1, 2]), 2)

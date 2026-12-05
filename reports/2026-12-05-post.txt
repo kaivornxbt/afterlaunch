@@ -1,0 +1,12 @@
+About 50,000 new Solana pools launched in the last 24 hours. Of the ones created 6 to 24h earlier, 455 still hold $10,000+. 14 pass all 8 checks.
+
+Today's run:
+→ 273 trade in AMM pools, 178 still sit on launchpad bonding curves
+→ median holder count across survivors: 4
+→ 14 AMM tokens still have a live freeze authority
+→ 5 carry risky Token-2022 extensions
+→ the daily snapshot's hash goes onchain with a Solana Memo
+
+Data: @coingecko_api onchain endpoints + Solana RPC. Live: kaivorn.xyz/long-tail-radar
+
+Day one is the real filter

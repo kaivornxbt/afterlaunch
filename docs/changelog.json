@@ -1,0 +1,7 @@
+[
+ {"date": "2026-12-05", "version": "v0.5", "text": "Survival by launchpad and launch hour, daily post draft from the data, in-browser snapshot verification, build log"},
+ {"date": "2026-12-05", "version": "v0.4", "text": "Live launch stream, connected funnel, dark mode, token and check popups, sortable table, daily link preview card"},
+ {"date": "2026-12-05", "version": "v0.3", "text": "Bonding-curve pools split out, Token-2022 extension check, daily reports, token lookup, data schema, lint in CI"},
+ {"date": "2026-12-05", "version": "v0.2", "text": "Daily snapshots anchored on Solana with the Memo program, 7-day survival cohorts, open dataset, unit tests"},
+ {"date": "2026-12-05", "version": "v0.1", "text": "Hourly funnel: launch rate, day-one survivors with $10K+ liquidity, seven checks per token, GitHub Pages dashboard"}
+]

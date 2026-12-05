@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "long-tail-radar/0.4"
+UA = "long-tail-radar/0.5"
 CG = "https://pro-api.coingecko.com/api/v3/onchain"
 QUOTES = {
     "So11111111111111111111111111111111111111112",   # wSOL
@@ -306,6 +306,26 @@ def alive_pools(cg, addresses):
     return alive
 
 
+def launch_bucket(now, age_h, width=4):
+    """UTC launch hour of a pool, rounded down to a `width`-hour bucket (0, 4, 8, ...)."""
+    if age_h is None:
+        return None
+    return (now - dt.timedelta(hours=age_h)).hour // width * width
+
+
+def survival_groups(pools, alive, key):
+    """{group: [still_alive, cohort_size]} for pools that carry `key`."""
+    out = {}
+    for p in pools:
+        k = p.get(key)
+        if k is None:
+            continue
+        a = out.setdefault(str(k), [0, 0])
+        a[1] += 1
+        a[0] += p["pool"] in alive
+    return out
+
+
 def update_cohorts(cohorts, rows, now, check_alive):
     """Daily survivor cohorts.
 
@@ -323,7 +343,8 @@ def update_cohorts(cohorts, rows, now, check_alive):
             "size": len(rows),
             "size_passed": sum(r["passed"] for r in rows),
             "size_amm": sum(r.get("pool_type", "amm") == "amm" for r in rows),
-            "pools": [{"pool": r["pool"], "passed": r["passed"], "amm": r.get("pool_type", "amm") == "amm"}
+            "pools": [{"pool": r["pool"], "passed": r["passed"], "amm": r.get("pool_type", "amm") == "amm",
+                       "dex": r.get("dex"), "hour": launch_bucket(now, r.get("age_h"))}
                       for r in rows if r["pool"]],
             "alive": {},
         })
@@ -339,6 +360,8 @@ def update_cohorts(cohorts, rows, now, check_alive):
             "passed": sum(p["pool"] in alive for p in c["pools"] if p["passed"]),
             "failed": sum(p["pool"] in alive for p in c["pools"] if not p["passed"] and p.get("amm", True)),
             "bonding_curve": sum(p["pool"] in alive for p in c["pools"] if not p.get("amm", True)),
+            "by_dex": survival_groups(c["pools"], alive, "dex"),
+            "by_hour": survival_groups(c["pools"], alive, "hour"),
         }
     return cohorts[-30:], created
 
@@ -410,6 +433,52 @@ def write_report(path, d, cohorts, hist):
                 lines.append(f"| {c['date']} | {day_n} | {pa:.0f}% | {fa:.0f}% |")
     lines += ["", "Anchored on Solana: see `docs/data/onchain.json` once the day's memo lands.",
               "", "Risk filter, not a recommendation. Not financial advice.", ""]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+
+
+CLOSERS = [
+    "Launching is free. Staying is not",
+    "Most of Solana's long tail is one day long",
+    "The curve is crowded. The exit door is not",
+    "A week of survival is the one metric nobody can fake",
+    "Same chain, same day, very different outcomes",
+    "Liquidity is easy to fake. Holders are harder",
+    "Day one is the real filter",
+]
+
+
+def write_post(path, d, cohorts):
+    """Draft X post with the day's numbers, in Kaivorn's format. A human reviews it before posting."""
+    day = d["generated_at"][:10]
+    amm, nchecks = d["survivors_amm"], len(d["checks"])
+    fails = {c["id"]: c["failed"] for c in d["checks"]}
+    lines = [f"About {round(d['est_launches_24h'], -3):,} new Solana pools launched in the last 24 hours. "
+             f"Of the ones created 6 to 24h earlier, {d['survivor_pools']:,} still hold ${d['min_liquidity_usd']:,}+. "
+             f"{d['passed']:,} pass all {nchecks} checks.", ""]
+    measured = [c for c in cohorts if c.get("alive") and c["date"] < day]
+    if measured:
+        c = measured[-1]
+        n, a = max(((int(k), v) for k, v in c["alive"].items()), key=lambda x: x[0])
+        failed_n = c.get("size_amm", c["size"]) - c["size_passed"]
+        pa = 100 * a["passed"] / c["size_passed"] if c["size_passed"] else 0
+        fa = 100 * a["failed"] / failed_n if failed_n else 0
+        lines += [f"The {c['date']} survivors, {n} day{'s' if n > 1 else ''} later: {100 * a['all'] / c['size']:.0f}% still hold $10K+. "
+                  f"Passed every check on day 0: {pa:.0f}% alive. Failed at least one: {fa:.0f}%.", ""]
+    lines += [
+        "Today's run:",
+        f"→ {amm:,} trade in AMM pools, {d['survivors_bonding_curve']:,} still sit on launchpad bonding curves",
+        f"→ median holder count across survivors: {d['median_holders']:g}",
+        f"→ {fails.get('freeze_revoked', 0):,} AMM tokens still have a live freeze authority",
+        f"→ {d.get('risky_extension_tokens', 0):,} carry risky Token-2022 extensions",
+        "→ the daily snapshot's hash goes onchain with a Solana Memo",
+        "",
+        "Data: @coingecko_api onchain endpoints + Solana RPC. Live: kaivorn.xyz/long-tail-radar",
+        "",
+        CLOSERS[dt.date.fromisoformat(day).toordinal() % len(CLOSERS)],
+        "",
+    ]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
@@ -517,6 +586,7 @@ def main():
         day = now.date().isoformat()
         write_json(os.path.join(out, "daily", f"{day}.json"), digest)
         write_report(os.path.join(HERE, "reports", f"{day}.md"), digest, cohorts, hist)
+        write_post(os.path.join(HERE, "reports", f"{day}-post.txt"), digest, cohorts)
         cols = ["pool", "token", "symbol", "dex", "pool_type", "age_h", "liquidity_usd", "volume_24h_usd", "buyers_24h",
                 "sellers_24h", "holders", "top10_pct", "dev_holding_pct", "graduated", "on_coingecko", "gt_score",
                 "mint_authority", "freeze_authority", "risky_extensions", "passed"]

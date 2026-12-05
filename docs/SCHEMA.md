@@ -64,7 +64,7 @@ One row per run, last 30 days: `generated_at, launch_rate_per_hour, est_launches
 
 ## cohorts_summary.json
 
-One entry per UTC day: `{date, size, size_passed, alive}`. `alive["N"]` is `{checked_at, all, passed, failed, bonding_curve}`: how many of that day's pools still held $10K+ N days later. `failed` counts AMM pools that failed at least one check. `cohorts.json` holds the same plus the pool lists.
+One entry per UTC day: `{date, size, size_passed, alive}`. `alive["N"]` is `{checked_at, all, passed, failed, bonding_curve}`: how many of that day's pools still held $10K+ N days later. `failed` counts AMM pools that failed at least one check. `by_dex` and `by_hour` map a launchpad name or a 4-hour UTC launch bucket (`"0"`, `"4"`, … `"20"`) to `[still_alive, cohort_size]`. `cohorts.json` holds the same plus the pool lists.
 
 ## daily/YYYY-MM-DD.json and .csv
 

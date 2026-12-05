@@ -73,6 +73,8 @@ Everything the page shows is plain files, free to reuse:
 | `docs/data/daily/YYYY-MM-DD.json` / `.csv` | first snapshot of each day |
 | `docs/data/onchain.json` | Solana Memo signatures for each daily snapshot |
 | `reports/YYYY-MM-DD.md` | plain-language daily report |
+| `reports/YYYY-MM-DD-post.txt` | draft X post with the day's numbers, reviewed by a human before posting |
+| `docs/changelog.json` | build log shown on the page |
 
 Field by field: [docs/SCHEMA.md](docs/SCHEMA.md).
 
@@ -88,6 +90,8 @@ sha256sum 2026-12-06.json   # compare with the memo in the tx listed in onchain.
 ```
 
 If the hashes match, the numbers were not edited after they were published.
+
+Or let the page do it: [kaivorn.xyz/long-tail-radar/verify.html](https://kaivorn.xyz/long-tail-radar/verify.html) downloads the snapshot, hashes it in your browser, reads the memo from a public Solana RPC node and compares the two.
 
 ## Run it
 

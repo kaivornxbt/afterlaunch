@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0 (2026-12-05)
+
+- Cohort survival broken down by launchpad and by UTC launch hour (`by_dex`, `by_hour` in each recheck)
+- Daily post draft generated from the data in `reports/YYYY-MM-DD-post.txt`
+- `verify.html`: hashes a daily snapshot in the browser and compares it with the memo read from Solana RPC
+- Build log on the page
+
+## v0.4.0 (2026-12-05)
+
+- Live launch stream, connected funnel with drop-off rates, dark mode
+- Token and check popups, sortable token table, survival countdown
+- Link preview card regenerated daily by the Action
+
 ## v0.3.0 (2026-12-05)
 
 - Pools on launchpad bonding curves are counted separately; checks score AMM pools only
