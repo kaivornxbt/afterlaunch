@@ -1,16 +1,20 @@
 # Long Tail Radar
 
+[![tests](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/tests.yml) [![radar](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/radar.yml/badge.svg)](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/radar.yml)
+
 How many new Solana pools survive their first day, and how many of the survivors pass basic onchain checks?
 
 Live page: https://kaivorn.xyz/long-tail-radar/ (updates every hour)
 
 Built for the **Long-Tail Solana Hackathon** by Coingecko API × Superteam, track: Analytics, Data & Media.
 
+![Long Tail Radar](docs/assets/screenshot.jpg)
+
 ## What it does
 
 Thousands of pools launch on Solana every hour. Most die within minutes. Some keep showing liquidity for a day, and that is where people start paying attention. Long Tail Radar turns that slice into a funnel of plain numbers:
 
-1. **Launch rate**: pools per hour from the newest Solana launches, scaled to a 24h estimate.
+1. **Launch rate**: pools per hour from the newest 200 Solana launches; the 24h estimate averages the last 24 hourly runs.
 2. **Day-one survivors**: Solana pools created 6 to 24 hours ago that still hold $10K+ liquidity.
 3. **Seven checks per survivor token**:
 
@@ -24,6 +28,9 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 | 10+ unique sellers, at least 10% of buyers | Coingecko pool data |
 | 24h volume is 5%+ of liquidity | Coingecko pool data |
 
+4. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
+5. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 
 It is a risk filter, not a recommendation. Passing every check does not make a token safe, and failing one does not prove a scam. Not financial advice.
@@ -32,9 +39,35 @@ It is a risk filter, not a recommendation. Passing every check does not make a t
 
 - `GET /onchain/networks/solana/new_pools`: launch rate
 - `GET /onchain/pools/megafilter`: day-one survivors (`networks=solana`, `pool_created_hour_min=6`, `pool_created_hour_max=24`, `reserve_in_usd_min=10000`)
-- `GET /onchain/networks/solana/tokens/{address}/info`: holder count and distribution
+- `GET /onchain/networks/solana/tokens/{address}/info`: holder count and distribution, dev holding, launchpad status, GT score
+- `GET /onchain/networks/solana/pools/multi/{addresses}`: daily cohort rechecks, 50 pools per call
 
 The Coingecko data drives every stage: which pools count as survivors, who holds the token, and whether the pool actually trades.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Coingecko new_pools] -->|launch rate| D[radar.py]
+  B[Coingecko megafilter] -->|day-one survivors| D
+  C[Coingecko token info] -->|holders, dev, GT score| D
+  S[Solana RPC getMultipleAccounts] -->|mint and freeze authority| D
+  M[Coingecko pools/multi] -->|cohort rechecks day 1-7| D
+  D --> J[docs/data JSON + CSV]
+  J --> P[GitHub Pages dashboard]
+  G[GitHub Action, hourly] --> D
+```
+
+## Open data
+
+Everything the page shows is plain files, free to reuse:
+
+| File | What |
+|---|---|
+| `docs/data/latest.json` | latest run: funnel, checks, per-token rows |
+| `docs/data/history.json` / `history.csv` | one row per hourly run |
+| `docs/data/cohorts_summary.json` | daily cohorts and their day 1-7 survival |
+| `docs/data/daily/YYYY-MM-DD.json` / `.csv` | first snapshot of each day |
 
 ## Solana integration
 
@@ -52,6 +85,14 @@ python -m http.server -d docs 8000   # open http://localhost:8000
 ```
 
 Optional: `SOLANA_RPC_URL` for your own RPC endpoint (defaults to public mainnet).
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Offline, no key needed: check logic, cohort bookkeeping, helpers. CI runs them on every push.
 
 ## Hourly updates
 

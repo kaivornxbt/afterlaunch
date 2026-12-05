@@ -1,0 +1,121 @@
+"""Offline tests: no network, no API key. Run with `python -m unittest`."""
+import datetime as dt
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import radar  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 5, 18, 0, tzinfo=dt.timezone.utc)
+
+
+def pool(liq=50_000, vol=20_000, buyers=400, sellers=150, created="2026-12-05T06:00:00Z", addr="P1"):
+    return {"attributes": {
+        "address": addr, "name": "TEST / SOL", "reserve_in_usd": str(liq),
+        "volume_usd": {"h24": str(vol)}, "pool_created_at": created,
+        "transactions": {"h24": {"buys": buyers * 2, "sells": sellers * 2, "buyers": buyers, "sellers": sellers}},
+    }}
+
+
+def info(holders=800, top10="30.5", dev="1.2"):
+    return {"holders": {"count": holders, "distribution_percentage": {"top_10": top10}},
+            "developer_holding_percentage": dev, "gt_score": 71.4,
+            "launchpad_details": {"completed": True}, "coingecko_coin_id": None}
+
+
+CLEAN_MINT = {"program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "mint_authority": None, "freeze_authority": None}
+
+
+class Evaluate(unittest.TestCase):
+    def ev(self, p=None, mint=CLEAN_MINT, i=None):
+        return radar.evaluate(p or pool(), "MINT", {"symbol": "TEST"}, "PumpSwap", mint, info() if i is None else i, NOW)
+
+    def test_clean_token_passes_all(self):
+        r = self.ev()
+        self.assertTrue(r["passed"], r["checks"])
+        self.assertEqual(r["age_h"], 12.0)
+        self.assertTrue(r["graduated"])
+        self.assertEqual(r["dev_holding_pct"], 1.2)
+
+    def test_live_mint_authority_fails(self):
+        r = self.ev(mint=dict(CLEAN_MINT, mint_authority="Auth111"))
+        self.assertFalse(r["checks"]["mint_revoked"])
+        self.assertFalse(r["passed"])
+
+    def test_rpc_missing_fails_authority_checks(self):
+        r = self.ev(mint=None)
+        self.assertFalse(r["checks"]["mint_revoked"])
+        self.assertFalse(r["checks"]["freeze_revoked"])
+        self.assertFalse(r["rpc_ok"])
+
+    def test_dust_farmed_holders_fail_top10(self):
+        self.assertFalse(self.ev(i=info(top10="0.6"))["checks"]["top10"])
+        self.assertFalse(self.ev(i=info(top10="72"))["checks"]["top10"])
+
+    def test_one_way_flow_fails_sellers(self):
+        r = self.ev(p=pool(buyers=2000, sellers=40))
+        self.assertFalse(r["checks"]["sellers"])
+
+    def test_idle_liquidity_fails_turnover(self):
+        r = self.ev(p=pool(liq=1_000_000, vol=10_000))
+        self.assertFalse(r["checks"]["turnover"])
+
+    def test_missing_holder_data_fails(self):
+        r = self.ev(i={})
+        self.assertFalse(r["checks"]["holders"])
+        self.assertFalse(r["checks"]["top10"])
+
+
+class Cohorts(unittest.TestCase):
+    rows = [{"pool": "A", "passed": True}, {"pool": "B", "passed": False}, {"pool": "C", "passed": False}]
+
+    def test_first_run_of_day_saves_cohort_once(self):
+        c, new = radar.update_cohorts([], self.rows, NOW, lambda a: set())
+        self.assertTrue(new)
+        self.assertEqual((c[0]["size"], c[0]["size_passed"]), (3, 1))
+        c, new = radar.update_cohorts(c, self.rows, NOW + dt.timedelta(hours=1), lambda a: set())
+        self.assertFalse(new)
+        self.assertEqual(len(c), 1)
+
+    def test_recheck_on_following_days_splits_passed_and_failed(self):
+        c, _ = radar.update_cohorts([], self.rows, NOW, lambda a: set())
+        calls = []
+
+        def alive(addrs):
+            calls.append(addrs)
+            return {"A", "C"}
+
+        c, _ = radar.update_cohorts(c, self.rows, NOW + dt.timedelta(days=1), alive)
+        self.assertEqual(c[0]["alive"]["1"]["all"], 2)
+        self.assertEqual(c[0]["alive"]["1"]["passed"], 1)
+        self.assertEqual(c[0]["alive"]["1"]["failed"], 1)
+        # same day again: no second recheck
+        radar.update_cohorts(c, self.rows, NOW + dt.timedelta(days=1, hours=2), alive)
+        self.assertEqual(len(calls), 1)
+
+    def test_cohort_stops_after_a_week(self):
+        c, _ = radar.update_cohorts([], self.rows, NOW, lambda a: set())
+        c, _ = radar.update_cohorts(c, self.rows, NOW + dt.timedelta(days=radar.COHORT_DAYS + 1), lambda a: {"A"})
+        self.assertEqual(c[0]["alive"], {})
+
+
+class Helpers(unittest.TestCase):
+    def test_median(self):
+        self.assertEqual(radar.median([3, None, 1, 2]), 2)
+        self.assertEqual(radar.median([1, 2, 3, 4]), 2.5)
+        self.assertIsNone(radar.median([None]))
+
+    def test_pick_token_skips_quote_assets(self):
+        p = {"relationships": {
+            "base_token": {"data": {"id": "solana_So11111111111111111111111111111111111111112"}},
+            "quote_token": {"data": {"id": "solana_MEME111"}}}}
+        self.assertEqual(radar.pick_token(p, {})[0], "MEME111")
+
+    def test_by_dex(self):
+        rows = [{"dex": "PumpSwap", "passed": True}, {"dex": "PumpSwap", "passed": False}, {"dex": "Raydium", "passed": False}]
+        self.assertEqual(radar.by_dex(rows)[0], {"dex": "PumpSwap", "survivors": 2, "passed": 1})
+
+
+if __name__ == "__main__":
+    unittest.main()

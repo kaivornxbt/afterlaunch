@@ -70,6 +70,14 @@
   .tabs button { font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; color: var(--ink); }
   .tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+  .surv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .surv .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .surv svg { width: 100%; height: 200px; display: block; }
+  .legend { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 10px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .mini td, .mini th { font-size: 13px; }
+  .data a { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); text-decoration: none; margin: 0 8px 8px 0; }
+  .data a:hover { background: var(--ink); color: var(--paper); }
   .spark { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
   .spark svg { width: 100%; height: 160px; display: block; }
 
@@ -82,7 +90,7 @@
     .stage { grid-template-columns: 1fr; gap: 6px; } .stage .n { text-align: left; }
     .stage .bar span { position: static; margin-left: 12px; color: #fff; font-size: 13px; }
     .stats { grid-template-columns: 1fr 1fr; } .check { grid-template-columns: 1fr 70px; } .check .meter { grid-column: 1 / -1; }
-    .method { grid-template-columns: 1fr; }
+    .method, .surv { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -101,14 +109,15 @@
   <h2>How it works</h2>
   <div class="method">
     <div>
-      <p><b>1. Launch rate.</b> Coingecko <code>/onchain/networks/solana/new_pools</code>: the newest 100 pools give pools per hour, scaled to a 24h estimate.</p>
+      <p><b>1. Launch rate.</b> Coingecko <code>/onchain/networks/solana/new_pools</code>: the newest 200 pools give pools per hour; the 24h estimate averages the last 24 hourly runs.</p>
       <p><b>2. Survivors.</b> Coingecko <code>/onchain/pools/megafilter</code>: Solana pools created 6 to 24 hours ago with at least $10K liquidity.</p>
       <p><b>3. Token data.</b> Coingecko <code>/onchain/networks/solana/tokens/{address}/info</code>: holder count and top-10 holder share.</p>
     </div>
     <div>
       <p><b>4. Onchain reads.</b> Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: is the mint authority revoked, is the freeze authority revoked. Read from chain, not from a third party.</p>
       <p><b>5. Activity.</b> From the pool: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign.</p>
-      <p><b>6. Publish.</b> A GitHub Action runs the script every hour and commits the JSON this page reads. The API key lives in repository secrets.</p>
+      <p><b>6. Survival cohorts.</b> The first run of each UTC day saves its survivors. For the next 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0. That answers the real question: do these checks predict who lasts?</p>
+      <p><b>7. Publish.</b> A GitHub Action runs the script every hour and commits the JSON this page reads. The API key lives in repository secrets.</p>
     </div>
   </div>
   <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, shown in full above each run. Not financial advice.</div>
@@ -144,6 +153,36 @@ function sparkline(hist) {
   <div class="note">black: day-one survivors with $10K+ liquidity · green: passed all checks · ${hist.length} runs</div>`;
 }
 
+function survival(cohorts) {
+  const measured = cohorts.filter(c => Object.keys(c.alive || {}).length);
+  if (!measured.length) {
+    const first = cohorts[0];
+    return `<div class="spark"><div class="note" style="margin:0">${first
+      ? `First cohort saved ${esc(first.date)}: ${fmt(first.size)} survivor pools, ${fmt(first.size_passed)} passed all checks. Day-1 survival is measured on the next UTC day, then daily for a week.`
+      : "The first daily cohort is saved on the next run."}</div></div>`;
+  }
+  const W = 1000, H = 200, P = 18, days = 7;
+  const x = d => P + d * (W - 2 * P) / days, y = v => H - P - v * (H - 2 * P) / 100;
+  const series = (c, k, size) => [[0, 100], ...Object.entries(c.alive).map(([d, a]) => [+d, size ? 100 * a[k] / size : 0])].sort((a, b) => a[0] - b[0]);
+  const path = pts => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const latest = measured[measured.length - 1];
+  const nFailed = latest.size - latest.size_passed;
+  const grid = [0, 25, 50, 75, 100].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="#c4c5c2" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join("");
+  const curves = measured.map(c => `<path d="${path(series(c, "all", c.size))}" fill="none" stroke="#121212" stroke-opacity=".35" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join("");
+  const split = `<path d="${path(series(latest, "passed", latest.size_passed))}" fill="none" stroke="#16a34a" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <path d="${path(series(latest, "failed", nFailed))}" fill="none" stroke="#dc2626" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+  const rowsT = Object.entries(latest.alive).sort((a, b) => a[0] - b[0]).map(([dd, a]) =>
+    `<tr><td>day ${dd}</td><td>${pct(a.passed, latest.size_passed).toFixed(0)}%</td><td>${pct(a.failed, nFailed).toFixed(0)}%</td><td>${pct(a.all, latest.size).toFixed(0)}%</td></tr>`).join("");
+  return `<div class="surv">
+    <div class="card"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${curves}</svg>
+      <div class="legend"><span><i style="background:#121212;opacity:.4"></i>share of each daily cohort still holding $10K+, day 0 to 7</span></div></div>
+    <div class="card"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${split}</svg>
+      <div class="legend"><span><i style="background:#16a34a"></i>passed all checks on day 0 (${fmt(latest.size_passed)})</span><span><i style="background:#dc2626"></i>failed at least one (${fmt(nFailed)})</span></div></div>
+  </div>
+  <div class="tablewrap" style="margin-top:12px"><table class="mini" style="min-width:0">
+    <thead><tr><th>cohort ${esc(latest.date)}</th><th>passed: still alive</th><th>failed: still alive</th><th>all</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
+}
+
 function rows(list, d) {
   return list.map(t => `<tr>
     <td><span class="sym">${esc(t.symbol || t.name)}</span><span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a></span></td>
@@ -153,16 +192,19 @@ function rows(list, d) {
     <td>${fmt(t.buyers_24h)} / ${fmt(t.sellers_24h)}</td>
     <td>${fmt(t.holders)}</td>
     <td>${t.top10_pct == null ? "–" : t.top10_pct.toFixed(1) + "%"}</td>
+    <td>${t.dev_holding_pct == null ? "–" : t.dev_holding_pct.toFixed(1) + "%"}</td>
+    <td>${t.gt_score ?? "–"}</td>
     <td><span class="dots">${d.checks.map(c => `<i class="${t.checks[c.id] ? "" : "x"}" title="${esc(c.label)}"></i>`).join("")}</span></td>
   </tr>`).join("");
 }
 
 async function main() {
   const app = document.getElementById("app");
-  let d, hist = [];
+  let d, hist = [], cohorts = [];
   try {
     d = await (await fetch("data/latest.json", { cache: "no-store" })).json();
     try { hist = await (await fetch("data/history.json", { cache: "no-store" })).json(); } catch (e) {}
+    try { cohorts = await (await fetch("data/cohorts_summary.json", { cache: "no-store" })).json(); } catch (e) {}
   } catch (e) {
     app.innerHTML = `<div class="err">Could not load data/latest.json</div>`;
     return;
@@ -174,10 +216,12 @@ async function main() {
   const passed = d.tokens.filter(t => t.passed);
   const near = d.tokens.filter(t => !t.passed).slice(0, 15);
   const lowHolders = d.checks.find(c => c.id === "holders");
+  const devKnown = d.tokens.filter(t => t.dev_holding_pct != null).length;
+  const devHeavy = d.tokens.filter(t => (t.dev_holding_pct || 0) >= 5).length;
 
   app.innerHTML = `
   <div class="funnel">
-    <div class="stage"><div class="n">~${fmt(launches)}</div><div class="track"><div class="bar" style="width:${logw(launches) * .6}%"><span>new pools in 24h (est. from ${fmt(Math.round(d.launch_rate_per_hour))}/hour)</span></div></div></div>
+    <div class="stage"><div class="n">~${fmt(launches)}</div><div class="track"><div class="bar" style="width:${logw(launches) * .6}%"><span>new pools in 24h (est., avg ${fmt(Math.round(d.launch_rate_avg_24h || d.launch_rate_per_hour))}/hour over ${d.launch_rate_runs || 1} run${(d.launch_rate_runs || 1) > 1 ? "s" : ""})</span></div></div></div>
     <div class="stage s2"><div class="n">${fmt(surv)}</div><div class="track"><div class="bar" style="width:${logw(surv) * .6}%"><span>still hold $${fmt(d.min_liquidity_usd)}+ liquidity after ${d.window_hours[0]}–${d.window_hours[1]}h</span></div></div></div>
     <div class="stage s3"><div class="n">${fmt(pass)}</div><div class="track"><div class="bar" style="width:${logw(pass) * .6}%"><span>pass all ${d.checks.length} onchain checks</span></div></div></div>
   </div>
@@ -187,7 +231,7 @@ async function main() {
     <div class="stat"><div class="v">${fmt(d.median_holders)}</div><div class="l">median holders among day-one survivors</div></div>
     <div class="stat"><div class="v">${fmt(lowHolders.failed)}</div><div class="l">survivors with fewer than 100 holders</div></div>
     <div class="stat"><div class="v">${fmt(d.rpc_checked)}</div><div class="l">mint accounts read directly from Solana</div></div>
-    <div class="stat"><div class="v">${fmt(d.coingecko_calls)}</div><div class="l">Coingecko API calls this run</div></div>
+    <div class="stat"><div class="v">${fmt(devHeavy)}</div><div class="l">survivors where the dev wallet still holds 5%+ (of ${fmt(devKnown)} with dev data)</div></div>
   </div>
 
   <h2>The seven checks · ${fmt(d.tokens_checked)} survivor tokens</h2>
@@ -200,12 +244,27 @@ async function main() {
   <h2>Tokens</h2>
   <div class="tabs"><button class="on" data-t="pass">passed all checks (${passed.length})</button><button data-t="near">closest misses</button></div>
   <div class="tablewrap"><table>
-    <thead><tr><th>token</th><th>age</th><th>liquidity</th><th>24h vol</th><th>buyers / sellers</th><th>holders</th><th>top 10</th><th>checks</th></tr></thead>
+    <thead><tr><th>token</th><th>age</th><th>liquidity</th><th>24h vol</th><th>buyers / sellers</th><th>holders</th><th>top 10</th><th>dev</th><th>GT score</th><th>checks</th></tr></thead>
     <tbody id="tb">${rows(passed, d)}</tbody>
   </table></div>
 
+  <h2>Do the checks predict who lasts?</h2>
+  ${survival(cohorts)}
+
+  <h2>Survivors by DEX</h2>
+  <div class="tablewrap"><table class="mini" style="min-width:0">
+    <thead><tr><th>dex / launchpad</th><th>day-one survivors</th><th>passed all checks</th><th>pass rate</th></tr></thead>
+    <tbody>${(d.by_dex || []).map(x => `<tr><td>${esc(x.dex)}</td><td>${fmt(x.survivors)}</td><td>${fmt(x.passed)}</td><td>${pct(x.passed, x.survivors).toFixed(1)}%</td></tr>`).join("")}</tbody>
+  </table></div>
+
   <h2>Trend</h2>
-  <div class="spark">${sparkline(hist)}</div>`;
+  <div class="spark">${sparkline(hist)}</div>
+
+  <h2>Open data</h2>
+  <div class="data">
+    <a href="data/latest.json">latest.json</a><a href="data/history.csv">history.csv</a><a href="data/cohorts_summary.json">cohorts_summary.json</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/docs/data/daily">daily snapshots (json + csv)</a>
+  </div>
+  <div class="note">Free to reuse. ${fmt(d.coingecko_calls)} Coingecko API calls in this run.</div>`;
 
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
     document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
