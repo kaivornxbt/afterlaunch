@@ -135,6 +135,36 @@ class Groups(unittest.TestCase):
         self.assertNotIn("—", text)
 
 
+class AgeCurve(unittest.TestCase):
+    class FakeCG:
+        """Megafilter stand-in: 25 pools per window, 7 of them trading, paged 20 at a time."""
+        def __init__(self):
+            self.queries = []
+
+        def get(self, path):
+            self.queries.append(path)
+            total = 7 if "h24_volume_usd_min" in path else 25
+            page = int(path.rsplit("page=", 1)[1])
+            n = max(0, min(20, total - 20 * (page - 1)))
+            dex = [{"type": "dex", "id": "pump-fun", "attributes": {"name": "Pump.fun"}}]
+            rows = [{"relationships": {"dex": {"data": {"id": "pump-fun" if i % 2 else "raydium"}}}} for i in range(n)]
+            return {"data": rows, "included": dex}
+
+    def test_counts_held_and_active_per_age(self):
+        cg = self.FakeCG()
+        days = radar.age_curve(cg, days=2)
+        self.assertEqual([d["day"] for d in days], [0, 1, 2])
+        self.assertEqual(days[0]["window_hours"], radar.AGE_MAX_H - radar.AGE_MIN_H)
+        self.assertEqual(days[1]["window_hours"], 24)
+        for d in days:
+            self.assertEqual((d["held"], d["active"], d["capped"]), (25, 7, False))
+            self.assertEqual(sum(d["active_by_dex"].values()), 7)
+            self.assertEqual(d["active_by_dex"]["Pump.fun"], 3)
+            self.assertEqual(d["active_bonding_curve"], 3)
+        self.assertTrue(any("pool_created_hour_min=24&pool_created_hour_max=48" in q for q in cg.queries))
+        self.assertTrue(any(f"h24_volume_usd_min={radar.ACTIVE_VOL_USD}" in q for q in cg.queries))
+
+
 class Helpers(unittest.TestCase):
     def test_median(self):
         self.assertEqual(radar.median([3, None, 1, 2]), 2)

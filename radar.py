@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "long-tail-radar/0.5"
+UA = "long-tail-radar/0.6"
 CG = "https://pro-api.coingecko.com/api/v3/onchain"
 QUOTES = {
     "So11111111111111111111111111111111111111112",   # wSOL
@@ -155,6 +155,49 @@ def survivors(cg, max_pages):
         if len(batch) < 20:
             break
     return pools, meta, pages == max_pages
+
+
+CURVE_DAYS = 30
+ACTIVE_VOL_USD = 1_000  # a pool counts as active if it also traded this much in the last 24h
+
+
+def _count_window(cg, lo, hi, extra="", max_pages=60):
+    q = (f"/pools/megafilter?networks=solana&pool_created_hour_min={lo}&pool_created_hour_max={hi}"
+         f"&reserve_in_usd_min={MIN_LIQ_USD}{extra}&sort=reserve_in_usd_desc&include=dex")
+    n, dexes, curve = 0, {}, 0
+    for p in range(1, max_pages + 1):
+        r = cg.get(q + f"&page={p}")
+        meta = {inc["id"]: inc.get("attributes", {}) for inc in r.get("included", [])}
+        batch = r.get("data", [])
+        for pool in batch:
+            dex_id = pool.get("relationships", {}).get("dex", {}).get("data", {}).get("id", "")
+            name = (meta.get(dex_id) or {}).get("name") or dex_id or "unknown"
+            dexes[name] = dexes.get(name, 0) + 1
+            curve += dex_id in BONDING_CURVE_DEXES
+        n += len(batch)
+        if len(batch) < 20:
+            return n, dexes, curve, False
+    return n, dexes, curve, True
+
+
+def age_curve(cg, days=CURVE_DAYS):
+    """Pools still holding MIN_LIQ_USD+ at each age, day 0..days, from megafilter by creation time.
+
+    `held` counts pools with the liquidity floor only; `active` also requires ACTIVE_VOL_USD+ of
+    24h volume, because many old pools keep a large reserve that nobody trades. Day 0 is the
+    6-24h window the funnel uses (18 hours wide), every other day a full 24 hours. Read across
+    ages this is a survival curve available on day one; it assumes launch volume was roughly
+    steady over the month, and the page says so.
+    """
+    out = []
+    for d in range(0, days + 1):
+        lo, hi = (AGE_MIN_H, AGE_MAX_H) if d == 0 else (24 * d, 24 * (d + 1))
+        held, _, _, cap1 = _count_window(cg, lo, hi)
+        active, dexes, curve, cap2 = _count_window(cg, lo, hi, f"&h24_volume_usd_min={ACTIVE_VOL_USD}")
+        out.append({"day": d, "window_hours": hi - lo, "held": held, "active": active,
+                    "active_bonding_curve": curve, "capped": cap1 or cap2,
+                    "active_by_dex": dict(sorted(dexes.items(), key=lambda x: -x[1]))})
+    return out
 
 
 def pick_token(pool, meta):
@@ -582,6 +625,16 @@ def main():
     write_json(os.path.join(out, "cohorts.json"), cohorts, indent=None)
     write_json(os.path.join(out, "cohorts_summary.json"),
                [{k: c[k] for k in ("date", "size", "size_passed", "alive")} for c in cohorts])
+    curve_path = os.path.join(out, "age_curve.json")
+    curve = read_json(curve_path, None)
+    if new_day or not curve or curve.get("date") != now.date().isoformat() or "active_volume_usd" not in curve:
+        try:
+            days = age_curve(cg)
+            write_json(curve_path, {"date": now.date().isoformat(), "generated_at": now.isoformat(timespec="seconds"),
+                                    "min_liquidity_usd": MIN_LIQ_USD, "active_volume_usd": ACTIVE_VOL_USD,
+                                    "launches_per_day": digest["est_launches_24h"], "days": days})
+        except urllib.error.HTTPError as e:
+            print(f"age curve skipped: {e}", file=sys.stderr)
     if new_day:
         day = now.date().isoformat()
         write_json(os.path.join(out, "daily", f"{day}.json"), digest)

@@ -6,7 +6,9 @@ How many new Solana pools survive their first day, and how many of the survivors
 
 Live page: https://kaivorn.xyz/long-tail-radar/ (updates every hour)
 
-Built for the **Long-Tail Solana Hackathon** by Coingecko API × Superteam, track: Analytics, Data & Media.
+Built for the **Long-Tail Solana Hackathon** by Coingecko API × Superteam, track: Analytics, Data & Media. Started from scratch during the hackathon: first commit on 2026-12-05, every change since is in the git history and [CHANGELOG.md](CHANGELOG.md).
+
+On-chain data powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=longtailradar&utm_medium=referral) and [GeckoTerminal](https://www.geckoterminal.com/?utm_source=longtailradar&utm_medium=referral).
 
 ![Long Tail Radar](docs/assets/screenshot.jpg)
 
@@ -31,20 +33,24 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 | No risky Token-2022 extensions (transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority) | Solana RPC |
 
 5. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
-6. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+6. **30-day age curve**: once a day, for every age from 0 to 30 days, how many pools still hold $10K+ and still trade $1K+ a day, by launchpad. Pools that keep a big reserve but never trade are counted apart, because many old pools look alive on liquidity alone.
+7. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
 
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 
 It is a risk filter, not a recommendation. Passing every check does not make a token safe, and failing one does not prove a scam. Not financial advice.
 
-## Coingecko endpoints used
+## How Coingecko API is used
+
+Coingecko onchain data is the backbone: it decides which pools exist, which survived, who holds the token and whether the pool still trades. Endpoints:
 
 - `GET /onchain/networks/solana/new_pools`: launch rate
 - `GET /onchain/pools/megafilter`: day-one survivors (`networks=solana`, `pool_created_hour_min=6`, `pool_created_hour_max=24`, `reserve_in_usd_min=10000`)
 - `GET /onchain/networks/solana/tokens/{address}/info`: holder count and distribution, dev holding, launchpad status, GT score
 - `GET /onchain/networks/solana/pools/multi/{addresses}`: daily cohort rechecks, 50 pools per call
+- `GET /onchain/pools/megafilter` again, once a day, for the 30-day age curve: `pool_created_hour_min/max` in 24h steps back to 744h, `reserve_in_usd_min=10000`, with and without `h24_volume_usd_min=1000`
 
-The Coingecko data drives every stage: which pools count as survivors, who holds the token, and whether the pool actually trades.
+Five of the eight checks and every survival number come from Coingecko. The radar spends roughly 60 to 120 calls an hour, plus a once-a-day 30-day age curve.
 
 ## How it fits together
 
@@ -71,6 +77,7 @@ Everything the page shows is plain files, free to reuse:
 | `docs/data/history.json` / `history.csv` | one row per hourly run |
 | `docs/data/cohorts_summary.json` | daily cohorts and their day 1-7 survival |
 | `docs/data/daily/YYYY-MM-DD.json` / `.csv` | first snapshot of each day |
+| `docs/data/age_curve.json` | once a day: pools still holding $10K+ and still trading at each age 0-30 days, by launchpad |
 | `docs/data/onchain.json` | Solana Memo signatures for each daily snapshot |
 | `reports/YYYY-MM-DD.md` | plain-language daily report |
 | `reports/YYYY-MM-DD-post.txt` | draft X post with the day's numbers, reviewed by a human before posting |
@@ -78,7 +85,10 @@ Everything the page shows is plain files, free to reuse:
 
 Field by field: [docs/SCHEMA.md](docs/SCHEMA.md).
 
-## Solana integration
+## How Solana is used
+
+Solana is both the subject and the audit trail: every pool tracked is a Solana pool, the token safety checks read Solana accounts directly, and each daily snapshot is anchored on Solana so anyone can check it was not edited.
+
 
 Mint authority, freeze authority and Token-2022 extensions are read straight from the chain: one `getMultipleAccounts` call per 100 mints with `jsonParsed` encoding, which covers both SPL Token and Token-2022 mints.
 
@@ -99,7 +109,7 @@ Python 3.10+, standard library only.
 
 ```bash
 # put your key in a local .env (gitignored), never in code
-echo "CG_PRO_API_KEY=your_key" > .env
+cp .env.example .env   # then fill in CG_PRO_API_KEY
 python radar.py
 python -m http.server -d docs 8000   # open http://localhost:8000
 ```

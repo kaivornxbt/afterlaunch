@@ -70,6 +70,22 @@ One entry per UTC day: `{date, size, size_passed, alive}`. `alive["N"]` is `{che
 
 The first `latest.json` of each UTC day, frozen, plus the token rows as CSV. Daily JSON files are never rewritten, which is what makes the onchain anchor meaningful.
 
+## age_curve.json
+
+Written once per UTC day. Top level: `date`, `generated_at`, `min_liquidity_usd` (10000), `active_volume_usd` (1000), `launches_per_day` (24h launch estimate at the time), `days[]`.
+
+| field | meaning |
+|---|---|
+| `day` | pool age in days; 0 is the 6-24h window the funnel uses |
+| `window_hours` | width of the creation-time window (18 for day 0, else 24) |
+| `held` | pools created in that window that hold `min_liquidity_usd`+ now |
+| `active` | of those, pools that also traded `active_volume_usd`+ in the last 24h |
+| `active_bonding_curve` | active pools still on a launchpad bonding curve |
+| `active_by_dex` | active pools per DEX / launchpad name |
+| `capped` | true if a window hit the page limit (counts are then a floor) |
+
+Reading across `day` gives a survival curve from one snapshot; it assumes launch volume was roughly steady over the month. Use `active` for survival. `held` is kept for transparency but includes many pools with a large reserve and no trading, and it drops sharply after day 6 for reasons on the data side we have not pinned down, so the page does not chart it.
+
 ## onchain.json
 
 `[{date, file, sha256, memo, signature, slot, signer}]`. `sha256` is computed over the published file with LF line endings. The same hash is in the Memo of `signature` on Solana mainnet.
