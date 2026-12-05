@@ -8,6 +8,8 @@
 - Renamed from Long Tail Radar to Afterlaunch; new home kaivorn.xyz/afterlaunch (the old URL redirects)
 - "How it works" as an expandable list, plus a short questions section
 - Live token checker: any Solana mint or pool address gets the 8 checks in the browser (GeckoTerminal public API + Solana RPC), shareable with `?t=<mint>`
+- Share a check: "copy image" draws a 1200x675 card, "post on X" opens a prefilled post with the check link
+- Fix: failed checks in the token popup showed no red mark (the close button style hid them)
 
 ## v0.5.0 (2026-12-05)
 

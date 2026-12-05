@@ -243,8 +243,8 @@
   .pop.open .veil { opacity: 1; }
   .pop .box { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px 26px 22px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.5); opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .25s, transform .45s cubic-bezier(.2,1.25,.4,1); }
   .pop.open .box { opacity: 1; transform: none; }
-  .pop .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink); }
-  .pop .x:hover { background: var(--ink); color: var(--paper); }
+  .pop .box > .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink); }
+  .pop .box > .x:hover { background: var(--ink); color: var(--paper); }
   .pop h3 { margin: 0 40px 4px 0; font-size: 26px; letter-spacing: -.02em; }
   .pop .meta { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-bottom: 18px; }
   .pop .verdict { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 99px; margin-bottom: 16px; background: rgba(220,38,38,.12); color: var(--red); }
@@ -559,10 +559,15 @@ function tokenPop(t, d) {
       <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">GeckoTerminal ↗</a>
       <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">Solscan ↗</a>
       <button data-copy="${esc(t.token)}">copy mint</button>
+      <button data-img>copy image</button>
+      <button data-x>post on X</button>
     </div>
     <div class="note">${t._live ? `Checked live just now: ${esc(t._liveNote || "")} On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> + Solana RPC.` : "Snapshot from the latest hourly run."} A risk filter, not a recommendation.</div>`);
   const b = el.querySelector("[data-copy]");
   b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "copied"; });
+  const checks = d.checks;
+  el.querySelector("[data-img]").onclick = e => shareImage(t, checks, e.currentTarget);
+  el.querySelector("[data-x]").onclick = () => window.open(xIntent(t, checks), "_blank", "noopener");
 }
 
 function checkPop(c, d, all, amm) {
@@ -733,6 +738,107 @@ function countdown() {
   tick(); setInterval(tick, 30000);
 }
 
+
+
+// ---- share a check: card image (canvas, no libraries) + prefilled X post ----
+function checkLink(t) { return `https://kaivorn.xyz/afterlaunch/?t=${t.token}`; }
+const FAIL_TXT = { mint_revoked: "mint authority still active", freeze_revoked: "freeze authority still active", holders: "under 100 holders",
+  top10: "top 10 share out of range", buyers: "under 50 buyers in 24h", sellers: "too few sellers", turnover: "liquidity barely trades", token2022: "risky Token-2022 extension" };
+function xIntent(t, checks) {
+  const fails = checks.filter(c => !t.checks[c.id]);
+  const sym = t.symbol ? `$${String(t.symbol).replace(/[^A-Za-z0-9_]/g, "").slice(0, 12)}` : `${t.token.slice(0, 6)}…`;
+  const head = t.pool_type === "bonding_curve" ? `${sym} is still on a bonding curve. Afterlaunch onchain checks: ${checks.length - fails.length}/${checks.length} pass.`
+    : fails.length ? `Ran ${sym} through Afterlaunch: fails ${fails.length} of ${checks.length} onchain checks (${fails.map(c => FAIL_TXT[c.id] || c.label.toLowerCase()).join(", ")}).`
+    : `Ran ${sym} through Afterlaunch: passes all ${checks.length} onchain checks.`;
+  const text = `${head}\n\nMint and freeze authority, holders, top 10 share, real buyers and sellers, Token-2022 extensions. Not advice, just checks.\n\nCheck any Solana token, via @kaivornxbt`;
+  return `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(checkLink(t))}`;
+}
+
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fit(g, text, max) { let s = String(text); while (s.length > 1 && g.measureText(s).width > max) s = s.slice(0, -2) + "…"; return s; }
+
+async function drawCard(t, checks) {
+  try { await document.fonts.ready; } catch (e) { /* older browsers */ }
+  const W = 1200, H = 675, S = 2;
+  const cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+  const g = cv.getContext("2d"); g.scale(S, S);
+  const dark = document.documentElement.dataset.theme === "dark";
+  const C = dark ? { bg: "#121312", paper: "#1b1c1b", ink: "#ecebe8", mute: "#8b8984", line: "#2d2e2c", green: "#22c55e", red: "#ef4444" }
+                 : { bg: "#d8d9d7", paper: "#e8e9e7", ink: "#121212", mute: "#6c6a66", line: "#c4c5c2", green: "#16a34a", red: "#dc2626" };
+  const sans = '"Instrument Sans", system-ui, sans-serif', mono = '"JetBrains Mono", ui-monospace, monospace';
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, C.bg); grad.addColorStop(1, dark ? "#0d0e0d" : "#cfd0ce");
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+
+  // header
+  g.fillStyle = C.ink; g.font = `700 22px ${mono}`; g.textBaseline = "alphabetic"; g.fillText("afterlaunch", 60, 74);
+  g.fillStyle = C.mute; g.font = `500 18px ${mono}`; g.textAlign = "right";
+  g.fillText(new Date().toUTCString().slice(5, 22) + (t._live ? " UTC · live check" : " UTC · hourly run"), W - 60, 74); g.textAlign = "left";
+
+  // token + verdict
+  const fails = checks.filter(c => !t.checks[c.id]).length, bc = t.pool_type === "bonding_curve";
+  g.fillStyle = C.ink; g.font = `700 64px ${sans}`; g.fillText(fit(g, t.symbol || t.name || "token", 560), 60, 160);
+  g.fillStyle = C.mute; g.font = `500 18px ${mono}`;
+  g.fillText(fit(g, `${t.dex || ""} · ${t.token.slice(0, 6)}…${t.token.slice(-4)}`, 560), 60, 196);
+  const vtxt = bc ? "still on a bonding curve" : fails ? `fails ${fails} of ${checks.length} checks` : `passes all ${checks.length} checks`;
+  const vcol = bc ? C.mute : fails ? C.red : C.green;
+  g.font = `700 20px ${mono}`; const vw = g.measureText(vtxt).width + 36;
+  g.fillStyle = vcol + "22"; rr(g, 60, 220, vw, 42, 21); g.fill();
+  g.fillStyle = vcol; g.fillText(vtxt, 78, 248);
+
+  // stats grid
+  const stats = [[usd(t.liquidity_usd), "liquidity"], [usd(t.volume_24h_usd), "24h volume"], [fmt(t.holders), "holders"],
+    [t.top10_pct == null ? "–" : t.top10_pct.toFixed(1) + "%", "top 10 share"], [`${fmt(t.buyers_24h)} / ${fmt(t.sellers_24h)}`, "buyers / sellers 24h"],
+    [t.age_h == null ? "–" : t.age_h >= 48 ? `${Math.round(t.age_h / 24)}d` : `${t.age_h}h`, "pool age"]];
+  stats.forEach(([v, l], i) => {
+    const x = 60 + (i % 3) * 186, y = 292 + Math.floor(i / 3) * 104;
+    g.fillStyle = C.paper; rr(g, x, y, 174, 92, 16); g.fill();
+    g.fillStyle = C.ink; let fs = 26; g.font = `700 ${fs}px ${mono}`; while (fs > 16 && g.measureText(v).width > 140) { fs -= 2; g.font = `700 ${fs}px ${mono}`; } g.fillText(fit(g, v, 140), x + 18, y + 44);
+    g.fillStyle = C.mute; g.font = `500 15px ${sans}`; g.fillText(l, x + 18, y + 72);
+  });
+
+  // checks list
+  g.fillStyle = C.paper; rr(g, 650, 112, 490, 386, 20); g.fill();
+  checks.forEach((c, i) => {
+    const y = 152 + i * 44, ok = !!t.checks[c.id];
+    g.fillStyle = ok ? C.green : C.red; rr(g, 676, y - 20, 26, 26, 7); g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 3; g.lineCap = "round"; g.beginPath();
+    if (ok) { g.moveTo(683, y - 7); g.lineTo(688, y - 2); g.lineTo(696, y - 12); }
+    else { g.moveTo(683, y - 13); g.lineTo(695, y - 1); g.moveTo(695, y - 13); g.lineTo(683, y - 1); }
+    g.stroke();
+    g.fillStyle = C.ink; g.font = `500 19px ${sans}`; g.fillText(fit(g, (RULES[c.id] || [c.label])[0], 400), 718, y);
+  });
+
+  // footer
+  g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(60, 562); g.lineTo(W - 60, 562); g.stroke();
+  g.fillStyle = C.ink; g.font = `700 22px ${mono}`; g.fillText("kaivorn.xyz/afterlaunch", 60, 606);
+  g.fillStyle = C.mute; g.font = `500 17px ${mono}`;
+  g.fillText("check any Solana token · by @kaivornxbt", 60, 636);
+  g.textAlign = "right"; g.fillText("Coingecko onchain data + Solana RPC", W - 60, 606); g.fillText("a risk filter, not financial advice", W - 60, 636); g.textAlign = "left";
+  return cv;
+}
+
+async function shareImage(t, checks, btn) {
+  const label = btn.textContent;
+  btn.textContent = "drawing…";
+  try {
+    const cv = await drawCard(t, checks);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    let copied = false;
+    if (navigator.clipboard && window.ClipboardItem) {
+      try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); copied = true; } catch (e) { /* fall back to download */ }
+    }
+    if (!copied) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `afterlaunch-${(t.symbol || t.token.slice(0, 6)).replace(/[^A-Za-z0-9_-]/g, "")}.png`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    btn.textContent = copied ? "image copied · paste it in your post" : "image saved";
+  } catch (e) {
+    btn.textContent = "could not draw the image";
+  }
+  setTimeout(() => { btn.textContent = label; }, 3500);
+}
 
 // ---- live check for any Solana token (no API key: GeckoTerminal public API + public Solana RPC) ----
 const GT = "https://api.geckoterminal.com/api/v2/networks/solana";
