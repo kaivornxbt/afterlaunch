@@ -839,7 +839,7 @@ async function liveCheck(input) {
   if (hcount == null) note += "holder data not available yet (common for tokens a few hours old). ";
   const ageH = created ? (Date.now() - created) / 36e5 : null;
   return {
-    _live: true, _liveNote: note + (top ? `largest pool by liquidity on ${dexNames[dexId] || dexId || "a DEX"}.` : ""),
+    _live: true, _liveNote: note + (top ? `pool with the most liquidity among its top ${plist.length} on GeckoTerminal (${dexNames[dexId] || dexId || "a DEX"}).` : ""),
     _badge: known ? "also in today's day-one survivors" : null,
     pool: pa.address || "", name: ia.name || (pa.name || "").split(" / ")[0], symbol: ia.symbol, token: addr,
     dex: top ? (dexNames[dexId] || dexId) : "no pool", pool_type: CURVE_DEXES.has(dexId) ? "bonding_curve" : "amm",
