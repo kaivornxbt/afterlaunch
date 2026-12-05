@@ -1,6 +1,6 @@
 # Data schema
 
-All files live in `docs/data/` and are served at `https://kaivorn.xyz/long-tail-radar/data/`. Times are UTC ISO 8601. Money is USD. Files are rewritten every hourly run unless noted.
+All files live in `docs/data/` and are served at `https://kaivorn.xyz/afterlaunch/data/`. Times are UTC ISO 8601. Money is USD. Files are rewritten every hourly run unless noted.
 
 ## latest.json
 

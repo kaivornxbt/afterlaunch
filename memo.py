@@ -42,7 +42,7 @@ def file_hash(path):
 
 
 def memo_text(date, digest_hex):
-    return f"long-tail-radar | solana day-one survivors | {date} | daily/{date}.json | sha256:{digest_hex}"
+    return f"afterlaunch | solana day-one survivors | {date} | daily/{date}.json | sha256:{digest_hex}"
 
 
 def main():

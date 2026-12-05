@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Long Tail Radar: how many new Solana pools survive their first day,
+"""Afterlaunch: how many new Solana pools survive their first day,
 and how many of the survivors pass basic onchain checks.
 
 Pipeline
@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "long-tail-radar/0.6"
+UA = "afterlaunch/0.6"
 CG = "https://pro-api.coingecko.com/api/v3/onchain"
 QUOTES = {
     "So11111111111111111111111111111111111111112",   # wSOL
@@ -447,9 +447,9 @@ def write_report(path, d, cohorts, hist):
 
     amm = d["survivors_amm"]
     lines = [
-        f"# Long Tail Radar, {day}",
+        f"# Afterlaunch, {day}",
         "",
-        f"Snapshot taken {d['generated_at']} UTC. Live page: https://kaivorn.xyz/long-tail-radar/",
+        f"Snapshot taken {d['generated_at']} UTC. Live page: https://kaivorn.xyz/afterlaunch/",
         "",
         "## Funnel",
         "",
@@ -517,7 +517,7 @@ def write_post(path, d, cohorts):
         f"→ {d.get('risky_extension_tokens', 0):,} carry risky Token-2022 extensions",
         "→ the daily snapshot's hash goes onchain with a Solana Memo",
         "",
-        "Data: @coingecko_api onchain endpoints + Solana RPC. Live: kaivorn.xyz/long-tail-radar",
+        "Data: @coingecko_api onchain endpoints + Solana RPC. Live: kaivorn.xyz/afterlaunch",
         "",
         CLOSERS[dt.date.fromisoformat(day).toordinal() % len(CLOSERS)],
         "",

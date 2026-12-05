@@ -5,6 +5,7 @@
 - 30-day age curve (`docs/data/age_curve.json`, once a day): for each age 0-30 days, Solana pools that still hold $10K+ (`held`) and that also trade $1K+ a day (`active`), by DEX and launchpad
 - Pools with a large reserve but no trading are reported apart instead of counted as alive
 - Coingecko API / GeckoTerminal attribution next to the data, `.env.example`
+- Renamed from Long Tail Radar to Afterlaunch; new home kaivorn.xyz/afterlaunch (the old URL redirects)
 
 ## v0.5.0 (2026-12-05)
 

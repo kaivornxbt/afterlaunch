@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Long Tail Radar · how many new Solana pools survive day one</title>
+<title>Afterlaunch · what happens to new Solana pools after launch</title>
 <meta name="description" content="Hourly funnel of new Solana DEX pools: launches, day-one survivors with real liquidity, onchain checks, 7-day survival cohorts. Coingecko API + Solana RPC, anchored on Solana.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Long Tail Radar · how many new Solana pools survive day one">
-<meta property="og:description" content="About 50,000 pools launch on Solana every day. This radar counts how many survive, checks them onchain, and follows them for a week.">
-<meta property="og:url" content="https://kaivorn.xyz/long-tail-radar/">
-<meta property="og:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.jpg">
+<meta property="og:title" content="Afterlaunch · what happens to new Solana pools after launch">
+<meta property="og:description" content="About 50,000 pools launch on Solana every day. Afterlaunch counts how many survive, checks them onchain, and follows them for a week.">
+<meta property="og:url" content="https://kaivorn.xyz/afterlaunch/">
+<meta property="og:image" content="https://kaivorn.xyz/afterlaunch/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kaivornxbt">
-<meta name="twitter:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.jpg">
+<meta name="twitter:image" content="https://kaivorn.xyz/afterlaunch/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23e8e9e7'/%3E%3Crect x='7' y='15' width='11' height='4' rx='2' fill='%239a9a96'/%3E%3Crect x='7' y='21' width='5' height='4' rx='2' fill='%2316a34a'/%3E%3C/svg%3E">
 <script>try { if (localStorage.getItem("ltr-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,7 +259,7 @@
 <body>
 <div class="wrap">
   <header>
-    <b>long tail radar</b>
+    <b>afterlaunch</b>
     <nav><a href="#checks">checks</a><a href="#tokens">tokens</a><a href="#survival">survival</a><a href="#curve">30d</a><a href="#anchors">onchain</a><a href="#data">data</a><a href="#how">how it works</a><a href="verify.html">verify</a></nav>
     <div class="hright"><div class="live" id="live"><i></i><span id="updated">loading…</span></div>
     <button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div>
@@ -267,7 +267,7 @@
   <div id="stale"></div>
 
   <h1>How many new Solana pools <span>survive their first day?</span></h1>
-  <p class="lede">Every hour this radar counts new Solana DEX pools, keeps the ones that still hold real liquidity 6 to 24 hours after launch, runs eight onchain checks on each token, and follows every day's survivors for a week. Coingecko onchain data plus direct Solana RPC reads, with each daily snapshot anchored on Solana. Numbers only, no picks.</p>
+  <p class="lede">Every hour Afterlaunch counts new Solana DEX pools, keeps the ones that still hold real liquidity 6 to 24 hours after launch, runs eight onchain checks on each token, and follows every day's survivors for a week. Coingecko onchain data plus direct Solana RPC reads, with each daily snapshot anchored on Solana. Numbers only, no picks.</p>
 
   <div class="stream" id="stream" hidden><canvas id="streamc" aria-label="Live view: one dot per new Solana pool, at the measured launch pace"></canvas>
     <div class="lab"><span><span class="pulse"></span><b id="sn">0</b> new Solana <span id="spl">pools</span> since you opened this page, at the live pace of <b id="sr">–</b></span>
@@ -295,8 +295,8 @@
   <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, listed with every check above. Not financial advice.</div>
 
   <footer>
-    <span>Built for the Long-Tail Solana Hackathon by Coingecko API × Superteam · on-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=longtailradar&utm_medium=referral">Coingecko API</a> and <a href="https://www.geckoterminal.com/?utm_source=longtailradar&utm_medium=referral">GeckoTerminal</a> + Solana RPC</span>
-    <span>by <a href="https://x.com/kaivornxbt">@kaivornxbt</a> · <a href="https://github.com/kaivornxbt/long-tail-radar">source</a> · MIT</span>
+    <span>Built for the Long-Tail Solana Hackathon by Coingecko API × Superteam · on-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral">Coingecko API</a> and <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral">GeckoTerminal</a> + Solana RPC</span>
+    <span>by <a href="https://x.com/kaivornxbt">@kaivornxbt</a> · <a href="https://github.com/kaivornxbt/afterlaunch">source</a> · MIT</span>
   </footer>
 </div>
 
@@ -385,7 +385,7 @@ function groupSurvival(cohorts) {
 }
 
 function ageCurve(c) {
-  if (!c || !(c.days || []).length || c.days[0].active == null) return `<div class="spark"><div class="note" style="margin:0">Once a day the radar counts, for every age from 0 to 30 days, how many Solana pools still hold $10K+ and still trade. The first curve lands with the next daily run.</div></div>`;
+  if (!c || !(c.days || []).length || c.days[0].active == null) return `<div class="spark"><div class="note" style="margin:0">Once a day Afterlaunch counts, for every age from 0 to 30 days, how many Solana pools still hold $10K+ and still trade. The first curve lands with the next daily run.</div></div>`;
   const days = c.days, per24 = x => x.day === 0 ? x.active * 24 / x.window_hours : x.active;
   const vals = days.map(per24), max = Math.max(...vals, 1);
   const W = 1000, H = 220, P = 8, bw = (W - 2 * P) / days.length;
@@ -408,13 +408,13 @@ function ageCurve(c) {
     <thead><tr><th>dex / launchpad</th><th>day 0</th><th>days 1–7</th><th>days 8–30</th></tr></thead>
     <tbody>${top.map(([g, v]) => `<tr><td>${esc(g)}</td><td>${fmt(v[0])}</td><td>${fmt(v[1])}</td><td>${fmt(v[2])}</td></tr>`).join("")}</tbody>
   </table></div>
-  <div class="note">Read across ages from one snapshot (${esc(c.date)}), so it assumes launches were roughly steady over the month. Counts pools, not tokens: at older ages some bars are new pairs for established tokens, not fresh launches. Many older pools still show $10K+ of liquidity but traded less than $${fmt(c.active_volume_usd)} in a day; they are left out, since a reserve nobody trades says little. On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=longtailradar&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> (megafilter by pool creation time), refreshed once a day.</div>`;
+  <div class="note">Read across ages from one snapshot (${esc(c.date)}), so it assumes launches were roughly steady over the month. Counts pools, not tokens: at older ages some bars are new pairs for established tokens, not fresh launches. Many older pools still show $10K+ of liquidity but traded less than $${fmt(c.active_volume_usd)} in a day; they are left out, since a reserve nobody trades says little. On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> (megafilter by pool creation time), refreshed once a day.</div>`;
 }
 
 function buildLog(log) {
   if (!log.length) return "";
   return `<div class="card log">${log.map((e, i) => `<div class="it${i === 0 ? " now" : ""}"><span class="d">${esc(e.date)}</span><span class="v">${esc(e.version)}</span><span>${esc(e.text)}</span></div>`).join("")}</div>
-  <div class="note">Full history in <a href="https://github.com/kaivornxbt/long-tail-radar/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</div>`;
+  <div class="note">Full history in <a href="https://github.com/kaivornxbt/afterlaunch/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</div>`;
 }
 
 function anchors(log) {
@@ -738,7 +738,7 @@ async function main() {
     <tbody id="tb">${rows(passed, d)}</tbody>
   </table></div>
   <div class="note" id="tbnote">Hover the squares for each check. Links open GeckoTerminal and Solscan.</div>
-  <div class="note attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=longtailradar&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · <a href="https://www.geckoterminal.com/?utm_source=longtailradar&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a></div>
+  <div class="note attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a></div>
 
   <h2 id="survival">Do the checks predict who lasts?</h2>
   ${survival(cohorts)}
@@ -767,7 +767,7 @@ async function main() {
 
   <h2 id="data">Open data</h2>
   <div class="data">
-    <a href="data/latest.json">latest.json</a><a href="data/history.csv">history.csv</a><a href="data/cohorts_summary.json">cohorts_summary.json</a><a href="data/onchain.json">onchain.json</a><a href="data/age_curve.json">age_curve.json</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/docs/data/daily">daily snapshots</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/reports">daily reports</a><a href="https://github.com/kaivornxbt/long-tail-radar/blob/main/docs/SCHEMA.md">schema</a>
+    <a href="data/latest.json">latest.json</a><a href="data/history.csv">history.csv</a><a href="data/cohorts_summary.json">cohorts_summary.json</a><a href="data/onchain.json">onchain.json</a><a href="data/age_curve.json">age_curve.json</a><a href="https://github.com/kaivornxbt/afterlaunch/tree/main/docs/data/daily">daily snapshots</a><a href="https://github.com/kaivornxbt/afterlaunch/tree/main/reports">daily reports</a><a href="https://github.com/kaivornxbt/afterlaunch/blob/main/docs/SCHEMA.md">schema</a>
   </div>
   <div class="note">Free to reuse (MIT). This run: ${fmt(d.coingecko_calls)} Coingecko API calls, ${fmt(d.rpc_checked)} mints read from Solana${d.run_seconds ? `, ${Math.round(d.run_seconds / 60)} min` : ""}${d.token_info_errors ? `, ${fmt(d.token_info_errors)} token lookups failed` : ""}.</div>`;
 

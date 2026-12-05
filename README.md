@@ -1,20 +1,20 @@
-# Long Tail Radar
+# Afterlaunch
 
-[![tests](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/tests.yml) [![radar](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/radar.yml/badge.svg)](https://github.com/kaivornxbt/long-tail-radar/actions/workflows/radar.yml)
+[![tests](https://github.com/kaivornxbt/afterlaunch/actions/workflows/tests.yml/badge.svg)](https://github.com/kaivornxbt/afterlaunch/actions/workflows/tests.yml) [![radar](https://github.com/kaivornxbt/afterlaunch/actions/workflows/radar.yml/badge.svg)](https://github.com/kaivornxbt/afterlaunch/actions/workflows/radar.yml)
 
-How many new Solana pools survive their first day, and how many of the survivors pass basic onchain checks?
+What happens to new Solana pools after launch: how many are still trading on day 1, 7 and 30, and do simple onchain checks predict which ones last?
 
-Live page: https://kaivorn.xyz/long-tail-radar/ (updates every hour)
+Live page: https://kaivorn.xyz/afterlaunch/ (updates every hour)
 
 Built for the **Long-Tail Solana Hackathon** by Coingecko API × Superteam, track: Analytics, Data & Media. Started from scratch during the hackathon: first commit on 2026-12-05, every change since is in the git history and [CHANGELOG.md](CHANGELOG.md).
 
-On-chain data powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=longtailradar&utm_medium=referral) and [GeckoTerminal](https://www.geckoterminal.com/?utm_source=longtailradar&utm_medium=referral).
+On-chain data powered by [Coingecko API](https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral) and [GeckoTerminal](https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral).
 
-![Long Tail Radar](docs/assets/screenshot.jpg)
+![Afterlaunch](docs/assets/screenshot.jpg)
 
 ## What it does
 
-Thousands of pools launch on Solana every hour. Most die within minutes. Some keep showing liquidity for a day, and that is where people start paying attention. Long Tail Radar turns that slice into a funnel of plain numbers:
+Thousands of pools launch on Solana every hour. Most die within minutes. Some keep showing liquidity for a day, and that is where people start paying attention. Afterlaunch turns that slice into a funnel of plain numbers:
 
 1. **Launch rate**: pools per hour from the newest 200 Solana launches; the 24h estimate averages the last 24 hourly runs.
 2. **Day-one survivors**: Solana pools created 6 to 24 hours ago that still hold $10K+ liquidity.
@@ -95,13 +95,13 @@ Mint authority, freeze authority and Token-2022 extensions are read straight fro
 **Onchain anchors.** Once a day `memo.py` writes the SHA-256 of that day's snapshot (`docs/data/daily/YYYY-MM-DD.json`) to Solana through the Memo program, signed by a small dedicated fee wallet, and logs the signature in `docs/data/onchain.json`. To verify a day:
 
 ```bash
-curl -sO https://kaivorn.xyz/long-tail-radar/data/daily/2026-12-06.json
+curl -sO https://kaivorn.xyz/afterlaunch/data/daily/2026-12-06.json
 sha256sum 2026-12-06.json   # compare with the memo in the tx listed in onchain.json
 ```
 
 If the hashes match, the numbers were not edited after they were published.
 
-Or let the page do it: [kaivorn.xyz/long-tail-radar/verify.html](https://kaivorn.xyz/long-tail-radar/verify.html) downloads the snapshot, hashes it in your browser, reads the memo from a public Solana RPC node and compares the two.
+Or let the page do it: [kaivorn.xyz/afterlaunch/verify.html](https://kaivorn.xyz/afterlaunch/verify.html) downloads the snapshot, hashes it in your browser, reads the memo from a public Solana RPC node and compares the two.
 
 ## Run it
 

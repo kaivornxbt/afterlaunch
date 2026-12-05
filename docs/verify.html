@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify a snapshot · Long Tail Radar</title>
-<meta name="description" content="Check that a Long Tail Radar daily snapshot matches the SHA-256 written on Solana. Runs in your browser.">
-<meta property="og:title" content="Verify a Long Tail Radar snapshot against Solana">
-<meta property="og:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.jpg">
+<title>Verify a snapshot · Afterlaunch</title>
+<meta name="description" content="Check that an Afterlaunch daily snapshot matches the SHA-256 written on Solana. Runs in your browser.">
+<meta property="og:title" content="Verify an Afterlaunch snapshot against Solana">
+<meta property="og:image" content="https://kaivorn.xyz/afterlaunch/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23e8e9e7'/%3E%3Crect x='7' y='15' width='11' height='4' rx='2' fill='%239a9a96'/%3E%3Crect x='7' y='21' width='5' height='4' rx='2' fill='%2316a34a'/%3E%3C/svg%3E">
 <script>try { if (localStorage.getItem("ltr-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
@@ -53,9 +53,9 @@
 </head>
 <body>
 <div class="wrap">
-  <header><a href="./"><b>long tail radar</b></a><a href="./">← back to the radar</a></header>
+  <header><a href="./"><b>afterlaunch</b></a><a href="./">← back to Afterlaunch</a></header>
   <h1>Don't trust the numbers. <span>Check them.</span></h1>
-  <p class="lede">Every day the radar freezes a snapshot and writes its SHA-256 to Solana in a Memo transaction. This page downloads the snapshot, hashes it in your browser, reads the transaction straight from a Solana RPC node and compares the two. Nothing goes through my server.</p>
+  <p class="lede">Every day Afterlaunch freezes a snapshot and writes its SHA-256 to Solana in a Memo transaction. This page downloads the snapshot, hashes it in your browser, reads the transaction straight from a Solana RPC node and compares the two. Nothing goes through my server.</p>
 
   <div class="pick"><select id="sel" aria-label="Snapshot"><option>loading…</option></select><button id="go" disabled>Verify</button></div>
 
@@ -68,12 +68,12 @@
 
   <h2>Or by hand</h2>
   <pre id="cli"># 1. download the snapshot
-curl -sO https://kaivorn.xyz/long-tail-radar/data/daily/DATE.json
+curl -sO https://kaivorn.xyz/afterlaunch/data/daily/DATE.json
 # 2. hash it
 sha256sum DATE.json
 # 3. open the transaction and compare with the memo
 https://solscan.io/tx/SIGNATURE</pre>
-  <p class="note">Daily files are never rewritten after the memo lands, so a match means the numbers for that day were not edited later. Source: <a href="https://github.com/kaivornxbt/long-tail-radar/blob/main/memo.py">memo.py</a>.</p>
+  <p class="note">Daily files are never rewritten after the memo lands, so a match means the numbers for that day were not edited later. Source: <a href="https://github.com/kaivornxbt/afterlaunch/blob/main/memo.py">memo.py</a>.</p>
 </div>
 <script>
 const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
