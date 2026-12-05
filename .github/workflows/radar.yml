@@ -26,6 +26,13 @@ jobs:
           CG_PRO_API_KEY: ${{ secrets.CG_PRO_API_KEY }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
         run: python radar.py
+      - name: Anchor daily snapshot on Solana (Memo)
+        env:
+          SOLANA_MEMO_KEY: ${{ secrets.SOLANA_MEMO_KEY }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        run: |
+          pip install -q solders
+          python memo.py
       - name: Commit digest
         run: |
           git config user.name "radar-bot"

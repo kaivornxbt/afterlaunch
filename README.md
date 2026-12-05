@@ -54,6 +54,7 @@ flowchart LR
   S[Solana RPC getMultipleAccounts] -->|mint and freeze authority| D
   M[Coingecko pools/multi] -->|cohort rechecks day 1-7| D
   D --> J[docs/data JSON + CSV]
+  J -->|daily sha256| X[Solana Memo tx]
   J --> P[GitHub Pages dashboard]
   G[GitHub Action, hourly] --> D
 ```
@@ -73,6 +74,15 @@ Everything the page shows is plain files, free to reuse:
 
 Mint and freeze authority are read straight from the chain: one `getMultipleAccounts` call per 100 mints with `jsonParsed` encoding, which works for both SPL Token and Token-2022 mints.
 
+**Onchain anchors.** Once a day `memo.py` writes the SHA-256 of that day's snapshot (`docs/data/daily/YYYY-MM-DD.json`) to Solana through the Memo program, signed by a small dedicated fee wallet, and logs the signature in `docs/data/onchain.json`. To verify a day:
+
+```bash
+curl -sO https://kaivorn.xyz/long-tail-radar/data/daily/2026-12-06.json
+sha256sum 2026-12-06.json   # compare with the memo in the tx listed in onchain.json
+```
+
+If the hashes match, the numbers were not edited after they were published.
+
 ## Run it
 
 Python 3.10+, standard library only.
@@ -84,7 +94,7 @@ python radar.py
 python -m http.server -d docs 8000   # open http://localhost:8000
 ```
 
-Optional: `SOLANA_RPC_URL` for your own RPC endpoint (defaults to public mainnet).
+Optional: `SOLANA_RPC_URL` for your own RPC endpoint (defaults to public mainnet). For anchors: `pip install solders`, set `SOLANA_MEMO_KEY` (base58 secret of a fee wallet with a little SOL), run `python memo.py`.
 
 ## Tests
 
@@ -96,7 +106,7 @@ Offline, no key needed: check logic, cohort bookkeeping, helpers. CI runs them o
 
 ## Hourly updates
 
-`.github/workflows/radar.yml` runs the scan every hour and commits the new digest. Set `CG_PRO_API_KEY` (and optionally `SOLANA_RPC_URL`) in **Settings → Secrets and variables → Actions**. GitHub Pages serves `/docs`.
+`.github/workflows/radar.yml` runs the scan every hour and commits the new digest. Set `CG_PRO_API_KEY`, `SOLANA_MEMO_KEY` (and optionally `SOLANA_RPC_URL`) in **Settings → Secrets and variables → Actions**. GitHub Pages serves `/docs`.
 
 ## License
 

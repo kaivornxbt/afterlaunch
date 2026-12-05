@@ -117,7 +117,8 @@
       <p><b>4. Onchain reads.</b> Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: is the mint authority revoked, is the freeze authority revoked. Read from chain, not from a third party.</p>
       <p><b>5. Activity.</b> From the pool: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign.</p>
       <p><b>6. Survival cohorts.</b> The first run of each UTC day saves its survivors. For the next 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0. That answers the real question: do these checks predict who lasts?</p>
-      <p><b>7. Publish.</b> A GitHub Action runs the script every hour and commits the JSON this page reads. The API key lives in repository secrets.</p>
+      <p><b>7. Anchor.</b> Each daily snapshot's SHA-256 is written to Solana in a Memo transaction from a small dedicated fee wallet, so anyone can prove the published numbers were not changed later.</p>
+      <p><b>8. Publish.</b> A GitHub Action runs the script every hour and commits the JSON this page reads. The API key lives in repository secrets.</p>
     </div>
   </div>
   <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, shown in full above each run. Not financial advice.</div>
@@ -183,6 +184,18 @@ function survival(cohorts) {
     <thead><tr><th>cohort ${esc(latest.date)}</th><th>passed: still alive</th><th>failed: still alive</th><th>all</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
 }
 
+function anchors(log) {
+  if (!log.length) return `<div class="spark"><div class="note" style="margin:0">Each day's snapshot gets its SHA-256 written to Solana with the Memo program. The first anchor lands with the next daily snapshot.</div></div>`;
+  return `<div class="tablewrap"><table class="mini" style="min-width:0">
+    <thead><tr><th>snapshot</th><th>sha256</th><th>solana tx</th></tr></thead>
+    <tbody>${log.slice().reverse().map(e => `<tr>
+      <td><a href="data/${esc(e.file)}">${esc(e.file)}</a></td>
+      <td title="${esc(e.sha256)}">${esc(e.sha256.slice(0, 16))}…</td>
+      <td><a href="https://solscan.io/tx/${esc(e.signature)}" target="_blank" rel="noopener">${esc(e.signature.slice(0, 10))}…${esc(e.signature.slice(-6))}</a></td></tr>`).join("")}</tbody>
+  </table></div>
+  <div class="note">Verify: download the snapshot, run <code>sha256sum</code> on it, compare with the memo in the transaction. If they match, the numbers were not edited after that day.</div>`;
+}
+
 function rows(list, d) {
   return list.map(t => `<tr>
     <td><span class="sym">${esc(t.symbol || t.name)}</span><span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a></span></td>
@@ -200,10 +213,11 @@ function rows(list, d) {
 
 async function main() {
   const app = document.getElementById("app");
-  let d, hist = [], cohorts = [];
+  let d, hist = [], cohorts = [], onchain = [];
   try {
     d = await (await fetch("data/latest.json", { cache: "no-store" })).json();
     try { hist = await (await fetch("data/history.json", { cache: "no-store" })).json(); } catch (e) {}
+    try { onchain = await (await fetch("data/onchain.json", { cache: "no-store" })).json(); } catch (e) {}
     try { cohorts = await (await fetch("data/cohorts_summary.json", { cache: "no-store" })).json(); } catch (e) {}
   } catch (e) {
     app.innerHTML = `<div class="err">Could not load data/latest.json</div>`;
@@ -259,6 +273,9 @@ async function main() {
 
   <h2>Trend</h2>
   <div class="spark">${sparkline(hist)}</div>
+
+  <h2>Anchored on Solana</h2>
+  ${anchors(onchain)}
 
   <h2>Open data</h2>
   <div class="data">

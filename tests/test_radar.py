@@ -117,5 +117,17 @@ class Helpers(unittest.TestCase):
         self.assertEqual(radar.by_dex(rows)[0], {"dex": "PumpSwap", "survivors": 2, "passed": 1})
 
 
+class Memo(unittest.TestCase):
+    def test_memo_text_fits_and_names_file(self):
+        try:
+            import memo
+        except ImportError:
+            self.skipTest("memo deps")
+        t = memo.memo_text("2026-12-06", "a" * 64)
+        self.assertIn("daily/2026-12-06.json", t)
+        self.assertIn("sha256:" + "a" * 64, t)
+        self.assertLess(len(t.encode()), 566)  # Memo program size limit
+
+
 if __name__ == "__main__":
     unittest.main()
