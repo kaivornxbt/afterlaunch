@@ -68,12 +68,13 @@ class Evaluate(unittest.TestCase):
 
 
 class Cohorts(unittest.TestCase):
-    rows = [{"pool": "A", "passed": True}, {"pool": "B", "passed": False}, {"pool": "C", "passed": False}]
+    rows = [{"pool": "A", "passed": True}, {"pool": "B", "passed": False}, {"pool": "C", "passed": False},
+            {"pool": "D", "passed": False, "pool_type": "bonding_curve"}]
 
     def test_first_run_of_day_saves_cohort_once(self):
         c, new = radar.update_cohorts([], self.rows, NOW, lambda a: set())
         self.assertTrue(new)
-        self.assertEqual((c[0]["size"], c[0]["size_passed"]), (3, 1))
+        self.assertEqual((c[0]["size"], c[0]["size_passed"], c[0]["size_amm"]), (4, 1, 3))
         c, new = radar.update_cohorts(c, self.rows, NOW + dt.timedelta(hours=1), lambda a: set())
         self.assertFalse(new)
         self.assertEqual(len(c), 1)
@@ -84,10 +85,11 @@ class Cohorts(unittest.TestCase):
 
         def alive(addrs):
             calls.append(addrs)
-            return {"A", "C"}
+            return {"A", "C", "D"}
 
         c, _ = radar.update_cohorts(c, self.rows, NOW + dt.timedelta(days=1), alive)
-        self.assertEqual(c[0]["alive"]["1"]["all"], 2)
+        self.assertEqual(c[0]["alive"]["1"]["all"], 3)
+        self.assertEqual(c[0]["alive"]["1"]["bonding_curve"], 1)
         self.assertEqual(c[0]["alive"]["1"]["passed"], 1)
         self.assertEqual(c[0]["alive"]["1"]["failed"], 1)
         # same day again: no second recheck
@@ -114,7 +116,7 @@ class Helpers(unittest.TestCase):
 
     def test_by_dex(self):
         rows = [{"dex": "PumpSwap", "passed": True}, {"dex": "PumpSwap", "passed": False}, {"dex": "Raydium", "passed": False}]
-        self.assertEqual(radar.by_dex(rows)[0], {"dex": "PumpSwap", "survivors": 2, "passed": 1})
+        self.assertEqual(radar.by_dex(rows)[0], {"dex": "PumpSwap", "pool_type": "amm", "survivors": 2, "passed": 1})
 
 
 class Memo(unittest.TestCase):
@@ -127,6 +129,37 @@ class Memo(unittest.TestCase):
         self.assertIn("daily/2026-12-06.json", t)
         self.assertIn("sha256:" + "a" * 64, t)
         self.assertLess(len(t.encode()), 566)  # Memo program size limit
+
+
+class SolanaChecks(unittest.TestCase):
+    def test_risky_extensions(self):
+        exts = [
+            {"extension": "metadataPointer", "state": {}},
+            {"extension": "transferFeeConfig", "state": {"newerTransferFee": {"transferFeeBasisPoints": 50},
+                                                         "olderTransferFee": {"transferFeeBasisPoints": 50}}},
+            {"extension": "permanentDelegate", "state": {"delegate": "D111"}},
+            {"extension": "transferHook", "state": {"programId": None}},
+            {"extension": "defaultAccountState", "state": {"accountState": "frozen"}},
+        ]
+        self.assertEqual(radar.risky_extensions(exts), ["transfer_fee_50bps", "permanent_delegate", "default_frozen"])
+        self.assertEqual(radar.risky_extensions([{"extension": "tokenMetadata", "state": {}}]), [])
+
+    def test_token2022_check_fails_on_risky_extension(self):
+        mint = dict(CLEAN_MINT, extensions=[{"extension": "transferHook", "state": {"programId": "H111"}}])
+        r = radar.evaluate(pool(), "MINT", {}, "PumpSwap", mint, info(), NOW, "pumpswap")
+        self.assertFalse(r["checks"]["token2022"])
+        self.assertEqual(r["risky_extensions"], ["transfer_hook"])
+
+    def test_bonding_curve_never_passes(self):
+        r = radar.evaluate(pool(), "MINT", {}, "Pump.fun", CLEAN_MINT, info(), NOW, "pump-fun")
+        self.assertEqual(r["pool_type"], "bonding_curve")
+        self.assertTrue(all(r["checks"].values()))
+        self.assertFalse(r["passed"])
+
+    def test_unfinished_launchpad_is_bonding_curve(self):
+        i = dict(info(), launchpad_details={"completed": False})
+        self.assertEqual(radar.pool_type("some-new-dex", i), "bonding_curve")
+        self.assertEqual(radar.pool_type("pumpswap", info()), "amm")
 
 
 if __name__ == "__main__":

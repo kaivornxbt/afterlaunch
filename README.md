@@ -16,7 +16,8 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 
 1. **Launch rate**: pools per hour from the newest 200 Solana launches; the 24h estimate averages the last 24 hourly runs.
 2. **Day-one survivors**: Solana pools created 6 to 24 hours ago that still hold $10K+ liquidity.
-3. **Seven checks per survivor token**:
+3. **Pool type**: pools still on a launchpad bonding curve (Pump.fun, Meteora DBC, Raydium LaunchLab and similar) are counted apart, since their liquidity sits in the curve, not in a market anyone can exit through.
+4. **Eight checks per AMM survivor token**:
 
 | Check | Source |
 |---|---|
@@ -27,9 +28,10 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 | 50+ unique buyers in 24h | Coingecko pool data |
 | 10+ unique sellers, at least 10% of buyers | Coingecko pool data |
 | 24h volume is 5%+ of liquidity | Coingecko pool data |
+| No risky Token-2022 extensions (transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority) | Solana RPC |
 
-4. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
-5. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+5. **Survival cohorts**: the first run of each UTC day saves its survivors. For the next 7 days the radar rechecks which of them still hold $10K+, split by whether the token passed all checks on day 0. This answers the real question: do simple onchain checks predict which long-tail pools last?
+6. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
 
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 
@@ -69,10 +71,14 @@ Everything the page shows is plain files, free to reuse:
 | `docs/data/history.json` / `history.csv` | one row per hourly run |
 | `docs/data/cohorts_summary.json` | daily cohorts and their day 1-7 survival |
 | `docs/data/daily/YYYY-MM-DD.json` / `.csv` | first snapshot of each day |
+| `docs/data/onchain.json` | Solana Memo signatures for each daily snapshot |
+| `reports/YYYY-MM-DD.md` | plain-language daily report |
+
+Field by field: [docs/SCHEMA.md](docs/SCHEMA.md).
 
 ## Solana integration
 
-Mint and freeze authority are read straight from the chain: one `getMultipleAccounts` call per 100 mints with `jsonParsed` encoding, which works for both SPL Token and Token-2022 mints.
+Mint authority, freeze authority and Token-2022 extensions are read straight from the chain: one `getMultipleAccounts` call per 100 mints with `jsonParsed` encoding, which covers both SPL Token and Token-2022 mints.
 
 **Onchain anchors.** Once a day `memo.py` writes the SHA-256 of that day's snapshot (`docs/data/daily/YYYY-MM-DD.json`) to Solana through the Memo program, signed by a small dedicated fee wallet, and logs the signature in `docs/data/onchain.json`. To verify a day:
 
@@ -102,11 +108,18 @@ Optional: `SOLANA_RPC_URL` for your own RPC endpoint (defaults to public mainnet
 python -m unittest discover -s tests -v
 ```
 
-Offline, no key needed: check logic, cohort bookkeeping, helpers. CI runs them on every push.
+Offline, no key needed: check logic, Token-2022 parsing, pool types, cohort bookkeeping. CI runs them plus `ruff` on every push.
 
 ## Hourly updates
 
 `.github/workflows/radar.yml` runs the scan every hour and commits the new digest. Set `CG_PRO_API_KEY`, `SOLANA_MEMO_KEY` (and optionally `SOLANA_RPC_URL`) in **Settings → Secrets and variables → Actions**. GitHub Pages serves `/docs`.
+
+## Limits
+
+- Thresholds are heuristics, not a model; every one is listed above and in the data.
+- Holder data comes from Coingecko (beta) and can lag for very new tokens.
+- LP lock or burn status is not checked yet: each DEX stores LP differently.
+- The public Solana RPC is rate limited; set `SOLANA_RPC_URL` for heavy use.
 
 ## License
 

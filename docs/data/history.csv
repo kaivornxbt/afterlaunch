@@ -1,4 +1,5 @@
-generated_at,launch_rate_per_hour,est_launches_24h,survivor_pools,tokens_checked,passed,median_holders
-2026-12-05T18:27:14+00:00,1659.0,39816,477,473,15,
-2026-12-05T18:48:36+00:00,2155.7,51737,472,468,14,
-2026-12-05T19:14:00+00:00,1909.8,45796,463,459,14,3
+generated_at,launch_rate_per_hour,est_launches_24h,survivor_pools,survivors_amm,tokens_checked,passed,median_holders
+2026-12-05T18:27:14+00:00,1659.0,39816,477,,473,15,
+2026-12-05T18:48:36+00:00,2155.7,51737,472,,468,14,
+2026-12-05T19:14:00+00:00,1909.8,45796,463,,459,14,3
+2026-12-05T19:40:25+00:00,2337.7,48373,459,272,454,14,4.0

@@ -4,13 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long Tail Radar · how many new Solana pools survive day one</title>
-<meta name="description" content="Daily funnel of new Solana DEX pools: launches, day-one survivors with real liquidity, and the few that pass basic onchain checks. Coingecko API + Solana RPC.">
+<meta name="description" content="Hourly funnel of new Solana DEX pools: launches, day-one survivors with real liquidity, onchain checks, 7-day survival cohorts. Coingecko API + Solana RPC, anchored on Solana.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Long Tail Radar · how many new Solana pools survive day one">
+<meta property="og:description" content="40,000+ pools launch on Solana every day. This radar counts how many survive, checks them onchain, and follows them for a week.">
+<meta property="og:url" content="https://kaivorn.xyz/long-tail-radar/">
+<meta property="og:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kaivornxbt">
+<meta name="twitter:image" content="https://kaivorn.xyz/long-tail-radar/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121212'/%3E%3Crect x='7' y='9' width='18' height='4' rx='2' fill='%23e8e9e7'/%3E%3Crect x='7' y='15' width='11' height='4' rx='2' fill='%239a9a96'/%3E%3Crect x='7' y='21' width='5' height='4' rx='2' fill='%2316a34a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #d8d9d7; --paper: #e8e9e7; --ink: #121212; --body: #33322f; --mute: #6c6a66; --line: #c4c5c2;
-    --green: #16a34a; --red: #dc2626; --amber: #d97706;
+    --green: #16a34a; --red: #dc2626; --amber: #d97706; --violet: #7c3aed;
     --sans: "Instrument Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
@@ -20,26 +29,28 @@
   body::after { z-index: -1; opacity: .2; background-size: 240px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   body { margin: 0; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .mono { font-family: var(--mono); }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); gap: 16px; }
   header b { font-family: var(--mono); font-size: 15px; letter-spacing: -.01em; }
+  header nav { display: flex; gap: 18px; font-size: 14px; color: var(--body); }
+  header nav a { text-decoration: none; } header nav a:hover { text-decoration: underline; }
   .live { font-family: var(--mono); font-size: 12px; color: var(--mute); display: flex; align-items: center; gap: 8px; }
   .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(22,163,74,.25); }
+  .live.stale i { background: var(--amber); box-shadow: 0 0 0 3px rgba(217,119,6,.25); }
+  .banner { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--amber); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 14px; color: var(--body); }
   h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.02; letter-spacing: -.035em; margin: 64px 0 18px; font-weight: 700; max-width: 900px; }
   h1 span { color: var(--mute); }
-  .lede { font-size: 19px; line-height: 1.55; color: var(--body); max-width: 680px; margin: 0 0 48px; }
-  h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 500; margin: 72px 0 18px; }
+  .lede { font-size: 19px; line-height: 1.55; color: var(--body); max-width: 700px; margin: 0 0 48px; }
+  h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 500; margin: 72px 0 18px; scroll-margin-top: 20px; }
+  .note { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 14px; line-height: 1.6; }
 
   .funnel { display: grid; gap: 10px; }
   .stage { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
-  .stage .n { font-family: var(--mono); font-size: clamp(34px, 5vw, 54px); font-weight: 700; letter-spacing: -.04em; text-align: right; }
-  .stage .bar { height: 64px; border-radius: 10px; background: var(--ink); position: relative; min-width: 6px; display: flex; align-items: center; transition: width 1s cubic-bezier(.2,.8,.2,1); }
-  .stage .bar span { position: absolute; left: calc(100% + 14px); white-space: nowrap; font-size: 15px; color: var(--body); }
-  .stage.s2 .bar { background: #4b4b49; } .stage.s3 .bar { background: var(--green); }
-  .stage .track { position: relative; }
-  .note { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 14px; line-height: 1.6; }
+  .stage .n { font-family: var(--mono); font-size: clamp(32px, 4.6vw, 52px); font-weight: 700; letter-spacing: -.04em; text-align: right; }
+  .stage .bar { height: 58px; border-radius: 10px; background: var(--ink); position: relative; min-width: 6px; }
+  .stage .bar span { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 15px; color: var(--body); }
+  .stage.s2 .bar { background: #4b4b49; } .stage.s3 .bar { background: #7a7a77; } .stage.s4 .bar { background: var(--green); }
 
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
   .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; }
@@ -50,46 +61,51 @@
   .check { display: grid; grid-template-columns: 1fr 120px 280px; gap: 16px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
   .check .name { font-weight: 600; font-size: 15px; }
   .check .src { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 3px; }
-  .check .src.rpc { color: #7c3aed; }
+  .check .src.rpc { color: var(--violet); }
   .check .pct { font-family: var(--mono); font-size: 14px; text-align: right; }
   .meter { height: 10px; background: rgba(220,38,38,.22); border-radius: 99px; overflow: hidden; }
   .meter i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
 
   .tablewrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
-  th { text-align: right; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 12px 12px; border-bottom: 1px solid var(--line); }
-  td { text-align: right; padding: 11px 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }
+  table.mini { min-width: 0; }
+  th { text-align: right; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 12px 9px; border-bottom: 1px solid var(--line); }
+  td { text-align: right; padding: 10px 9px; border-bottom: 1px solid var(--line); font-family: var(--mono); white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
   tr:last-child td { border-bottom: 0; }
   td .sym { font-family: var(--sans); font-weight: 600; }
   td .sub { display: block; color: var(--mute); font-size: 11px; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 99px; border: 1px solid var(--line); margin-left: 6px; color: var(--mute); }
+  .tag.warn { color: var(--red); border-color: rgba(220,38,38,.4); }
   .dots { display: inline-flex; gap: 3px; }
   .dots i { width: 9px; height: 9px; border-radius: 2px; background: var(--green); }
   .dots i.x { background: var(--red); opacity: .75; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tabs button { font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; color: var(--ink); }
-  .tabs button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .toolbar button { font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; color: var(--ink); }
+  .toolbar button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .toolbar input { flex: 1; min-width: 220px; font-family: var(--mono); font-size: 13px; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); outline: none; }
+  .toolbar input:focus { border-color: var(--ink); }
 
+  .spark, .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .spark svg { width: 100%; height: 160px; display: block; }
   .surv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .surv .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
   .surv svg { width: 100%; height: 200px; display: block; }
   .legend { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 10px; display: flex; gap: 16px; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  .mini td, .mini th { font-size: 13px; }
   .data a { display: inline-block; font-family: var(--mono); font-size: 13px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); text-decoration: none; margin: 0 8px 8px 0; }
   .data a:hover { background: var(--ink); color: var(--paper); }
-  .spark { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .spark svg { width: 100%; height: 160px; display: block; }
 
   .method { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; font-size: 15px; line-height: 1.6; color: var(--body); }
-  .method code { font-family: var(--mono); font-size: 12.5px; background: var(--paper); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+  .method p { margin: 0 0 14px; }
   .warn { margin-top: 28px; padding: 16px 18px; border-left: 3px solid var(--amber); background: var(--paper); border-radius: 0 12px 12px 0; font-size: 14px; line-height: 1.55; color: var(--body); }
   footer { margin: 80px 0 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--mute); }
   .err { font-family: var(--mono); color: var(--red); margin: 40px 0; }
   @media (max-width: 760px) {
+    header nav { display: none; }
     .stage { grid-template-columns: 1fr; gap: 6px; } .stage .n { text-align: left; }
-    .stage .bar span { position: static; margin-left: 12px; color: #fff; font-size: 13px; }
-    .stats { grid-template-columns: 1fr 1fr; } .check { grid-template-columns: 1fr 70px; } .check .meter { grid-column: 1 / -1; }
+    .stage { padding-bottom: 34px; } .stage .bar { height: 16px; border-radius: 6px; }
+    .stage .bar span { left: 0; top: calc(100% + 8px); transform: none; width: 80vw; white-space: normal; font-size: 13px; }
+    .stats { grid-template-columns: 1fr 1fr; } .check { grid-template-columns: 1fr 80px; } .check .meter { grid-column: 1 / -1; }
     .method, .surv { grid-template-columns: 1fr; }
   }
 </style>
@@ -98,34 +114,36 @@
 <div class="wrap">
   <header>
     <b>long tail radar</b>
-    <div class="live"><i></i><span id="updated">loading…</span></div>
+    <nav><a href="#checks">checks</a><a href="#tokens">tokens</a><a href="#survival">survival</a><a href="#anchors">onchain</a><a href="#data">data</a><a href="#how">how it works</a></nav>
+    <div class="live" id="live"><i></i><span id="updated">loading…</span></div>
   </header>
+  <div id="stale"></div>
 
-  <h1 id="headline">How many new Solana pools <span>survive their first day?</span></h1>
-  <p class="lede">Every hour this radar counts new Solana DEX pools, keeps the ones that still hold real liquidity 6 to 24 hours after launch, and runs seven onchain checks on each token. Coingecko onchain data plus direct Solana RPC reads. Numbers only, no picks.</p>
+  <h1>How many new Solana pools <span>survive their first day?</span></h1>
+  <p class="lede">Every hour this radar counts new Solana DEX pools, keeps the ones that still hold real liquidity 6 to 24 hours after launch, runs eight onchain checks on each token, and follows every day's survivors for a week. Coingecko onchain data plus direct Solana RPC reads, with each daily snapshot anchored on Solana. Numbers only, no picks.</p>
 
   <div id="app"></div>
 
-  <h2>How it works</h2>
+  <h2 id="how">How it works</h2>
   <div class="method">
     <div>
       <p><b>1. Launch rate.</b> Coingecko <code>/onchain/networks/solana/new_pools</code>: the newest 200 pools give pools per hour; the 24h estimate averages the last 24 hourly runs.</p>
       <p><b>2. Survivors.</b> Coingecko <code>/onchain/pools/megafilter</code>: Solana pools created 6 to 24 hours ago with at least $10K liquidity.</p>
-      <p><b>3. Token data.</b> Coingecko <code>/onchain/networks/solana/tokens/{address}/info</code>: holder count and top-10 holder share.</p>
+      <p><b>3. Pool type.</b> Pools still on a launchpad bonding curve (Pump.fun, Meteora DBC, Raydium LaunchLab and similar) are counted apart: their liquidity sits in the curve, not in a market anyone can exit through. The checks score AMM pools only.</p>
+      <p><b>4. Token data.</b> Coingecko <code>/onchain/networks/solana/tokens/{address}/info</code>: holder count, top-10 share, dev wallet holding, launchpad status, GT score.</p>
     </div>
     <div>
-      <p><b>4. Onchain reads.</b> Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: is the mint authority revoked, is the freeze authority revoked. Read from chain, not from a third party.</p>
-      <p><b>5. Activity.</b> From the pool: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign.</p>
-      <p><b>6. Survival cohorts.</b> The first run of each UTC day saves its survivors. For the next 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0. That answers the real question: do these checks predict who lasts?</p>
-      <p><b>7. Anchor.</b> Each daily snapshot's SHA-256 is written to Solana in a Memo transaction from a small dedicated fee wallet, so anyone can prove the published numbers were not changed later.</p>
-      <p><b>8. Publish.</b> A GitHub Action runs the script every hour and commits the JSON this page reads. The API key lives in repository secrets.</p>
+      <p><b>5. Onchain reads.</b> Solana RPC <code>getMultipleAccounts</code> (jsonParsed) on every mint, 100 per call: mint authority, freeze authority, and Token-2022 extensions that let someone tax, block, seize or run code on transfers (transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority).</p>
+      <p><b>6. Activity.</b> From the pool: unique buyers and sellers in 24h, and 24h volume against liquidity. Liquidity that never trades is a warning sign.</p>
+      <p><b>7. Survival cohorts.</b> The first run of each UTC day saves its survivors. For 7 days Coingecko <code>/onchain/networks/solana/pools/multi</code> rechecks which still hold $10K+, split by whether the token passed all checks on day 0.</p>
+      <p><b>8. Anchor and publish.</b> Each daily snapshot's SHA-256 goes to Solana in a Memo transaction. A GitHub Action runs everything hourly and commits the files this page reads; keys live in repository secrets.</p>
     </div>
   </div>
-  <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, shown in full above each run. Not financial advice.</div>
+  <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, listed with every check above. Not financial advice.</div>
 
   <footer>
     <span>Built for the Long-Tail Solana Hackathon by Coingecko API × Superteam · data: <a href="https://www.coingecko.com/en/api">Coingecko API</a> + Solana RPC</span>
-    <span>by <a href="https://x.com/kaivornxbt">@kaivornxbt</a> · <a href="https://github.com/kaivornxbt/long-tail-radar">source</a></span>
+    <span>by <a href="https://x.com/kaivornxbt">@kaivornxbt</a> · <a href="https://github.com/kaivornxbt/long-tail-radar">source</a> · MIT</span>
   </footer>
 </div>
 
@@ -134,24 +152,26 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const fmt = n => n == null ? "–" : Number(n).toLocaleString("en-US");
 const usd = n => n == null ? "–" : "$" + (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : Math.round(n));
 const pct = (a, b) => b ? (100 * a / b) : 0;
+const getJSON = async (u, dflt) => { try { const r = await fetch(u, { cache: "no-store" }); return r.ok ? await r.json() : dflt; } catch (e) { return dflt; } };
 
 function ago(iso) {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
-  return m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+  return m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
 }
 
 function sparkline(hist) {
-  if (hist.length < 2) return `<div class="note">Trend appears after a few hourly runs.</div>`;
+  if (hist.length < 2) return `<div class="note" style="margin:0">Trend appears after a few hourly runs.</div>`;
   const W = 1000, H = 160, P = 10;
   const xs = i => P + i * (W - 2 * P) / (hist.length - 1);
-  const max = Math.max(...hist.map(h => h.survivor_pools), 1);
-  const ys = v => H - P - (v / max) * (H - 2 * P);
+  const max = Math.max(...hist.map(h => h.survivor_pools || 0), 1);
+  const ys = v => H - P - ((v || 0) / max) * (H - 2 * P);
   const line = k => hist.map((h, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${ys(h[k]).toFixed(1)}`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <path d="${line("survivor_pools")}" fill="none" stroke="#121212" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    ${hist.some(h => h.survivors_amm != null) ? `<path d="${line("survivors_amm")}" fill="none" stroke="#7a7a77" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>` : ""}
     <path d="${line("passed")}" fill="none" stroke="#16a34a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
   </svg>
-  <div class="note">black: day-one survivors with $10K+ liquidity · green: passed all checks · ${hist.length} runs</div>`;
+  <div class="legend"><span><i style="background:#121212"></i>day-one survivors, $10K+</span><span><i style="background:#7a7a77"></i>of which in AMM pools</span><span><i style="background:#16a34a"></i>passed all checks</span><span>${hist.length} hourly runs</span></div>`;
 }
 
 function survival(cohorts) {
@@ -167,7 +187,7 @@ function survival(cohorts) {
   const series = (c, k, size) => [[0, 100], ...Object.entries(c.alive).map(([d, a]) => [+d, size ? 100 * a[k] / size : 0])].sort((a, b) => a[0] - b[0]);
   const path = pts => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
   const latest = measured[measured.length - 1];
-  const nFailed = latest.size - latest.size_passed;
+  const nFailed = (latest.size_amm ?? latest.size) - latest.size_passed;
   const grid = [0, 25, 50, 75, 100].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="#c4c5c2" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join("");
   const curves = measured.map(c => `<path d="${path(series(c, "all", c.size))}" fill="none" stroke="#121212" stroke-opacity=".35" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join("");
   const split = `<path d="${path(series(latest, "passed", latest.size_passed))}" fill="none" stroke="#16a34a" stroke-width="3" vector-effect="non-scaling-stroke"/>
@@ -178,15 +198,15 @@ function survival(cohorts) {
     <div class="card"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${curves}</svg>
       <div class="legend"><span><i style="background:#121212;opacity:.4"></i>share of each daily cohort still holding $10K+, day 0 to 7</span></div></div>
     <div class="card"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${split}</svg>
-      <div class="legend"><span><i style="background:#16a34a"></i>passed all checks on day 0 (${fmt(latest.size_passed)})</span><span><i style="background:#dc2626"></i>failed at least one (${fmt(nFailed)})</span></div></div>
+      <div class="legend"><span><i style="background:#16a34a"></i>passed all checks on day 0 (${fmt(latest.size_passed)})</span><span><i style="background:#dc2626"></i>AMM pools that failed at least one (${fmt(nFailed)})</span></div></div>
   </div>
-  <div class="tablewrap" style="margin-top:12px"><table class="mini" style="min-width:0">
-    <thead><tr><th>cohort ${esc(latest.date)}</th><th>passed: still alive</th><th>failed: still alive</th><th>all</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
+  <div class="tablewrap" style="margin-top:12px"><table class="mini">
+    <thead><tr><th>cohort ${esc(latest.date)}</th><th>passed: still alive</th><th>failed: still alive</th><th>all pools</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
 }
 
 function anchors(log) {
   if (!log.length) return `<div class="spark"><div class="note" style="margin:0">Each day's snapshot gets its SHA-256 written to Solana with the Memo program. The first anchor lands with the next daily snapshot.</div></div>`;
-  return `<div class="tablewrap"><table class="mini" style="min-width:0">
+  return `<div class="tablewrap"><table class="mini">
     <thead><tr><th>snapshot</th><th>sha256</th><th>solana tx</th></tr></thead>
     <tbody>${log.slice().reverse().map(e => `<tr>
       <td><a href="data/${esc(e.file)}">${esc(e.file)}</a></td>
@@ -197,8 +217,10 @@ function anchors(log) {
 }
 
 function rows(list, d) {
+  if (!list.length) return `<tr><td colspan="10" style="text-align:left;color:var(--mute)">No tokens match.</td></tr>`;
   return list.map(t => `<tr>
-    <td><span class="sym">${esc(t.symbol || t.name)}</span><span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a></span></td>
+    <td><span class="sym">${esc(t.symbol || t.name)}</span>${t.pool_type === "bonding_curve" ? `<span class="tag">bonding curve</span>` : ""}${(t.risky_extensions || []).map(x => `<span class="tag warn">${esc(x)}</span>`).join("")}
+      <span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a></span></td>
     <td>${t.age_h ?? "–"}h</td>
     <td>${usd(t.liquidity_usd)}</td>
     <td>${usd(t.volume_24h_usd)}</td>
@@ -213,80 +235,100 @@ function rows(list, d) {
 
 async function main() {
   const app = document.getElementById("app");
-  let d, hist = [], cohorts = [], onchain = [];
-  try {
-    d = await (await fetch("data/latest.json", { cache: "no-store" })).json();
-    try { hist = await (await fetch("data/history.json", { cache: "no-store" })).json(); } catch (e) {}
-    try { onchain = await (await fetch("data/onchain.json", { cache: "no-store" })).json(); } catch (e) {}
-    try { cohorts = await (await fetch("data/cohorts_summary.json", { cache: "no-store" })).json(); } catch (e) {}
-  } catch (e) {
-    app.innerHTML = `<div class="err">Could not load data/latest.json</div>`;
-    return;
-  }
-  document.getElementById("updated").textContent = `updated ${ago(d.generated_at)} · ${new Date(d.generated_at).toUTCString().slice(5, 22)} UTC`;
+  const d = await getJSON("data/latest.json", null);
+  if (!d) { app.innerHTML = `<div class="err">Could not load data/latest.json</div>`; return; }
+  const [hist, cohorts, onchain] = await Promise.all([getJSON("data/history.json", []), getJSON("data/cohorts_summary.json", []), getJSON("data/onchain.json", [])]);
 
-  const launches = d.est_launches_24h, surv = d.survivor_pools, pass = d.passed;
+  const ageMin = (Date.now() - new Date(d.generated_at)) / 60000;
+  document.getElementById("updated").textContent = `updated ${ago(d.generated_at)} · ${new Date(d.generated_at).toUTCString().slice(5, 22)} UTC`;
+  if (ageMin > 150) {
+    document.getElementById("live").classList.add("stale");
+    document.getElementById("stale").innerHTML = `<div class="banner">Data is ${ago(d.generated_at).replace(" ago", "")} old. The hourly job may be delayed; numbers below are from the last successful run.</div>`;
+  }
+
+  const launches = d.est_launches_24h, surv = d.survivor_pools, amm = d.survivors_amm ?? surv, pass = d.passed;
   const logw = v => v ? Math.max(1.2, 100 * Math.log10(v + 1) / Math.log10(launches + 1)) : 1.2;
-  const passed = d.tokens.filter(t => t.passed);
-  const near = d.tokens.filter(t => !t.passed).slice(0, 15);
-  const lowHolders = d.checks.find(c => c.id === "holders");
-  const devKnown = d.tokens.filter(t => t.dev_holding_pct != null).length;
-  const devHeavy = d.tokens.filter(t => (t.dev_holding_pct || 0) >= 5).length;
+  const all = d.tokens;
+  const passed = all.filter(t => t.passed);
+  const near = all.filter(t => !t.passed && t.pool_type !== "bonding_curve").slice(0, 20);
+  const holdersCheck = d.checks.find(c => c.id === "holders");
+  const devKnown = all.filter(t => t.dev_holding_pct != null).length;
+  const devHeavy = all.filter(t => (t.dev_holding_pct || 0) >= 5).length;
 
   app.innerHTML = `
   <div class="funnel">
-    <div class="stage"><div class="n">~${fmt(launches)}</div><div class="track"><div class="bar" style="width:${logw(launches) * .6}%"><span>new pools in 24h (est., avg ${fmt(Math.round(d.launch_rate_avg_24h || d.launch_rate_per_hour))}/hour over ${d.launch_rate_runs || 1} run${(d.launch_rate_runs || 1) > 1 ? "s" : ""})</span></div></div></div>
-    <div class="stage s2"><div class="n">${fmt(surv)}</div><div class="track"><div class="bar" style="width:${logw(surv) * .6}%"><span>still hold $${fmt(d.min_liquidity_usd)}+ liquidity after ${d.window_hours[0]}–${d.window_hours[1]}h</span></div></div></div>
-    <div class="stage s3"><div class="n">${fmt(pass)}</div><div class="track"><div class="bar" style="width:${logw(pass) * .6}%"><span>pass all ${d.checks.length} onchain checks</span></div></div></div>
+    <div class="stage"><div class="n">~${fmt(launches)}</div><div><div class="bar" style="width:${logw(launches) * .6}%"><span>new pools in 24h (est., avg ${fmt(Math.round(d.launch_rate_avg_24h || d.launch_rate_per_hour))}/hour over ${d.launch_rate_runs || 1} run${(d.launch_rate_runs || 1) > 1 ? "s" : ""})</span></div></div></div>
+    <div class="stage s2"><div class="n">${fmt(surv)}</div><div><div class="bar" style="width:${logw(surv) * .6}%"><span>still hold $${fmt(d.min_liquidity_usd)}+ liquidity after ${d.window_hours[0]}–${d.window_hours[1]}h</span></div></div></div>
+    <div class="stage s3"><div class="n">${fmt(amm)}</div><div><div class="bar" style="width:${logw(amm) * .6}%"><span>trade in AMM pools (${fmt(d.survivors_bonding_curve ?? 0)} still on bonding curves)</span></div></div></div>
+    <div class="stage s4"><div class="n">${fmt(pass)}</div><div><div class="bar" style="width:${logw(pass) * .6}%"><span>pass all ${d.checks.length} checks</span></div></div></div>
   </div>
-  <div class="note">Bars on a log scale. ${pct(surv, launches).toFixed(2)}% of launches survive with liquidity; ${pct(pass, d.tokens_checked).toFixed(1)}% of survivors pass every check.${d.survivors_capped ? " Survivor scan hit its page cap." : ""}</div>
+  <div class="note">Bars on a log scale. ${pct(surv, launches).toFixed(2)}% of launches still hold liquidity a day later; ${pct(pass, amm).toFixed(1)}% of AMM survivors pass every check.${d.survivors_capped ? " Survivor scan hit its page cap." : ""}</div>
 
   <div class="stats">
-    <div class="stat"><div class="v">${fmt(d.median_holders)}</div><div class="l">median holders among day-one survivors</div></div>
-    <div class="stat"><div class="v">${fmt(lowHolders.failed)}</div><div class="l">survivors with fewer than 100 holders</div></div>
-    <div class="stat"><div class="v">${fmt(d.rpc_checked)}</div><div class="l">mint accounts read directly from Solana</div></div>
+    <div class="stat"><div class="v">${fmt(d.median_holders)}</div><div class="l">median holders among all day-one survivors</div></div>
+    <div class="stat"><div class="v">${fmt(holdersCheck ? holdersCheck.failed : null)}</div><div class="l">AMM survivors with fewer than 100 holders (of ${fmt(amm)})</div></div>
+    <div class="stat"><div class="v">${fmt(d.risky_extension_tokens ?? 0)}</div><div class="l">survivor tokens with risky Token-2022 extensions, read from Solana</div></div>
     <div class="stat"><div class="v">${fmt(devHeavy)}</div><div class="l">survivors where the dev wallet still holds 5%+ (of ${fmt(devKnown)} with dev data)</div></div>
   </div>
 
-  <h2>The seven checks · ${fmt(d.tokens_checked)} survivor tokens</h2>
+  <h2 id="checks">The ${d.checks.length} checks · ${fmt(amm)} survivor tokens in AMM pools</h2>
   <div class="checks">${d.checks.map(c => `
     <div class="check"><div><div class="name">${esc(c.label)}</div><div class="src ${c.source.includes("RPC") ? "rpc" : ""}">${esc(c.source)}</div></div>
     <div class="pct">${fmt(c.passed)} pass</div>
-    <div class="meter"><i style="width:${pct(c.passed, d.tokens_checked)}%"></i></div></div>`).join("")}
+    <div class="meter"><i style="width:${pct(c.passed, amm)}%"></i></div></div>`).join("")}
   </div>
 
-  <h2>Tokens</h2>
-  <div class="tabs"><button class="on" data-t="pass">passed all checks (${passed.length})</button><button data-t="near">closest misses</button></div>
+  <h2 id="tokens">Tokens</h2>
+  <div class="toolbar">
+    <button class="on" data-t="pass">passed all checks (${passed.length})</button><button data-t="near">closest misses</button><button data-t="all">all ${fmt(all.length)}</button>
+    <input id="q" type="search" placeholder="look up a mint, pool or symbol" autocomplete="off" spellcheck="false">
+  </div>
   <div class="tablewrap"><table>
     <thead><tr><th>token</th><th>age</th><th>liquidity</th><th>24h vol</th><th>buyers / sellers</th><th>holders</th><th>top 10</th><th>dev</th><th>GT score</th><th>checks</th></tr></thead>
     <tbody id="tb">${rows(passed, d)}</tbody>
   </table></div>
+  <div class="note" id="tbnote">Hover the squares for each check. Links open GeckoTerminal and Solscan.</div>
 
-  <h2>Do the checks predict who lasts?</h2>
+  <h2 id="survival">Do the checks predict who lasts?</h2>
   ${survival(cohorts)}
 
   <h2>Survivors by DEX</h2>
-  <div class="tablewrap"><table class="mini" style="min-width:0">
-    <thead><tr><th>dex / launchpad</th><th>day-one survivors</th><th>passed all checks</th><th>pass rate</th></tr></thead>
-    <tbody>${(d.by_dex || []).map(x => `<tr><td>${esc(x.dex)}</td><td>${fmt(x.survivors)}</td><td>${fmt(x.passed)}</td><td>${pct(x.passed, x.survivors).toFixed(1)}%</td></tr>`).join("")}</tbody>
+  <div class="tablewrap"><table class="mini">
+    <thead><tr><th>dex / launchpad</th><th>type</th><th>day-one survivors</th><th>passed all checks</th><th>pass rate</th></tr></thead>
+    <tbody>${(d.by_dex || []).map(x => `<tr><td>${esc(x.dex)}</td><td>${x.pool_type === "bonding_curve" ? "bonding curve" : "AMM"}</td><td>${fmt(x.survivors)}</td><td>${fmt(x.passed)}</td><td>${x.pool_type === "bonding_curve" ? "–" : pct(x.passed, x.survivors).toFixed(1) + "%"}</td></tr>`).join("")}</tbody>
   </table></div>
 
   <h2>Trend</h2>
   <div class="spark">${sparkline(hist)}</div>
 
-  <h2>Anchored on Solana</h2>
+  <h2 id="anchors">Anchored on Solana</h2>
   ${anchors(onchain)}
 
-  <h2>Open data</h2>
+  <h2 id="data">Open data</h2>
   <div class="data">
-    <a href="data/latest.json">latest.json</a><a href="data/history.csv">history.csv</a><a href="data/cohorts_summary.json">cohorts_summary.json</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/docs/data/daily">daily snapshots (json + csv)</a>
+    <a href="data/latest.json">latest.json</a><a href="data/history.csv">history.csv</a><a href="data/cohorts_summary.json">cohorts_summary.json</a><a href="data/onchain.json">onchain.json</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/docs/data/daily">daily snapshots</a><a href="https://github.com/kaivornxbt/long-tail-radar/tree/main/reports">daily reports</a><a href="https://github.com/kaivornxbt/long-tail-radar/blob/main/docs/SCHEMA.md">schema</a>
   </div>
-  <div class="note">Free to reuse. ${fmt(d.coingecko_calls)} Coingecko API calls in this run.</div>`;
+  <div class="note">Free to reuse (MIT). This run: ${fmt(d.coingecko_calls)} Coingecko API calls, ${fmt(d.rpc_checked)} mints read from Solana${d.run_seconds ? `, ${Math.round(d.run_seconds / 60)} min` : ""}${d.token_info_errors ? `, ${fmt(d.token_info_errors)} token lookups failed` : ""}.</div>`;
 
-  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
-    document.getElementById("tb").innerHTML = rows(b.dataset.t === "pass" ? passed : near, d);
+  let tab = "pass";
+  const tb = document.getElementById("tb"), q = document.getElementById("q");
+  const render = () => {
+    const s = q.value.trim().toLowerCase();
+    if (s) {
+      const hits = all.filter(t => [t.token, t.pool, t.symbol, t.name].some(v => String(v || "").toLowerCase().includes(s)));
+      tb.innerHTML = rows(hits, d);
+      document.getElementById("tbnote").textContent = hits.length ? `${hits.length} match${hits.length > 1 ? "es" : ""} in the latest run.` : "Not among the latest run's day-one survivors: either younger than 6h, older than 24h, or under $10K liquidity.";
+      return;
+    }
+    tb.innerHTML = rows(tab === "pass" ? passed : tab === "near" ? near : all, d);
+    document.getElementById("tbnote").textContent = "Hover the squares for each check. Links open GeckoTerminal and Solscan.";
+  };
+  document.querySelectorAll(".toolbar button").forEach(b => b.onclick = () => {
+    tab = b.dataset.t;
+    document.querySelectorAll(".toolbar button").forEach(x => x.classList.toggle("on", x === b));
+    q.value = ""; render();
   });
+  q.oninput = render;
 }
 main();
 </script>

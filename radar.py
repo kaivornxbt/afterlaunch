@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "long-tail-radar/0.3"
+UA = "long-tail-radar/0.4"
 CG = "https://pro-api.coingecko.com/api/v3/onchain"
 QUOTES = {
     "So11111111111111111111111111111111111111112",   # wSOL
@@ -47,6 +47,13 @@ MIN_SELLERS_24H = 10
 MIN_TURNOVER = 0.05  # 24h volume / liquidity
 COHORT_DAYS = 7      # follow each daily cohort of survivors for a week
 
+# launchpad bonding curves: their "liquidity" sits in the curve, not in a tradable AMM pool
+BONDING_CURVE_DEXES = {"pump-fun", "meteora-dbc", "raydium-launchlab", "bags-fm", "moonshot",
+                       "boop-fun", "believe", "letsbonk", "heaven", "jupiter-studio"}
+
+# Token-2022 extensions that let an authority tax, block, seize or run code on transfers
+RISKY_EXTENSIONS = "transfer fee, transfer hook, permanent delegate, default-frozen, non-transferable, pausable, mint close authority"
+
 CHECKS = [
     ("mint_revoked", "Mint authority revoked", "Solana RPC"),
     ("freeze_revoked", "Freeze authority revoked", "Solana RPC"),
@@ -55,6 +62,7 @@ CHECKS = [
     ("buyers", f"{MIN_BUYERS_24H}+ unique buyers in 24h", "Coingecko pool data"),
     ("sellers", f"{MIN_SELLERS_24H}+ unique sellers, at least {MIN_SELL_RATIO:.0%} of buyers", "Coingecko pool data"),
     ("turnover", f"24h volume is {MIN_TURNOVER:.0%}+ of liquidity", "Coingecko pool data"),
+    ("token2022", "No risky Token-2022 extensions", "Solana RPC"),
 ]
 
 
@@ -165,7 +173,7 @@ def rpc_mints(addresses, rpc):
         chunk = addresses[i:i + 100]
         r = http_json(rpc, body={"jsonrpc": "2.0", "id": 1, "method": "getMultipleAccounts",
                                  "params": [chunk, {"encoding": "jsonParsed"}]})
-        for addr, acc in zip(chunk, (r.get("result") or {}).get("value") or []):
+        for addr, acc in zip(chunk, (r.get("result") or {}).get("value") or [], strict=False):
             info = None
             if isinstance(acc, dict):
                 info = ((acc.get("data") or {}).get("parsed") or {}).get("info") if isinstance(acc.get("data"), dict) else None
@@ -173,12 +181,45 @@ def rpc_mints(addresses, rpc):
                 "program": acc.get("owner"),
                 "mint_authority": info.get("mintAuthority"),
                 "freeze_authority": info.get("freezeAuthority"),
+                "extensions": info.get("extensions") or [],
             }
         time.sleep(0.5)
     return out
 
 
-def evaluate(pool, addr, tmeta, dex, mint, info, now):
+def risky_extensions(exts):
+    """Names of Token-2022 extensions that give someone power over holders' transfers."""
+    out = []
+    for e in exts or []:
+        name, st = e.get("extension"), e.get("state") or {}
+        if name == "transferFeeConfig":
+            bps = max((st.get("newerTransferFee") or {}).get("transferFeeBasisPoints") or 0,
+                      (st.get("olderTransferFee") or {}).get("transferFeeBasisPoints") or 0)
+            if bps > 0 or st.get("transferFeeConfigAuthority"):
+                out.append(f"transfer_fee_{bps}bps")
+        elif name == "transferHook" and st.get("programId"):
+            out.append("transfer_hook")
+        elif name == "permanentDelegate" and st.get("delegate"):
+            out.append("permanent_delegate")
+        elif name == "defaultAccountState" and st.get("accountState") == "frozen":
+            out.append("default_frozen")
+        elif name == "nonTransferable":
+            out.append("non_transferable")
+        elif name == "pausableConfig" and st.get("authority"):
+            out.append("pausable")
+        elif name == "mintCloseAuthority" and st.get("closeAuthority"):
+            out.append("mint_close_authority")
+    return out
+
+
+def pool_type(dex_id, info):
+    launch = info.get("launchpad_details") or {}
+    if (dex_id or "") in BONDING_CURVE_DEXES or (launch and launch.get("completed") is False):
+        return "bonding_curve"
+    return "amm"
+
+
+def evaluate(pool, addr, tmeta, dex, mint, info, now, dex_id=""):
     a = pool["attributes"]
     tx = (a.get("transactions") or {}).get("h24") or {}
     liq = num(a.get("reserve_in_usd")) or 0
@@ -196,7 +237,9 @@ def evaluate(pool, addr, tmeta, dex, mint, info, now):
         "buyers": (tx.get("buyers") or 0) >= MIN_BUYERS_24H,
         "sellers": (tx.get("sellers") or 0) >= max(MIN_SELLERS_24H, MIN_SELL_RATIO * (tx.get("buyers") or 0)),
         "turnover": liq > 0 and vol / liq >= MIN_TURNOVER,
+        "token2022": mint is not None and not risky_extensions(mint.get("extensions")),
     }
+    ptype = pool_type(dex_id, info)
     gt = num(info.get("gt_score"))
     return {
         "pool": a.get("address"),
@@ -204,6 +247,8 @@ def evaluate(pool, addr, tmeta, dex, mint, info, now):
         "token": addr,
         "symbol": tmeta.get("symbol"),
         "dex": dex,
+        "dex_id": dex_id,
+        "pool_type": ptype,
         "age_h": round((now - created).total_seconds() / 3600, 1) if created else None,
         "liquidity_usd": round(liq),
         "volume_24h_usd": round(vol),
@@ -219,9 +264,11 @@ def evaluate(pool, addr, tmeta, dex, mint, info, now):
         "gt_score": None if gt is None else round(gt, 1),
         "mint_authority": None if mint is None else mint["mint_authority"],
         "freeze_authority": None if mint is None else mint["freeze_authority"],
+        "token_program": None if mint is None else mint.get("program"),
+        "risky_extensions": [] if mint is None else risky_extensions(mint.get("extensions")),
         "rpc_ok": mint is not None,
         "checks": c,
-        "passed": all(c.values()),
+        "passed": ptype == "amm" and all(c.values()),
     }
 
 
@@ -236,7 +283,8 @@ def median(xs):
 def by_dex(rows):
     out = {}
     for r in rows:
-        d = out.setdefault(r["dex"] or "unknown", {"dex": r["dex"] or "unknown", "survivors": 0, "passed": 0})
+        d = out.setdefault(r["dex"] or "unknown", {"dex": r["dex"] or "unknown", "pool_type": r.get("pool_type", "amm"),
+                                                   "survivors": 0, "passed": 0})
         d["survivors"] += 1
         d["passed"] += r["passed"]
     return sorted(out.values(), key=lambda d: -d["survivors"])
@@ -274,7 +322,9 @@ def update_cohorts(cohorts, rows, now, check_alive):
             "saved_at": now.isoformat(timespec="seconds"),
             "size": len(rows),
             "size_passed": sum(r["passed"] for r in rows),
-            "pools": [{"pool": r["pool"], "passed": r["passed"]} for r in rows if r["pool"]],
+            "size_amm": sum(r.get("pool_type", "amm") == "amm" for r in rows),
+            "pools": [{"pool": r["pool"], "passed": r["passed"], "amm": r.get("pool_type", "amm") == "amm"}
+                      for r in rows if r["pool"]],
             "alive": {},
         })
         created = True
@@ -287,7 +337,8 @@ def update_cohorts(cohorts, rows, now, check_alive):
             "checked_at": now.isoformat(timespec="seconds"),
             "all": sum(p["pool"] in alive for p in c["pools"]),
             "passed": sum(p["pool"] in alive for p in c["pools"] if p["passed"]),
-            "failed": sum(p["pool"] in alive for p in c["pools"] if not p["passed"]),
+            "failed": sum(p["pool"] in alive for p in c["pools"] if not p["passed"] and p.get("amm", True)),
+            "bonding_curve": sum(p["pool"] in alive for p in c["pools"] if not p.get("amm", True)),
         }
     return cohorts[-30:], created
 
@@ -316,6 +367,54 @@ def write_csv(path, rows, cols):
             w.writerow([r.get(c) for c in cols])
 
 
+def write_report(path, d, cohorts, hist):
+    """Plain-language daily report, committed to reports/ next to the data."""
+    day = d["generated_at"][:10]
+    prev = [h for h in hist if h["generated_at"][:10] < day]
+    prev = prev[-1] if prev else None
+
+    def delta(k):
+        if not prev or prev.get(k) in (None, 0) or d.get(k) is None:
+            return ""
+        ch = 100 * (d[k] - prev[k]) / prev[k]
+        return f" ({ch:+.0f}% vs {prev['generated_at'][:10]})"
+
+    amm = d["survivors_amm"]
+    lines = [
+        f"# Long Tail Radar, {day}",
+        "",
+        f"Snapshot taken {d['generated_at']} UTC. Live page: https://kaivorn.xyz/long-tail-radar/",
+        "",
+        "## Funnel",
+        "",
+        f"- ~{d['est_launches_24h']:,} new Solana pools in 24h (avg {d['launch_rate_avg_24h']:,.0f}/hour over {d['launch_rate_runs']} runs){delta('est_launches_24h')}",
+        f"- {d['survivor_pools']:,} pools created {d['window_hours'][0]}-{d['window_hours'][1]}h earlier still hold ${d['min_liquidity_usd']:,}+{delta('survivor_pools')}",
+        f"- {amm:,} of them trade in AMM pools, {d['survivors_bonding_curve']:,} still sit on launchpad bonding curves",
+        f"- {d['passed']:,} pass all {len(d['checks'])} checks ({100 * d['passed'] / amm if amm else 0:.1f}% of AMM survivors){delta('passed')}",
+        f"- median holders: {d['median_holders']:g} across all survivors, {d['median_holders_amm']:g} in AMM pools",
+        "",
+        "## Checks (AMM survivors)",
+        "",
+        "| check | pass | source |",
+        "|---|---|---|",
+    ]
+    lines += [f"| {c['label']} | {c['passed']:,} / {amm:,} | {c['source']} |" for c in d["checks"]]
+    measured = [c for c in cohorts if c.get("alive")]
+    if measured:
+        lines += ["", "## Survival cohorts", "", "| cohort | day | passed alive | failed alive |", "|---|---|---|---|"]
+        for c in measured[-7:]:
+            failed_n = c.get("size_amm", c["size"]) - c["size_passed"]
+            for day_n, a in sorted(c["alive"].items(), key=lambda x: int(x[0])):
+                pa = 100 * a["passed"] / c["size_passed"] if c["size_passed"] else 0
+                fa = 100 * a["failed"] / failed_n if failed_n else 0
+                lines.append(f"| {c['date']} | {day_n} | {pa:.0f}% | {fa:.0f}% |")
+    lines += ["", "Anchored on Solana: see `docs/data/onchain.json` once the day's memo lands.",
+              "", "Risk filter, not a recommendation. Not financial advice.", ""]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-pages", type=int, default=50, help="megafilter pages, 20 pools each")
@@ -329,6 +428,7 @@ def main():
     cg = Coingecko(key)
     rpc = os.environ.get("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com"
     now = dt.datetime.now(dt.timezone.utc)
+    t0 = time.time()
 
     rate, sample = launch_rate(cg)
     pools, meta, capped = survivors(cg, args.max_pages)
@@ -342,16 +442,18 @@ def main():
             continue
         seen.add(addr)
         dex_id = p.get("relationships", {}).get("dex", {}).get("data", {}).get("id", "")
-        picked.append((p, addr, tmeta, (meta.get(dex_id) or {}).get("name") or dex_id))
+        picked.append((p, addr, tmeta, (meta.get(dex_id) or {}).get("name") or dex_id, dex_id))
 
     mints = rpc_mints([x[1] for x in picked], rpc)
     rows = []
-    for i, (p, addr, tmeta, dex) in enumerate(picked, 1):
+    errors = 0
+    for i, (p, addr, tmeta, dex, dex_id) in enumerate(picked, 1):
         try:
             info = cg.get(f"/networks/solana/tokens/{addr}/info").get("data", {}).get("attributes", {})
         except urllib.error.HTTPError:
             info = {}
-        rows.append(evaluate(p, addr, tmeta, dex, mints.get(addr), info, now))
+            errors += 1
+        rows.append(evaluate(p, addr, tmeta, dex, mints.get(addr), info, now, dex_id))
         if i % 100 == 0:
             print(f"  checked {i}/{len(picked)}", file=sys.stderr)
 
@@ -365,7 +467,8 @@ def main():
     cohorts, new_day = update_cohorts(read_json(os.path.join(out, "cohorts.json"), []), rows, now,
                                       lambda addrs: alive_pools(cg, addrs))
 
-    fails = {k: sum(1 for r in rows if not r["checks"][k]) for k, *_ in CHECKS}
+    amm = [r for r in rows if r["pool_type"] == "amm"]
+    fails = {k: sum(1 for r in amm if not r["checks"][k]) for k, *_ in CHECKS}
     passed = sum(r["passed"] for r in rows)
     digest = {
         "generated_at": now.isoformat(timespec="seconds"),
@@ -383,21 +486,29 @@ def main():
         "rpc_checked": sum(r["rpc_ok"] for r in rows),
         "passed": passed,
         "median_holders": median(r["holders"] for r in rows),
+        "survivors_amm": len(amm),
+        "survivors_bonding_curve": len(rows) - len(amm),
+        "median_holders_amm": median(r["holders"] for r in amm),
+        "risky_extension_tokens": sum(1 for r in rows if r["risky_extensions"]),
         "graduated_share": None if not rows else round(sum(1 for r in rows if r["graduated"]) / len(rows), 3),
         "checks": [{"id": k, "label": lbl, "source": src, "failed": fails[k],
-                    "passed": len(rows) - fails[k]} for k, lbl, src in CHECKS],
+                    "passed": len(amm) - fails[k]} for k, lbl, src in CHECKS],
+        "checks_scope": "AMM pools only (bonding-curve pools are counted separately)",
         "by_dex": by_dex(rows),
         "coingecko_calls": cg.calls,
+        "token_info_errors": errors,
+        "run_seconds": None,
         "tokens": sorted(rows, key=lambda r: (-sum(r["checks"].values()), -r["volume_24h_usd"])),
     }
 
+    digest["run_seconds"] = round(time.time() - t0)
     write_json(os.path.join(out, "latest.json"), digest)
-    hist.append({k: digest[k] for k in ("generated_at", "launch_rate_per_hour", "est_launches_24h",
-                                        "survivor_pools", "tokens_checked", "passed", "median_holders")})
+    HCOLS = ["generated_at", "launch_rate_per_hour", "est_launches_24h", "survivor_pools", "survivors_amm",
+             "tokens_checked", "passed", "median_holders"]
+    hist.append({k: digest.get(k) for k in HCOLS})
     hist = hist[-24 * 30:]
     write_json(os.path.join(out, "history.json"), hist)
-    write_csv(os.path.join(out, "history.csv"), hist, ["generated_at", "launch_rate_per_hour", "est_launches_24h",
-                                                        "survivor_pools", "tokens_checked", "passed", "median_holders"])
+    write_csv(os.path.join(out, "history.csv"), hist, HCOLS)
     # cohorts.json keeps pool lists; the page reads the lighter summary
     write_json(os.path.join(out, "cohorts.json"), cohorts, indent=None)
     write_json(os.path.join(out, "cohorts_summary.json"),
@@ -405,9 +516,10 @@ def main():
     if new_day:
         day = now.date().isoformat()
         write_json(os.path.join(out, "daily", f"{day}.json"), digest)
-        cols = ["pool", "token", "symbol", "dex", "age_h", "liquidity_usd", "volume_24h_usd", "buyers_24h",
+        write_report(os.path.join(HERE, "reports", f"{day}.md"), digest, cohorts, hist)
+        cols = ["pool", "token", "symbol", "dex", "pool_type", "age_h", "liquidity_usd", "volume_24h_usd", "buyers_24h",
                 "sellers_24h", "holders", "top10_pct", "dev_holding_pct", "graduated", "on_coingecko", "gt_score",
-                "mint_authority", "freeze_authority", "passed"]
+                "mint_authority", "freeze_authority", "risky_extensions", "passed"]
         write_csv(os.path.join(out, "daily", f"{day}.csv"), digest["tokens"], cols)
 
     print(f"checked {len(rows)} tokens, passed all checks: {passed}, coingecko calls: {cg.calls}"
