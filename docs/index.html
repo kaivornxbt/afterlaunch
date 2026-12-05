@@ -576,14 +576,15 @@ function tokenPop(t, d) {
         <button data-img><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg><span>Copy image</span></button>
         <button data-x class="solid"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.1 14.43Z"/></svg><span>Post on X</span></button>
       </div>
-      <div class="sh">Copy the image, then paste it into the post with Ctrl+V.</div>
+      <div class="sh">Post on X copies the card image too: press Ctrl+V (⌘V on Mac) in the post to attach it.</div>
     </div>
     <div class="note">${t._live ? `Checked live just now: ${esc(t._liveNote || "")} On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> + Solana RPC.` : "Snapshot from the latest hourly run."} A risk filter, not a recommendation.</div>`);
   const b = el.querySelector("[data-copy]");
   b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "copied"; });
   const checks = d.checks;
   el.querySelector("[data-img]").onclick = e => shareImage(t, checks, e.currentTarget);
-  el.querySelector("[data-x]").onclick = () => window.open(xIntent(t, checks), "_blank", "noopener");
+  el.querySelector("[data-x]").onclick = e => postOnX(t, checks, e.currentTarget);
+  cardBlob(t, checks);  // draw ahead so both buttons respond at once
 }
 
 function checkPop(c, d, all, amm) {
@@ -764,9 +765,9 @@ function xIntent(t, checks) {
   const fails = checks.filter(c => !t.checks[c.id]);
   const sym = t.symbol ? `$${String(t.symbol).replace(/[^A-Za-z0-9_]/g, "").slice(0, 12)}` : `${t.token.slice(0, 6)}…`;
   const head = t.pool_type === "bonding_curve" ? `${sym} is still on a bonding curve. Afterlaunch onchain checks: ${checks.length - fails.length}/${checks.length} pass.`
-    : fails.length ? `Ran ${sym} through Afterlaunch: fails ${fails.length} of ${checks.length} onchain checks (${fails.map(c => FAIL_TXT[c.id] || c.label.toLowerCase()).join(", ")}).`
+    : fails.length ? `Ran ${sym} through Afterlaunch: fails ${fails.length} of ${checks.length} onchain checks (${fails.slice(0, 3).map(c => FAIL_TXT[c.id] || c.label.toLowerCase()).join(", ")}${fails.length > 3 ? `, +${fails.length - 3} more` : ""}).`
     : `Ran ${sym} through Afterlaunch: passes all ${checks.length} onchain checks.`;
-  const text = `${head}\n\nMint and freeze authority, holders, top 10 share, real buyers and sellers, Token-2022 extensions. Not advice, just checks.\n\nCheck any Solana token, via @kaivornxbt`;
+  const text = `${head}\n\nNot advice, just checks. Check any Solana token, via @kaivornxbt`;
   return `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(checkLink(t))}`;
 }
 
@@ -834,16 +835,31 @@ async function drawCard(t, checks) {
   return cv;
 }
 
+async function cardBlob(t, checks) {
+  if (!t._blob) t._blob = drawCard(t, checks).then(cv => new Promise(ok => cv.toBlob(ok, "image/png")));
+  return t._blob;
+}
+async function copyCard(t, checks) {
+  if (!(navigator.clipboard && window.ClipboardItem)) return false;
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": cardBlob(t, checks) })]); return true; } catch (e) { return false; }
+}
+async function postOnX(t, checks, btn) {
+  const span = btn.querySelector("span") || btn, label = span.textContent;
+  span.textContent = "copying image…";
+  const copied = await copyCard(t, checks);  // still inside the click's user activation, so the new tab is allowed
+  window.open(xIntent(t, checks), "_blank", "noopener");
+  span.textContent = copied ? "Now paste: Ctrl+V" : "Opened · use Copy image";
+  setTimeout(() => { span.textContent = label; }, 6000);
+}
 async function shareImage(t, checks, btn) {
   btn = btn.querySelector("span") || btn;
   const label = btn.textContent;
   btn.textContent = "drawing…";
   try {
-    const cv = await drawCard(t, checks);
-    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const blob = await cardBlob(t, checks);
     let copied = false;
     if (navigator.clipboard && window.ClipboardItem) {
-      try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); copied = true; } catch (e) { /* fall back to download */ }
+      try { await navigator.clipboard.write([new ClipboardItem({ "image/png": Promise.resolve(blob) })]); copied = true; } catch (e) { /* fall back to download */ }
     }
     if (!copied) {
       const a = document.createElement("a");
