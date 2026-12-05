@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lets the chain step dispatch the next hourly run
 
 concurrency:
   group: radar
@@ -21,12 +22,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Skip if a run already landed in the last 40 minutes
+        id: fresh
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import datetime as dt, json
+          try:
+              t = dt.datetime.fromisoformat(json.load(open("docs/data/latest.json"))["generated_at"])
+              age = (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
+          except Exception:
+              age = 999
+          print("skip=" + ("true" if age < 40 and "${{ github.event_name }}" == "schedule" else "false"))
+          EOF
       - name: Scan new Solana pools
+        if: steps.fresh.outputs.skip != 'true'
         env:
           CG_PRO_API_KEY: ${{ secrets.CG_PRO_API_KEY }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
         run: python radar.py
       - name: Anchor daily snapshot on Solana (Memo)
+        if: steps.fresh.outputs.skip != 'true'
         env:
           SOLANA_MEMO_KEY: ${{ secrets.SOLANA_MEMO_KEY }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
@@ -34,6 +49,7 @@ jobs:
           pip install -q solders
           python memo.py
       - name: Refresh link preview card (once per UTC day)
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           today=$(date -u +%F)
           if [ "$(cat docs/assets/og-date 2>/dev/null)" != "$today" ]; then
@@ -41,9 +57,29 @@ jobs:
             google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1200,630               --virtual-time-budget=8000 --screenshot=docs/assets/og.jpg http://localhost:8099/og.html               && echo "$today" > docs/assets/og-date || echo "og card skipped"
           fi
       - name: Commit digest
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git config user.name "radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data docs/assets/og.jpg docs/assets/og-date
           git diff --cached --quiet || git commit -m "radar: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -q && git push -q
+
+  # GitHub's cron has not fired on this repo yet, so each run also books the next one.
+  # The schedule above stays as a backup; the freshness check stops double runs.
+  next:
+    needs: run
+    if: always() && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Wait for the next HH:17 UTC and dispatch the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date -u +%s)
+          next=$(( (now / 3600) * 3600 + 17 * 60 ))
+          [ "$next" -le $(( now + 300 )) ] && next=$(( next + 3600 ))
+          echo "next run at $(date -u -d @$next +%H:%M) UTC"
+          sleep $(( next - now ))
+          gh workflow run radar.yml -R "$GITHUB_REPOSITORY" --ref main
