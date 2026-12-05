@@ -2,7 +2,7 @@
 
 How many new Solana pools survive their first day, and how many of the survivors pass basic onchain checks?
 
-Live page: https://kaivornxbt.github.io/long-tail-radar/ (updates every hour)
+Live page: https://kaivorn.xyz/long-tail-radar/ (updates every hour)
 
 Built for the **Long-Tail Solana Hackathon** by Coingecko API × Superteam, track: Analytics, Data & Media.
 
