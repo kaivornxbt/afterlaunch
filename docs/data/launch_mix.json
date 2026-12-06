@@ -281,5 +281,17 @@
    "FluxBeam": 1,
    "Raydium": 1
   }
+ },
+ {
+  "generated_at": "2026-12-06T23:17:10+00:00",
+  "mix": {
+   "Pump.fun": 165,
+   "PumpSwap": 11,
+   "Meteora DBC": 10,
+   "Meteora DAMM V2": 11,
+   "Bags.fm": 1,
+   "StonkFun": 1,
+   "Raydium": 1
+  }
  }
 ]
