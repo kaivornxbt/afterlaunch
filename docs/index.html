@@ -209,6 +209,8 @@
   .dx { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; }
   .dx img, .dx .mo { width: 22px; height: 22px; border-radius: 50%; flex: none; object-fit: cover; background: var(--line); box-shadow: 0 0 0 1px var(--line); }
   .dx .mo { display: inline-grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--paper); background: var(--mute); }
+  .dx.sm { gap: 5px; }
+  .dx.sm img, .dx.sm .mo { width: 14px; height: 14px; font-size: 8px; }
   .board td .dx + .tag { margin-left: 8px; }
   .board td { vertical-align: top; }
   .board td .sub { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; }
@@ -499,7 +501,7 @@ function ageCurve(c) {
   <div class="legend"><span><i style="background:var(--green)"></i>day 0 (scaled to 24h)</span><span><i style="background:var(--ink)"></i>pools launched N days ago that still hold $10K+ and trade $${fmt(c.active_volume_usd)}+ a day</span><span>hover a bar for counts</span></div></div>
   <div class="tablewrap"><table class="mini">
     <thead><tr><th>dex / launchpad</th><th>day 0</th><th>days 1–7</th><th>days 8–30</th></tr></thead>
-    <tbody>${top.map(([g, v]) => `<tr><td>${esc(g)}</td><td>${fmt(v[0])}</td><td>${fmt(v[1])}</td><td>${fmt(v[2])}</td></tr>`).join("")}</tbody>
+    <tbody>${top.map(([g, v]) => `<tr><td>${dexName(g)}</td><td>${fmt(v[0])}</td><td>${fmt(v[1])}</td><td>${fmt(v[2])}</td></tr>`).join("")}</tbody>
   </table></div>
   <div class="note">Read across ages from one snapshot (${esc(c.date)}), so it assumes launches were roughly steady over the month. Counts pools, not tokens: at older ages some bars are new pairs for established tokens, not fresh launches. Many older pools still show $10K+ of liquidity but traded less than $${fmt(c.active_volume_usd)} in a day; they are left out, since a reserve nobody trades says little. On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> (megafilter by pool creation time), refreshed once a day.</div>`;
 }
@@ -509,15 +511,15 @@ const CGI = "https://coin-images.coingecko.com/markets/images/";
 const DEX_LOGO = {
   "PumpSwap": "11879/large/pumpfun.jpg", "Pump.fun": "11879/large/pumpfun.jpg",
   "Raydium": "649/large/raydium.jpeg", "Raydium (CLMM)": "1421/large/raydium.jpeg", "Raydium Launchlab": "649/large/raydium.jpeg",
-  "Meteora": "1520/large/meteora.jpeg", "Meteora DBC": "1520/large/meteora.jpeg", "Meteora DAMM V2": "22002/large/meteora.jpg",
+  "Meteora": "1520/large/meteora.jpeg", "Meteora DBC": "1520/large/meteora.jpeg", "Meteora DAMM V2": "22002/large/meteora.jpg", "Meteora DLMM Pro": "22427/large/meteora.png",
   "Orca": "691/large/orca.png", "FluxBeam": "1435/large/fluxbeam.jpeg", "Heaven": "22080/large/heaven.jpg",
   "Bags.fm": "https://bags.fm/icon.png?0932b26a17d58d2a", "StonkFun": "https://icons.llama.fi/stonkfun.jpg",
 };
-function dexName(name) {
+function dexName(name, sm) {
   const n = String(name || "");
   const mono = `<span class="mo">${esc(n.replace(/[^A-Za-z0-9]/g, "").slice(0, 1).toUpperCase() || "?")}</span>`;
   const img = DEX_LOGO[n] ? `<img src="${/^https:/.test(DEX_LOGO[n]) ? "" : CGI}${DEX_LOGO[n]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${mono.replace(/"/g, "&quot;")}'">` : mono;
-  return `<span class="dx">${img}<span>${esc(n)}</span></span>`;
+  return `<span class="dx${sm ? " sm" : ""}">${img}<span>${esc(n)}</span></span>`;
 }
 
 function launchBoard(lb) {
@@ -558,7 +560,7 @@ function rows(list, d) {
   if (!list.length) return `<tr><td colspan="10" style="text-align:left;color:var(--mute)">No tokens match.</td></tr>`;
   return list.map(t => `<tr data-k="${t._k}">
     <td><span class="sym">${esc(t.symbol || t.name)}</span>${t.pool_type === "bonding_curve" ? `<span class="tag">bonding curve</span>` : ""}${(t.risky_extensions || []).map(x => `<span class="tag warn">${esc(x)}</span>`).join("")}
-      <span class="sub">${esc(t.dex)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a> · <button class="cp" data-copy="${esc(t.token)}">copy</button></span></td>
+      <span class="sub">${dexName(t.dex, true)} · <a href="https://www.geckoterminal.com/solana/pools/${esc(t.pool)}" target="_blank" rel="noopener">pool</a> · <a href="https://solscan.io/token/${esc(t.token)}" target="_blank" rel="noopener">mint</a> · <button class="cp" data-copy="${esc(t.token)}">copy</button></span></td>
     <td>${t.age_h ?? "–"}h</td>
     <td>${usd(t.liquidity_usd)}<span class="lb"><i style="width:${Math.max(4, Math.min(100, 100 * Math.sqrt((t.liquidity_usd || 0) / (d._maxLiq || 1))))}%"></i></span></td>
     <td>${usd(t.volume_24h_usd)}</td>
@@ -621,7 +623,7 @@ function tokenPop(t, d) {
   const cl = d.checks.map(c => `<div><i class="${t.checks[c.id] ? "" : "x"}">${t.checks[c.id] ? "✓" : "✕"}</i><span>${esc(c.label)} <small>${esc(c.source)}</small></span></div>`).join("");
   const el = openPop(`
     <h3>${esc(t.symbol || t.name || "token")}</h3>
-    <div class="meta">${esc(t.name || "")}${t.name ? " · " : ""}${esc(t.dex)} · ${esc((t.token || "").slice(0, 6))}…${esc((t.token || "").slice(-4))}</div>
+    <div class="meta">${esc(t.name || "")}${t.name ? " · " : ""}${dexName(t.dex, true)} · ${esc((t.token || "").slice(0, 6))}…${esc((t.token || "").slice(-4))}</div>
     ${verdict}${t._badge ? `<span class="badge">${esc(t._badge)}</span>` : ""}
     <div class="kv">${kv}</div>
     <div class="clist">${cl}</div>
