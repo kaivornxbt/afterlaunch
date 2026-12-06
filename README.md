@@ -37,7 +37,9 @@ Thousands of pools launch on Solana every hour. Most die within minutes. Some ke
 7. **Check any token**: paste any Solana mint or pool address on the page and the same 8 checks run live in your browser, using the GeckoTerminal public API (by Coingecko) and a public Solana RPC node. No key, no server. Share a result with `kaivorn.xyz/afterlaunch/?t=<mint>`.
 8. **Launchpad scoreboard**: for each DEX and launchpad, the share of new pools it creates and how many of them last: 1 in N still hold $10K+ after 6-24h, and 1 in N still trade on day 7 and day 30. Launch shares come from the newest-pools sample of the last 24 hourly runs.
 9. **Embeddable widget**: `https://kaivorn.xyz/afterlaunch/embed.html` is a live card any writer can drop into a page with one iframe.
-10. **Breakdowns**: survivors and pass rate per DEX or launchpad, dev wallet holdings, GT score.
+10. **Fact of the day**: one plain sentence built from the latest run, rotating every UTC day (for example "1 in 123 new Solana pools still holds $10K+ a day after launch"), with a button to post it on X.
+11. **Copy any chart as an image**: the funnel, the 30-day curve and the launchpad scoreboard render to a PNG in the browser, with the source (Coingecko API + Solana RPC), the run time and the page address printed under the chart.
+12. **Breakdowns**: survivors and pass rate per DEX or launchpad with DEX logos, dev wallet holdings, GT score.
 
 The result is a JSON digest (`docs/data/latest.json`), an hourly history (`docs/data/history.json`) and a static page that reads them.
 

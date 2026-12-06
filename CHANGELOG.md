@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0 (2026-12-06)
+
+- Fact of the day: a sentence from the latest run, rotating by UTC day, with "next fact" and "post on X"
+- Copy as image for the funnel, the 30-day curve and the launchpad scoreboard, with source and run time under the chart
+- DEX and launchpad logos in every table, the token list and the token popup
+- Afterlaunch mark: spinning orbit in the header, favicon, footer and link preview card
+- Loading skeleton, table row hover, mobile fix for long API paths
+
 ## v0.7.0 (2026-12-06)
 
 - Launchpad scoreboard: share of new pools per DEX / launchpad and 1-in-N survival at 6-24h, day 7 and day 30
