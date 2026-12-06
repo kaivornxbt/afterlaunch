@@ -71,5 +71,15 @@
    "Meteora": 2,
    "Orca": 1
   }
+ },
+ {
+  "generated_at": "2026-12-06T06:17:10+00:00",
+  "mix": {
+   "Pump.fun": 172,
+   "Meteora DBC": 7,
+   "PumpSwap": 16,
+   "Meteora DAMM V2": 4,
+   "StonkFun": 1
+  }
  }
 ]
