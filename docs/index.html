@@ -250,6 +250,15 @@
   .brand:hover .orbit { animation-duration: 1.6s; }
   @keyframes orbit { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .brand .orbit { animation: none; } }
+  .blog { margin-top: 56px; }
+  .blog summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .blog summary::-webkit-details-marker { display: none; }
+  .blog summary:hover { color: var(--ink); }
+  .blog .bs { letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .blog .bi { margin-left: auto; width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s; }
+  .blog[open] .bi { transform: rotate(-135deg) translateY(-3px); }
+  .blog[open] summary { border-bottom-color: transparent; }
+  .blog .card { margin-top: 6px; }
   .dx { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; }
   .dx img, .dx .mo { width: 22px; height: 22px; border-radius: 50%; flex: none; object-fit: cover; background: var(--line); box-shadow: 0 0 0 1px var(--line); }
   .dx .mo { display: inline-grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--paper); background: var(--mute); }
@@ -591,8 +600,10 @@ function launchBoard(lb) {
 
 function buildLog(log) {
   if (!log.length) return "";
-  return `<div class="card log">${log.map((e, i) => `<div class="it${i === 0 ? " now" : ""}"><span class="d">${esc(e.date)}</span><span class="v">${esc(e.version)}</span><span>${esc(e.text)}</span></div>`).join("")}</div>
-  <div class="note">Full history in <a href="https://github.com/kaivornxbt/afterlaunch/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</div>`;
+  const first = log[log.length - 1].date;
+  return `<details class="blog" id="build"><summary><span>Build log</span><span class="bs">${log.length} releases since ${esc(new Date(first + "T00:00:00Z").toUTCString().slice(5, 11))} · latest ${esc(log[0].version)}</span><span class="bi" aria-hidden="true"></span></summary>
+  <div class="card log">${log.map((e, i) => `<div class="it${i === 0 ? " now" : ""}"><span class="d">${esc(e.date)}</span><span class="v">${esc(e.version)}</span><span>${esc(e.text)}</span></div>`).join("")}</div>
+  <div class="note">Full history in <a href="https://github.com/kaivornxbt/afterlaunch/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</div></details>`;
 }
 
 function anchors(log) {
@@ -1321,7 +1332,6 @@ async function main() {
   ${anchors(onchain)}
   <div class="note"><a href="verify.html">Check a snapshot against its Solana transaction in your browser →</a></div>
 
-  <h2 id="build">Build log</h2>
   ${buildLog(changes)}
 
   <h2 id="embed">Embed the live numbers</h2>
