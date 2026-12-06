@@ -202,6 +202,24 @@
   #curve + .stats { margin-top: 0; }
   .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
   .brand .mark { width: 22px; height: 22px; flex: none; }
+  /* polish: row hover, skeleton, footer brand, long code */
+  table.mini tbody tr { transition: background .2s; }
+  table.mini tbody tr:hover { background: var(--hover); }
+  .dx img, .dx .mo { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  tr:hover .dx img, tr:hover .dx .mo { transform: scale(1.18); }
+  code { overflow-wrap: anywhere; }
+  .skel { display: grid; gap: 14px; margin-top: 28px; }
+  .sk-row { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+  .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .sk { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--paper) 0%, var(--line) 50%, var(--paper) 100%); background-size: 200% 100%; animation: sk 1.3s ease-in-out infinite; }
+  .sk.n { height: 44px; } .sk.b { height: 30px; } .sk.c { height: 96px; }
+  @keyframes sk { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  @media (max-width: 760px) { .sk-row { grid-template-columns: 1fr; gap: 6px; } .sk-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+  footer .fbrand { flex-basis: 100%; gap: 10px; font-family: var(--mono); }
+  footer .fbrand b { font-size: 14px; color: var(--ink); }
+  footer .fbrand span { color: var(--mute); font-size: 12px; }
+  @media (max-width: 560px) { footer .fbrand span { display: none; } }
   .brand .orbit { transform-origin: 16px 16px; animation: orbit 6s linear infinite; }
   .brand:hover .orbit { animation-duration: 1.6s; }
   @keyframes orbit { to { transform: rotate(360deg); } }
@@ -355,7 +373,13 @@
     <div class="cknote" id="ckn">Live, in your browser: GeckoTerminal public API (by Coingecko) + Solana RPC. Not financial advice.</div>
   </form>
 
-  <div id="app"></div>
+  <div id="app"><div class="skel" aria-hidden="true">
+    <div class="sk-row"><i class="sk n"></i><i class="sk b" style="width:60%"></i></div>
+    <div class="sk-row"><i class="sk n"></i><i class="sk b" style="width:38%"></i></div>
+    <div class="sk-row"><i class="sk n"></i><i class="sk b" style="width:30%"></i></div>
+    <div class="sk-row"><i class="sk n"></i><i class="sk b" style="width:14%"></i></div>
+    <div class="sk-grid"><i class="sk c"></i><i class="sk c"></i><i class="sk c"></i></div>
+  </div></div>
 
   <h2 id="how">How it works</h2>
   <div class="faq">
@@ -382,6 +406,7 @@
   <div class="warn">This is a risk filter, not a recommendation. Passing all checks does not make a token safe or a good trade, and failing one does not prove a scam. Thresholds are simple heuristics, listed with every check above. Not financial advice.</div>
 
   <footer>
+    <a class="brand fbrand" href="#" aria-label="Afterlaunch, back to top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.6" stroke-dasharray="2.2 3.2"/><circle cx="16" cy="16" r="4.6" fill="currentColor"/><g class="orbit"><path d="M16 4 A12 12 0 0 1 26.4 10" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".45"/><circle cx="26.4" cy="10" r="3.2" fill="var(--green)"/></g></svg><b>afterlaunch</b><span>what happens to new Solana pools after launch</span></a>
     <span>Built for the Long-Tail Solana Hackathon by Coingecko API × Superteam · on-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral">Coingecko API</a> and <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral">GeckoTerminal</a> + Solana RPC</span>
     <span>by <a href="https://x.com/kaivornxbt">@kaivornxbt</a> · <a href="https://github.com/kaivornxbt/afterlaunch">source</a> · MIT</span>
   </footer>
