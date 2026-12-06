@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try { if (localStorage.getItem("ltr-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #d8d9d7; --paper: #e8e9e7; --ink: #121212; --body: #33322f; --mute: #6c6a66; --line: #c4c5c2;
@@ -202,6 +202,32 @@
   #curve + .stats { margin-top: 0; }
   .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
   .brand .mark { width: 22px; height: 22px; flex: none; }
+  /* fact of the day */
+  .fact { margin: 34px 0 6px; padding: 22px 24px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); position: relative; overflow: hidden; }
+  .fact::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--green); }
+  .ftop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fl { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .fl i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .fbtns { display: inline-flex; gap: 8px; }
+  .fbtns button, .shotbtn { font: 500 12px var(--mono); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .fbtns button:hover, .shotbtn:hover { border-color: var(--ink); }
+  .fbtns .fx { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .fbig { margin: 14px 0 6px; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; letter-spacing: -.02em; font-weight: 600; color: var(--ink); }
+  .fbig b { font-family: var(--mono); font-weight: 700; letter-spacing: -.04em; color: var(--green); }
+  .fsub { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  #fbody.swap { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  /* chart snapshots */
+  .shot { position: relative; }
+  .shot > .shotbtn { position: absolute; right: 0; top: 0; z-index: 2; }
+  .shot[data-shot="funnel"] { padding-top: 44px; }
+  .shot[data-shot="funnel"] > .shotbtn { top: 8px; }
+  .shot > h2 { padding-right: 120px; }
+  .shot.capturing { padding: 28px 30px 22px; border-radius: 0; }
+  .shot.capturing > .shotbtn { display: none; }
+  .shot.capturing > h2 { margin-top: 0; }
+  .shot.capturing .rv { opacity: 1 !important; transform: none !important; }
+  .wm { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--mute); }
+  .wm span:first-child { color: var(--ink); font-weight: 700; }
   /* polish: row hover, skeleton, footer brand, long code */
   table.mini tbody tr { transition: background .2s; }
   table.mini tbody tr:hover { background: var(--hover); }
@@ -1120,6 +1146,73 @@ document.addEventListener("click", e => {
   runCheck(b.dataset.live);
 });
 
+// ---- fact of the day: one plain sentence from today's data, rotating by UTC day
+let FACTS = [], FACT_I = 0;
+function dayIndex(iso) { return Math.floor(new Date(iso).getTime() / 864e5); }
+function dailyFacts(d, curve) {
+  const out = [], L = d.est_launches_24h, S = d.survivor_pools, A = d.survivors_amm ?? S, P = d.passed;
+  if (L && S) out.push({ big: `1 in ${fmt(Math.round(L / S))}`, text: `new Solana pools still holds $${d.min_liquidity_usd >= 1000 ? d.min_liquidity_usd / 1000 + "K" : fmt(d.min_liquidity_usd)}+ a day after launch`, sub: `${fmt(S)} of ~${fmt(L)} pools launched in the last 24h` });
+  if (A) out.push({ big: `${fmt(P)} of ${fmt(A)}`, text: `day-one survivors in AMM pools pass all ${d.checks.length} onchain checks`, sub: `${pct(P, A).toFixed(1)}% · mint, freeze, holders, top 10, buyers, sellers, turnover, Token-2022` });
+  const worst = (d.checks || []).slice().sort((a, b) => b.failed - a.failed)[0];
+  if (worst && A) out.push({ big: `${fmt(worst.failed)} of ${fmt(A)}`, text: `AMM survivors miss the check that trips up most tokens: ${worst.label.charAt(0).toLowerCase() + worst.label.slice(1)}`, sub: `data: ${worst.source}` });
+  const d30 = curve && (curve.days || []).find(x => x.day === 30);
+  if (d30 && d30.active != null && L) out.push({ big: fmt(d30.active), text: `Solana pools launched 30 days ago still hold $10K+ and trade $1K+ a day`, sub: `for scale: about ${fmt(L)} new pools launch on a day like today` });
+  const lp = ((d.launchpads || {}).rows || []).filter(r => r.day1_rate > 0).sort((a, b) => b.pools_per_day - a.pools_per_day)[0];
+  if (lp) out.push({ big: `1 in ${fmt(Math.round(1 / lp.day1_rate))}`, text: `${lp.dex} pools still holds $10K+ after its first day`, sub: `~${fmt(lp.pools_per_day)} new ${lp.dex} pools a day, ${fmt(lp.day1_survivors)} survivors aged 6-24h` });
+  if (d.risky_extension_tokens > 0) out.push({ big: fmt(d.risky_extension_tokens), text: d.risky_extension_tokens === 1 ? `day-one survivor token carries a risky Token-2022 extension` : `day-one survivor tokens carry a risky Token-2022 extension`, sub: `transfer fee, transfer hook, permanent delegate and others, read straight from Solana` });
+  return out;
+}
+function factHTML(f) { return `<p class="fbig"><b>${esc(f.big)}</b> ${esc(f.text)}</p><div class="fsub">${esc(f.sub)}</div>`; }
+function factPost(f) { return `${f.big} ${f.text}.\n\n${f.sub}.\n\nLive Solana launch data, updated hourly, via @kaivornxbt`; }
+document.addEventListener("click", e => {
+  if (e.target.closest("#fnext") && FACTS.length) {
+    FACT_I = (FACT_I + 1) % FACTS.length;
+    const b = document.getElementById("fbody");
+    b.classList.remove("swap"); void b.offsetWidth; b.innerHTML = factHTML(FACTS[FACT_I]); b.classList.add("swap");
+  }
+  if (e.target.closest("#fx") && FACTS.length) {
+    window.open(`https://x.com/intent/post?text=${encodeURIComponent(factPost(FACTS[FACT_I]))}&url=${encodeURIComponent("https://kaivorn.xyz/afterlaunch/")}`, "_blank", "noopener");
+  }
+});
+
+// ---- copy a chart as an image (rendered in the browser, with a credit line)
+let SHOT_LIB = null;
+const shotLib = () => SHOT_LIB || (SHOT_LIB = import("https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/+esm"));
+async function shotBlob(sec) {
+  const { domToBlob } = await shotLib();
+  sec.classList.add("capturing");
+  const wm = document.createElement("div");
+  wm.className = "wm";
+  wm.innerHTML = `<span>afterlaunch · kaivorn.xyz/afterlaunch</span><span>${esc(new Date(LATEST.generated_at).toUTCString().slice(5, 22))} UTC · Coingecko API + Solana RPC · @kaivornxbt</span>`;
+  sec.appendChild(wm);
+  try {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#121312";
+    const opt = { scale: 2, backgroundColor: bg, type: "image/png", fetch: { bypassingCache: /^https:\/\/(coin-images\.coingecko\.com|icons\.llama\.fi|bags\.fm)\//, requestInit: { mode: "cors", cache: "no-store" } } };
+    await document.fonts.ready;
+    await domToBlob(sec, opt);  // first pass loads fonts and images into the renderer
+    return await domToBlob(sec, opt);
+  } finally { wm.remove(); sec.classList.remove("capturing"); }
+}
+document.addEventListener("click", async e => {
+  const btn = e.target.closest(".shotbtn");
+  if (!btn) return;
+  const sec = btn.closest(".shot"), label = btn.textContent;
+  btn.disabled = true; btn.textContent = "rendering…";
+  const blobP = shotBlob(sec);
+  let done = "copied ✓";
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blobP })]);
+  } catch (err) {
+    try {
+      const blob = await blobP, a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `afterlaunch-${sec.dataset.shot}.png`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); done = "saved ✓";
+    } catch (e2) { done = "try again"; }
+  }
+  btn.textContent = done;
+  setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2200);
+});
+
 async function main() {
   const app = document.getElementById("app");
   const d = await getJSON("data/latest.json", null);
@@ -1148,7 +1241,13 @@ async function main() {
   const devKnown = all.filter(t => t.dev_holding_pct != null).length;
   const devHeavy = all.filter(t => (t.dev_holding_pct || 0) >= 5).length;
 
+  FACTS = dailyFacts(d, curve);
+  FACT_I = FACTS.length ? dayIndex(d.generated_at) % FACTS.length : 0;
   app.innerHTML = `
+  ${FACTS.length ? `<div class="fact" id="fact"><div class="ftop"><span class="fl"><i></i>fact of the day · ${new Date(d.generated_at).toUTCString().slice(5, 16)}</span><span class="fbtns"><button class="fnext" id="fnext" title="Another fact from today's data">next fact →</button><button class="fx" id="fx">post on X</button></span></div><div id="fbody">${factHTML(FACTS[FACT_I])}</div></div>` : ""}
+
+  <section class="shot" data-shot="funnel" data-title="new Solana pools, day one">
+  <button class="shotbtn" type="button">copy image</button>
   <div class="funnel">
     <div class="stage"><div class="n">~${fmt(launches)}</div><div><div class="bar" style="width:${logw(launches) * .6}%"><span>new pools in 24h (est., avg ${fmt(Math.round(d.launch_rate_avg_24h || d.launch_rate_per_hour))}/hour over ${d.launch_rate_runs || 1} run${(d.launch_rate_runs || 1) > 1 ? "s" : ""})</span></div></div></div>
     <div class="drop"><div><b>−${(100 - pct(surv, launches)).toFixed(1)}%</b> gone before hour 6, or under $${fmt(d.min_liquidity_usd)}</div></div>
@@ -1159,6 +1258,7 @@ async function main() {
     <div class="stage s4"><div class="n">${fmt(pass)}</div><div><div class="bar" style="width:${logw(pass) * .6}%"><span>pass all ${d.checks.length} checks</span></div></div></div>
   </div>
   <div class="note">Bars on a log scale. ${pct(surv, launches).toFixed(2)}% of launches still hold liquidity a day later; ${pct(pass, amm).toFixed(1)}% of AMM survivors pass every check.${d.survivors_capped ? " Survivor scan hit its page cap." : ""}</div>
+  </section>
 
   <div class="stats">
     <div class="stat"><div class="v">${fmt(d.median_holders)}</div><div class="l">median holders among all day-one survivors</div></div>
@@ -1192,11 +1292,17 @@ async function main() {
   <h2>Who lasts: launchpad and launch hour</h2>
   ${groupSurvival(cohorts)}
 
+  <section class="shot" data-shot="30-days">
+  <button class="shotbtn" type="button">copy image</button>
   <h2 id="curve">30 days in one look: who is still trading</h2>
   ${ageCurve(curve)}
+  </section>
 
+  <section class="shot" data-shot="launchpads">
+  <button class="shotbtn" type="button">copy image</button>
   <h2 id="board">Launchpad scoreboard: who lasts</h2>
   ${launchBoard(d.launchpads)}
+  </section>
 
   <h2>Survivors by DEX</h2>
   <div class="tablewrap"><table class="mini">
