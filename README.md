@@ -12,6 +12,10 @@ On-chain data powered by [Coingecko API](https://www.coingecko.com/en/api?utm_so
 
 ![Afterlaunch](docs/assets/screenshot.jpg)
 
+| Check any token | 30 days, by launchpad | Verify on Solana |
+|---|---|---|
+| ![Live checker: 8 checks for any Solana mint, with a shareable card](docs/assets/shot-checker.jpg) | ![30-day curve: pools still trading at every age, by DEX and launchpad](docs/assets/shot-30d.jpg) | ![Verify page: the daily snapshot hashed in the browser and matched with the Solana memo](docs/assets/shot-verify.jpg) |
+
 ## What it does
 
 Thousands of pools launch on Solana every hour. Most die within minutes. Some keep showing liquidity for a day, and that is where people start paying attention. Afterlaunch turns that slice into a funnel of plain numbers:

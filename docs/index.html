@@ -396,7 +396,7 @@
   <form class="ck" id="ck" autocomplete="off">
     <label for="cki">Check any Solana token</label>
     <div class="ckrow"><input id="cki" placeholder="paste a mint or pool address" spellcheck="false" aria-label="Solana mint or pool address"><button type="submit" id="ckb">Run the 8 checks</button></div>
-    <div class="cknote" id="ckn">Live, in your browser: GeckoTerminal public API (by Coingecko) + Solana RPC. Not financial advice.</div>
+    <div class="cknote" id="ckn">Live, in your browser: on-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> public API (by Coingecko) + Solana RPC. Not financial advice.</div>
   </form>
 
   <div id="app"><div class="skel" aria-hidden="true">
@@ -1129,7 +1129,7 @@ async function runCheck(value) {
   try {
     const t = await liveCheck(value);
     tokenPop(t, { checks: CHECK_LIST });
-    note.textContent = `Checked ${t.symbol || t.token.slice(0, 6) + "…"}. Share it: kaivorn.xyz/afterlaunch/?t=${t.token.slice(0, 6)}…`;
+    note.textContent = `Checked ${t.symbol || t.token.slice(0, 6) + "…"}. Share it: kaivorn.xyz/afterlaunch/?t=${t.token.slice(0, 6)}…`; note.insertAdjacentHTML("beforeend", ` · on-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a>`);
     try { history.replaceState(null, "", `?t=${t.token}`); } catch (e) { /* file:// */ }
   } catch (e) {
     note.className = "cknote err";
@@ -1148,6 +1148,7 @@ document.addEventListener("click", e => {
 
 // ---- fact of the day: one plain sentence from today's data, rotating by UTC day
 let FACTS = [], FACT_I = 0;
+const ATTR = `<div class="note attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a></div>`;
 function dayIndex(iso) { return Math.floor(new Date(iso).getTime() / 864e5); }
 function dailyFacts(d, curve) {
   const out = [], L = d.est_launches_24h, S = d.survivor_pools, A = d.survivors_amm ?? S, P = d.passed;
@@ -1258,6 +1259,7 @@ async function main() {
     <div class="stage s4"><div class="n">${fmt(pass)}</div><div><div class="bar" style="width:${logw(pass) * .6}%"><span>pass all ${d.checks.length} checks</span></div></div></div>
   </div>
   <div class="note">Bars on a log scale. ${pct(surv, launches).toFixed(2)}% of launches still hold liquidity a day later; ${pct(pass, amm).toFixed(1)}% of AMM survivors pass every check.${d.survivors_capped ? " Survivor scan hit its page cap." : ""}</div>
+  ${ATTR}
   </section>
 
   <div class="stats">
@@ -1284,7 +1286,7 @@ async function main() {
     <tbody id="tb">${rows(passed, d)}</tbody>
   </table></div>
   <div class="note" id="tbnote">Hover the squares for each check. Links open GeckoTerminal and Solscan.</div>
-  <div class="note attr">On-chain data powered by <a href="https://www.coingecko.com/en/api?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · <a href="https://www.geckoterminal.com/?utm_source=afterlaunch&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a></div>
+  ${ATTR}
 
   <h2 id="survival">Do the checks predict who lasts?</h2>
   ${survival(cohorts)}
@@ -1296,12 +1298,14 @@ async function main() {
   <button class="shotbtn" type="button">copy image</button>
   <h2 id="curve">30 days in one look: who is still trading</h2>
   ${ageCurve(curve)}
+  ${ATTR}
   </section>
 
   <section class="shot" data-shot="launchpads">
   <button class="shotbtn" type="button">copy image</button>
   <h2 id="board">Launchpad scoreboard: who lasts</h2>
   ${launchBoard(d.launchpads)}
+  ${ATTR}
   </section>
 
   <h2>Survivors by DEX</h2>
