@@ -147,5 +147,16 @@
    "FluxBeam": 1,
    "Raydium (CLMM)": 1
   }
+ },
+ {
+  "generated_at": "2026-12-06T12:17:11+00:00",
+  "mix": {
+   "Pump.fun": 153,
+   "PumpSwap": 22,
+   "Meteora DBC": 10,
+   "Meteora DAMM V2": 12,
+   "Bags.fm": 1,
+   "Raydium Launchlab": 2
+  }
  }
 ]
