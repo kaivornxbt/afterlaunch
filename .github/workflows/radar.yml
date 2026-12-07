@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # latest main, not the commit the run was queued on, so a run that waited in the queue sees fresh data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -32,7 +34,8 @@ jobs:
               age = (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
           except Exception:
               age = 999
-          print("skip=" + ("true" if age < 40 and "${{ github.event_name }}" == "schedule" else "false"))
+          # any trigger skips if another run already landed this hour (a late cron and the chained dispatch can queue back to back)
+          print("skip=" + ("true" if age < 40 else "false"))
           EOF
       - name: Scan new Solana pools
         if: steps.fresh.outputs.skip != 'true'
