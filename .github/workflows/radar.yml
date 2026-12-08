@@ -9,14 +9,14 @@ permissions:
   contents: write
   actions: write   # lets the chain step dispatch the next hourly run
 
-concurrency:
-  group: radar
-  cancel-in-progress: false
-
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # only the data job is serialized, so the chain step below can watch the next run start
+    concurrency:
+      group: radar
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +74,7 @@ jobs:
     needs: run
     if: always() && github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - name: Wait for the next HH:17 UTC and dispatch the next run
         env:
@@ -85,4 +85,16 @@ jobs:
           [ "$next" -le $(( now + 300 )) ] && next=$(( next + 3600 ))
           echo "next run at $(date -u -d @$next +%H:%M) UTC"
           sleep $(( next - now ))
-          gh workflow run radar.yml -R "$GITHUB_REPOSITORY" --ref main
+          # GitHub sometimes leaves a dispatched run queued forever with no runner, which ends the chain.
+          # Dispatch, then make sure a run created after that moment actually starts; retry up to 3 times.
+          for attempt in 1 2 3; do
+            since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh workflow run radar.yml -R "$GITHUB_REPOSITORY" --ref main
+            for i in $(seq 1 16); do
+              sleep 30
+              started=$(gh run list -R "$GITHUB_REPOSITORY" -w radar.yml -L 5 --json createdAt,status                 --jq "[.[] | select(.createdAt >= \"$since\" and .status != \"queued\")] | length")
+              [ "${started:-0}" -gt 0 ] && echo "next run started (attempt $attempt)" && exit 0
+            done
+            echo "dispatched run did not start in 8 min, retrying"
+          done
+          echo "::warning::next run never started after 3 dispatches"
