@@ -76,7 +76,9 @@ https://solscan.io/tx/SIGNATURE</pre>
   <p class="note">Daily files are never rewritten after the memo lands, so a match means the numbers for that day were not edited later. Source: <a href="https://github.com/kaivornxbt/afterlaunch/blob/main/memo.py">memo.py</a>.</p>
 </div>
 <script>
-const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+// Public RPCs that answer browser (CORS) requests with full transaction history. api.mainnet-beta now 403s browser
+// origins and publicnode returns null for older transactions, so they are fallbacks only.
+const RPCS = ["https://api.tatum.io/v3/blockchain/node/solana-mainnet", "https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let log = [];

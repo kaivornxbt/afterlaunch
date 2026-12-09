@@ -1008,7 +1008,7 @@ async function shareImage(t, checks, btn) {
 
 // ---- live check for any Solana token (no API key: GeckoTerminal public API + public Solana RPC) ----
 const GT = "https://api.geckoterminal.com/api/v2/networks/solana";
-const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+const RPCS = ["https://solana-rpc.publicnode.com", "https://api.tatum.io/v3/blockchain/node/solana-mainnet", "https://api.mainnet-beta.solana.com"];
 const QUOTE_MINTS = new Set(["So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"]);
 const CURVE_DEXES = new Set(["pump-fun", "meteora-dbc", "raydium-launchlab", "bags-fm", "moonshot", "boop-fun", "believe", "letsbonk", "heaven", "jupiter-studio"]);
 const LIM = { holders: 100, top10Min: 3, top10Max: 50, buyers: 50, sellers: 10, sellRatio: .10, turnover: .05 };

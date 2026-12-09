@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.8.1 (2026-12-09)
+
+- Fix: the in-browser verify step 3 failed with "Access forbidden". api.mainnet-beta.solana.com now returns 403 to browser origins and publicnode returns null for these transactions, so verify (and the live checker fallback) now try a CORS-friendly public gateway with full history first
+
 ## v0.8.0 (2026-12-06)
 
 - Fact of the day: a sentence from the latest run, rotating by UTC day, with "next fact" and "post on X"
