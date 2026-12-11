@@ -1,0 +1,596 @@
+pool,token,symbol,dex,pool_type,age_h,liquidity_usd,volume_24h_usd,buyers_24h,sellers_24h,holders,top10_pct,dev_holding_pct,graduated,on_coingecko,gt_score,mint_authority,freeze_authority,risky_extensions,passed
+6JQ1NzcyVV39m8VbHQecgNYcaCVAbhwBuNkfA2gp6DGv,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,STONK,Raydium,amm,7.9,23630,70973,249,304,117019,21.0431,0.0,,True,90.6,,,[],True
+7tR8G8Uh54kLZZbuY65nSJeVKzYrTcEfc6ra5No748jq,5Xj6mbahDa2cBVs37GZ1EchDfSqALBwcTdXDW8vSpump,Engrave,PumpSwap,amm,20.7,17129,661355,1795,1621,175,80.7994,0.1,True,False,55.3,,,[],False
+3it2UUfpmix7MyhGabgqeFbTDPbjLYLn9beYwLMw2ZhM,BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK,ZETA,Raydium (CLMM),amm,8.1,53515,225652,1252,1281,138,96.436,,,False,23.5,,,[],False
+4wRNNcZ4yVYvrKT52XPpBma2g8YvcoUMbX8XruGS8qK3,6ptqh7qRNJQaxJBHJMeFCgvE76WXbMSyCiYt5jVkrPQo,NEURAWORLD,PumpSwap,amm,6.4,42126,2389467,2213,226,,,1.26,True,False,55.9,,,[],False
+FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc,4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump,SHRINCS,PumpSwap,amm,23.2,20542,2272747,5983,5179,,,0.0,True,False,38.9,,,[],False
+AhmnZve8AngAptHaQUxbxzKh47LnBGrUfY8WZS5MoT1G,A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD,bob,PumpSwap,amm,7.8,27995,2203219,7119,6238,,,0.0,True,False,62.6,,,[],False
+CZteCfBNqcGfiv5QWtJSnMPr5eqvp85ZMML93UkMTXaN,2uin5vkWvGf8zMqrFRmFkPjKfMphLKjJDiw1KDTWpump,PUMPCHAN,PumpSwap,amm,6.9,24487,1704934,4877,4435,,,0.0,True,False,53.5,,,[],False
+BMjsP7h1TerxAipU2sakiEw2T1NnriVhHYfSEK3CZ5Ds,4y9vKsAbgB4nZNQ8s2QxWm5BVN4hPexvhAFK56UPpump,BITPE,PumpSwap,bonding_curve,6.4,75740,1572893,7258,4573,,,0.0,False,False,38.0,,,[],False
+8dKfgmdyStBsML1TDXRgHx3jTuow6DKFqghLmWic38FU,8iaiHNz11FSwZrWFWbXmgCYoGqm2sUCoPP2UaE59pump,QOGE,PumpSwap,amm,8.6,54197,1309271,561,538,,,0.0,True,False,48.7,,,[],False
+HCtsvU46BnoksJX4Cawz6TfXocomUhEcBmnrxJqjfFoV,EqFSGHMqYmgzMzNMJbWsjH3qzXMW2KzhT4HuviAZpump,NEURABOOK,PumpSwap,amm,15.9,12147,1212191,3569,3315,,,0.0,True,False,65.2,,,[],False
+2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451,dzs7u3RWCYPg9d5qM9CaJsKso5c4nkKaT95P6Hspump,AU79,PumpSwap,bonding_curve,16.1,2273528,1187750,4199,2497,,,0.0,False,False,74.0,,,[],False
+5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V,D8rYGZiiBEtNuzGNRDTP2mToAvKPUZV7BFUhpDgxpump,DEADFRESH,PumpSwap,amm,23.1,11698,1175226,4742,4031,2,104.9829,0.0,True,False,62.6,,,[],False
+2vqbgb4gDGf7Jn4HMNHuTs5ohVyNBBHUMVzLiNcGUAsy,AhDD6unAYkm43KRS3X55KUcEupUQGctHoAWP1FJRLyXN,QEPE,PumpSwap,amm,23.5,12384,1146348,2898,2701,,,,True,False,54.8,,,[],False
+BkScK7vHskcwAQ9WnTUXr7ApA7QdzTsREs5TAoExx7ds,EKVV3R8YtxVxCBm1KUMFq5xtK1YTdmfqhfcnRXqRdg7c,KIM,PumpSwap,amm,21.9,25561,1107612,221,123,,,14.0,True,False,49.5,,,[],False
+4iXxs5GVgoxxpfbX8XcDwG1je9D5xmg1CRwVxKBdSEeN,7MBPgGTfE5nMY5fEujQaoCqyVeRSNCnE3Co6Et71ETCH,RUNES,PumpSwap,amm,23.8,20639,1047639,2131,1988,,,,True,False,53.5,,,[],False
+B4j6uhiAa7UcByCWKt21Uk23nj16Kf8RBtN8gzYJmKVW,C3nHTb8tVeAqJ8qpQsz9utrB8BvBo67XpUUN4AhzJr3r,BAKE4,PumpSwap,amm,17.2,30714,966207,209,123,,,11.37,True,False,48.1,,,[],False
+DfiwMRqmp7kekyzmYPcpscfH66XQgH1h5QEHR4ZQxn7R,431NNh58fL6o7dTsYvvVe57NMFmZwQPtKQkUpjbPJWpo,SATOSHIPAD,PumpSwap,amm,17.1,31413,938757,919,126,,,8.86,True,False,58.2,,,[],False
+5VwtPKDteHUsxxMo51Jv7gKY62LkR5ufKjUEvhNoM4Wk,A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL,QEPE,Meteora,amm,23.4,21094,826611,1986,1833,,,0.0,True,False,57.7,,,[],False
+6hrk7S6dxpJteVk2vgszgp7EVwHbnqEmfuqa7i3c7BCr,HK94s9WciWCaRPe898xtn7RDvQMk1KUzfF8YZNz1XJPy,MAXING,PumpSwap,amm,6.8,11552,807608,1055,118,,,15.08,,False,21.3,,,[],False
+6WZsMoQwfnF8BocbDChFhjk6eX7tG8x6Fz9zfiY93jc8,5EvEufqrXMHktjVvsZEG1RJPq13tTJvrxvCqRATgpump,QLAUDIA,PumpSwap,amm,7.1,51032,711938,12628,2992,,,0.0,True,False,53.1,,,[],False
+7N4eDa6Cp7GRa9jEYpt5pCJ5UJgqvFqEqysugxeGk4kx,B63RwPxiBGWGoV4EoaTKjb3XDemysiD4Pv4HvL1ypump,TAPPR,PumpSwap,amm,14.1,15812,596582,2658,2426,,,0.0,True,False,54.1,,,[],False
+68UdZvybFWAZMkK3gza2K6n54jpRT1eSvoaagt8HGWQo,xqwTvWbquem8AsUs88eVUQjzTVM5oYFL5aRyhCspump,STILLLEGAL,PumpSwap,amm,10.5,22777,583654,9492,6087,,,0.0,True,False,56.5,,,[],False
+GcfEtCbGVYTWWVMHdJ7q4z25JkTQKRhq46kGcEmg9Lce,3YNDYpysnYbp3CshKGqTiajs9NkZzb8wvkr9JiHXpump,QOGE,PumpSwap,amm,7.2,20245,544902,5961,2650,,,0.0,True,False,38.1,,,[],False
+G8ugQJ3EpPsqT2rbGmorqJB4C2ZAbbkDy2UddEsB96Dz,DW4YZMMQoBcAQrsxAc8Xh5FJBL6LEV54J9tDaCVvvrLs,GOAT,PumpSwap,amm,20.3,22994,529471,201,115,,,74.69,,False,26.5,,,[],False
+4fsE7vNyR5rpeZTpwmCFXcuN2bBnncxbhvXa8fxykyxG,2aTfXgjbNCpmt39gpS7jvtjhu5oTjUDS8kZEbhkF1ox2,TWO,Raydium (CLMM),amm,23.2,42038,516837,7021,1956,,,,,False,21.3,,,[],False
+4LR5PYaPwSdYsueofDy2wmZaGri4wkXxtuh5UqTLPWui,8QNXUAW9G1rBorufMdTRyJKerEovwa2nUgPpUbHkAA8Z,VCITY,Raydium (CLMM),amm,23.2,41663,505175,6905,1938,,,,,False,20.6,,,[],False
+45gnA2PpNqomwppgSxomsoFrYE4E68E2gcKsQ85j8Qq4,Bizn7DieoRMU4theXEwPGH3zo7ziBXNVAs8VN26nETCH,ABTC,PumpSwap,amm,6.0,32407,491248,1721,1411,,,,True,False,46.5,,,[],False
+BHcB69k8iQnrQWbofhjiKCibV2XFakmYjVaeeB7KKxRw,2xHFy3LbNW9Z9AGsf77x6kjR8amS2becCnnNVcaMytWE,TripleT,Raydium (CLMM),amm,23.1,41637,490570,6942,1960,,,,,False,20.1,,,[],False
+DDmDTYuS9vGUC1D7wE1KmREYcJkLaZKYbSBo4bSxhCJ8,F7PEDDHJHPUZF5Gt9wY9WYgG8Ytchqn8YxqMVoTjQEw9,HOLD,Raydium (CLMM),amm,20.8,41267,392154,5469,1261,,,,,False,44.0,,,[],False
+82mB1ThE2by6V6MYBuc8XN66HWbXtNCjCm9r7y6Y52yc,8H6ab2dcyzsVskP3LK6q5eQrX9q7N2eVW2bvivxapump,call,PumpSwap,amm,7.7,10564,378969,1832,1771,,,0.0,True,False,46.2,,,[],False
+Ghpm79vF9pH94o2A5xhGUxEGVBEBcgqMpyU6AHvydCsB,4nDPNqcpQZP7RLGkNgWxNFQ8w18LsoUk4Tk1P2E3fYri,KITLER,PumpSwap,amm,10.1,20563,353673,750,104,,,11.07,True,False,50.4,,,[],False
+EXjePKX7abQPHSn7LuGodcENwKitqQQFyCM87bqaqnMk,4UtDWV11BRHQ5UEeEgisWVwqmRqxSSr8bHfocemLLxPS,CLIT,PumpSwap,amm,23.4,15954,330663,350,122,,,14.18,True,False,55.7,,,[],False
+5XQwsq62XfZepohqJJm9P8wM49uQQkMbxMMAuGCP78vV,3AtiVEp2MSTKHpjdDjWMe82Z29GhG4bTwbwu8szvYPyG,MEPE,PumpSwap,amm,22.0,23056,294511,794,124,,,9.83,True,False,48.8,,,[],False
+kqAt4pzKTynWwGVHrjSYmdjeHQR3Zkce3eHYJCRT76q,7SEvejGKmCNBXax2kUJX9wC8GmTWCnYWuX44eEwY6hy9,QOGE,Meteora DAMM V2,amm,20.8,26908,292329,1047,265,,,,,False,16.2,,,[],False
+F3FaKz4zxmQzcohtEx6JUVYkJrEV3Emv68pLtK4iNq52,GuLhPtVevAzZqAMAGGU8JpeeykNBFBnGc1Cd4ejaETCH,QBTC,PumpSwap,amm,9.9,11130,287183,1418,1219,,,,True,False,47.9,,,[],False
+BeDFg65MUTH7x94GWXsizqP1pzguPocEBPzjMr4wriaD,DrwU1kpogCaEXETzfJUSuqCdBYNqCaJPnUyD6DoCRvZG,TITCOIN,PumpSwap,amm,22.9,17537,277136,921,931,53,92.4233,,True,False,49.7,,,[],False
+EbsfEoz5f8QGp6LEsGJRzZtg5riJTweXsFodwEJUoQ2g,5jcyn7uxwyDEKqiXFRhQHycu83MYjN17ssaUPbaN9KCr,TST,PumpSwap,amm,17.5,19469,269340,213,124,,,15.72,True,False,43.4,,,[],False
+5PbpVr3jaoWriQ9qXwEXcnYiQnqeiPyjVpJNpnjYGgr5,6aoGLqoqMRN9PCNLEwpb3VDMUtizvffGDmM6sJ8sVVbY,$1,PumpSwap,amm,21.4,56315,254356,1119,112,,,0.0,,False,62.4,,,[],False
+9SbbMu7W5FeBuM9Jaw1uU5rpv6XZYCv1KvtjrfbMTx9S,5pE7rSZvPa5wJaqccijKsj3WAoHNMFbKCyz2jenNgLde,Geekedward,PumpSwap,amm,7.0,19679,254227,1313,208,,,6.77,True,False,55.5,,,[],False
+3azJL4mAXiRjRLp1FxEk2kgnsgknEmjdMGQpEsUWy1qe,HGYb9gvZRDtc2j2JWrmRVuPmYoXjtDthaSzxfhwPbyno,LOLCOIN,PumpSwap,amm,6.6,18949,250389,288,121,,,14.82,True,False,59.6,,,[],False
+GKUYdRgLyma7VxgQhUcCFvvJLmBcQc66YpG2PmLgvjiB,G8Y5PwtHfLVCPq81CsLsHKyc3Q7iXDKBTLf4ZFF36zka,NEX Ai,PumpSwap,amm,9.0,62336,243276,1128,118,,,35.5,,False,39.9,,,[],False
+45TwD89g6gRSFYB3xE6hnw1JzSk34pHHWv125HF2LxcW,EvzhpcFsiD2o7WvypQm1YSbi59tEjxyaJchvyTrTkWPc,SCAT,PumpSwap,amm,22.5,29263,236722,650,126,,,7.47,True,False,55.4,,,[],False
+6rMcbJX6NX3GmfiQ7uv6hXTPHNEFBR2MznrJ8HqpY54z,BCQGzCVv3WwDLF8iHSFbJ1uR5YEYw4pqhtiL7YL5FK58,HOT,PumpSwap,amm,13.7,24227,235936,570,122,,,8.53,True,False,40.9,,,[],False
+EBQdw9AqSFvG42TdYUU6Dy5NJpR4crPm7XeAZciGwn1u,4rsrojMUHn6E32f14hT2yVBpR6n87sNptwa5wpuTTk4z,VEIL,Raydium (CLMM),amm,17.9,43921,234898,3175,619,,,,,False,19.4,,,[],False
+ECjVmUNnjW8kefUuz6es3trFduDnMTeg8Nuk9xieKqug,DyM7J7XbExtYX2qH23QPw5w7u9KUezaR44bSGYaBE1uc,MEEP,PumpSwap,amm,10.7,25528,224460,613,124,,,8.28,True,False,47.8,,,[],False
+8bzuYU1vT32MrsuwyWZzwYGKKNpWcmXd29CzhhRy2gww,5QGYqA7qpn84GjxyRjWmF735q1aazpf9K7UiUP8SWUtQ,SC,PumpSwap,amm,7.9,54797,193822,2230,225,,,19.75,,False,52.6,,,[],False
+9Sa4aiB1XG9gZzcTPTcMduvgg3guE53PbyJQSZ6oyT2V,HkLmW2gMNcdRXTJUraMveE6JN7HepnsyAbMfJcz3pump,bun,PumpSwap,amm,20.7,16482,192970,728,614,,,0.0,True,False,58.3,,,[],False
+HvycijppxgKr4PPU6ud4EJMyzLZuh8jTvLnukYttiVvL,D7zUiT4tmJJosqePVZdvMGt3cRiS2NeKEZtTuVf1gv2h,狗哥,PumpSwap,amm,11.6,14481,189665,881,168,,,9.44,True,False,48.9,,,[],False
+BfQ8dSyJvTEuTvD34sAWJBJa8WjsNr7tM6jBcgo8L6Gi,wJvH9sasARRXmv6zhALvRMqhRNWLDi2J2qti76fnsGY,LOLA,Meteora DAMM V2,amm,6.8,31126,185756,667,124,,,,,False,18.1,,,[],False
+7AmAfEqY9TCNfdWLmNAMmVQR7WnjhnC2ft15JRqctts6,EiZWHf2MFdqzx2Vv5u4pUcxCnTYq1nj5qguXMc8rbgoF,HOT,PumpSwap,amm,13.7,16030,175652,691,120,,,13.0,True,False,39.3,,,[],False
+2P79kW1ZJSFxHWAVVxRzwm68iXmFtmf1fFT3Noyry4qk,2NctrEnDm9F44Sa4ahJW9DFGxHKooXK2BqSZQbDCFC5x,PABLO,PumpSwap,amm,15.9,21317,170748,184,113,,,71.13,,False,25.2,,,[],False
+Mp1vBGQsV3iWU5WxVQVdAPGAaD139m7VoEXByYcVmvB,CCUE6UXMAAtYXU1ZxgE8Vw6eKi3isFFUFiAvFd8S9ec7,MOGGED,PumpSwap,amm,14.5,39395,168489,1120,112,,,0.0,,False,26.5,,,[],False
+6cyUn5uvHHxMpLF8J27QXHzPrLG9iHZdi8xSNxjEY8cP,A8e3iuWSYBcViwFHEw63L9maxhUqdDy71FqVWZRJpump,Goat,PumpSwap,amm,20.3,12501,161135,761,690,,,0.0,True,False,26.5,,,[],False
+HhsWdKcezzj1LiKZMBhiPVhuBNu2aE1kEqNonStJF3Nz,CQQr2xiiM9FegXJVAJSEhT2MBQciDbRMcEEH2T3pmtXT,CATE,PumpSwap,amm,7.6,50592,160019,225,211,,,18.93,,False,54.3,,,[],False
+2X7iuRbsk3JhMbQHomfH2kMzbcDKHwj81swYQA7GrEyb,qXzvG2vN2isBDU8HsAPp7w9EUaDJGa3NzFtqHLWpump,CATCLIPSE,PumpSwap,amm,6.2,18094,159664,2139,986,,,0.0,True,False,52.8,,,[],False
+4P79QuuTCah5wMcWpAccVULSx6StPsKDvGe5iYAGjQQm,2iJWLDbfZpgkCZUT1t795mZALLGfprW31X8mBEfvtAbJ,NETS,PumpSwap,amm,9.8,22400,154807,313,125,,,9.51,True,False,33.1,,,[],False
+FNyzF3HovAQuzXr8C65YGknouGBZMeYJxJq7hJocSwb6,GHfj5UzdzCdpU5wN1Z2g9jUDBZEySTLTgrq831z9HTSL,FOMO,PumpSwap,amm,11.9,11292,148653,857,117,,,0.0,,False,33.1,,,[],False
+t1q67C9mkfLG2t4ZtgYvtFmPE8K8S8zFKLaiyfiNfoE,4DShRfZ6ZS5SJMVhk7pHkJJni1cy6YpGzBszx4Ja6Nae,TWODRAWERS,PumpSwap,amm,11.9,15135,136169,293,120,,,14.29,True,False,47.7,,,[],False
+3xhMxRxHzTmWaobkmb36fg7XdHSdnpAgr8YD33hQVqpk,6tdMznSKUgxZtgTRXnbfBECbrh7cccsnTzbrsVThETCH,BITCORN,Meteora DAMM V2,amm,7.5,13729,134806,564,503,,,,True,False,45.2,,,[],False
+3DFqXTmi532NCYTvqT63gLDw63zvegYZnGSnox5ozZSw,7NvcSjuFQyrNCWEwD6yFJUBNZgEqhfraD76VPjt72sh4,QOGE,PumpSwap,amm,20.4,19101,131438,1050,156,,,0.0,True,False,51.0,,,[],False
+PicEhDSjUEqZKwKjx7oDzLkDAmRiR7a9uKUiNxEaDPB,Bs8iToUCAxbNi4xcbnvvjJfVbkP22rtwUJ6pq2CAziH6,HOT,Meteora DAMM V2,amm,13.7,23775,123320,505,108,,,,,False,18.8,,,[],False
+C42dwvx1nWxfjburpbNe9qfb9pTCjN56LkDGnBhyq6dw,9yMxJwP2FzJ5UMjZ61kCX41TmRdDsFJ482bF78rbiPH,MOGGED,PumpSwap,amm,14.5,16212,123203,504,119,,,12.84,True,False,39.2,,,[],False
+49zF28yybpZ6F6VLQY7n5rVDMbfeQdEvZ8bYUSjDsq92,B45mW9qMLagZjMt6n6SerHBizistio1hW42wygqxwhUF,Capybara,PumpSwap,amm,10.8,42264,122129,1119,112,,,27.8,,False,40.3,,,[],False
+8yZaA7xSrUb2a3AvJWDJAj4xunfjAWJrRFVcmT1pWApb,6rxASyXqWFp1FPGqGf3micVHDJVoa6xiG5Ff73mXJyfe,BOB,PumpSwap,amm,7.1,15928,110174,177,118,,,13.45,True,False,48.9,,,[],False
+DTi2EJFQAksm2wjjjcx7Yx18Pmf1pzjGsxg7pbMxuqgY,HWZrbbEMdquWQM5sJMdQGupcRtau1YNkCAhMWCrwrYWW,ELLIE,Meteora DAMM V2,amm,6.8,26486,106046,371,123,,,,,False,17.5,,,[],False
+8acckWNiXTuxn11bjo6bc4QszqWKt44CsuGcNNsziVo2,DFuqsQqGnoA5ekhQUbtVCekt6UYUtezbCoDBbPY3tk58,MS70,PumpSwap,amm,6.7,19089,105367,190,123,,,15.65,True,False,33.1,,,[],False
+AJADLuRz68wYqcouh1nYL84rrhmvLALQRyheuD5FfFCy,9bJJwVkHv7q694JA1CcfcbhYub2hYeoCDYU3eCkgDvD5,SATOSHI,PumpSwap,amm,6.1,15115,100926,369,127,,,0.0,True,False,33.1,,,[],False
+HkSuS9J8HTaR3YtxLdi5QgSQE1RFHV57YBvNXrLhBc3n,75b2EmR1S5CierDdXwZCpH4sxPDohZuqHY7tvZLPhfwy,SOLQBIT,PumpSwap,amm,10.6,19142,95172,137,60,,,80.58,,False,25.9,,,[],False
+77ozcku6SskU2kuGQcffcu4nDdVejMP8FwvMFmNnoyr6,Hoc3Apf1aTv2aQBWJejCV1DmWatf45ZBxLMKfhLEbHDT,IRIAM,PumpSwap,amm,6.8,13057,92335,272,96,,,16.1,True,False,55.8,,,[],False
+AxxS2tHULyH2tP7Youz9L9ygqRdqBrPLj9pm2u5oLEv1,8dvN6xsc6PibHPSykBVobiCzpedfXkpvhUaZwtzpv13R,7PACK,PumpSwap,amm,11.7,17379,88431,175,121,,,16.93,True,False,44.2,,,[],False
+5PqkVXYxoawsMe7U1NY32LMYSmA2Pg8Aia5PnNitScwP,BnHSLQB2HhAhDs8jofd1LZ7wq814w5iUwiKYf1t7NRAb,SHRINCS,PumpSwap,amm,13.5,34730,87909,193,183,,,0.0,,False,57.1,,,[],False
+4NbsTiEpzcKmcHBnSfrXiFZtuo39zRpHF2zAS2Amj9TP,GMcog9HKqvsjpPUX6DqT3JyteWwh5hLAxZi7Yqv7Dpb2,NEURABRAIN,Meteora DAMM V2,amm,14.6,37041,87137,1057,153,,,,,False,18.2,,,[],False
+6kUcxwPCYzUPec1GkyCyHxcbfPHrUdAqSauLoNVcTK2v,4sqFHRW53QsnszjEpnghRs3asGVsw8dJUcFKVi4nEvan,HopeBob,PumpSwap,amm,7.8,18284,86875,503,118,,,6.98,True,False,45.8,,,[],False
+2a2CfBfZ4cP1T6NVCPEMmFV1C62hQTGtu8Vw9nPrUpfJ,AxxCggKhtq6VZgDye3nLnnnbSo5qNAn8dpakEoLcLKUn,BBCОIN,PumpSwap,amm,8.2,14236,86154,168,121,,,16.79,True,False,57.1,,,[],False
+DuLMHuY4jNWw6jTCNTqsB3kmeS2m8QxYgsWx97hYEnSa,9HTueoEDhLt8bnbYRSAyrQJeEwaDzo72bCv3VsCFZbie,HOLD,Raydium Launchlab,bonding_curve,23.6,23494,78471,296,288,,,0.0,False,False,57.1,,,[],False
+2Jz5J9hZonsBZKXtraENrKDweZzRTUX3frsPXt3S7a9P,B2BaAtWYXLbHQdgMW2TtJFhixGAmWtvFgmcmdX1YAmFZ,MOTE,PumpSwap,amm,9.7,17297,75158,154,115,,,16.59,True,False,40.0,,,[],False
+FUgctssHv24VpLpVDk51yvVNNwNmXNCVnrtsZjm8wKtd,AjDmQmwWwEQYoMY63jGBZzgN86WSx7Dvp8mv9sNdNVMn,23,PumpSwap,amm,15.9,16388,72234,144,83,,,91.29,,False,24.0,,,[],False
+8LQhPSJPvdqMH4MWYSfD4Krc2STSdrDsK7bf2FV1VnSG,3YiaEksBvd4CaCaTeGGch1ayszfdkdMTt38eukucBKwA,GARLIC,PumpSwap,amm,10.6,20751,70159,142,119,,,10.23,,False,43.3,,,[],False
+DexKCJk34HLL9UipGEMKitKxefAkezXF8TdVqi9pYiEJ,JnUXYPN23tWQ14tv4yMZ3T799wyvqLPLW9dCJC5uZMV,DEBTDOG,PumpSwap,amm,15.5,15941,64431,1243,163,,,0.0,True,False,54.5,,,[],False
+FcwXF2DnQKZdc1KPovARC8x6KezXc982fG7CBKaufpN6,LXxzWeB2QUqZvfkMsaZXcpkdGEYkVMoQAiM2PcGmC8q,Qsmile,PumpSwap,amm,17.5,16552,61853,602,100,,,99.42,,False,25.3,,,[],False
+EMXNtP1C6yzfZcah9ZB4Hn2Xkg3hBcTxVsWoemzqvyk1,4VvniWXJXnEh42FDmredkU5Pj5319Am2gkAypTo5pt5X,NETUNYEHU,PumpSwap,amm,10.4,14796,60299,225,86,,,14.15,True,False,44.5,,,[],False
+CxNWR3GseDLbuboaae54i27GGubEcvHwx3joijAk4LBM,8kA2fRCVmDqDPGCftM2HHgTKuwqJtwRLKg6EVfwMRx7b,Quantum,PumpSwap,amm,20.2,27450,57917,610,156,,,18.36,True,False,42.8,,,[],False
+3Xb4D6fJJEchvmvmKf3rUAChurt6CrDW1j1efABKirpT,AYnVbqUpqEBvUHNV3XdyYuuY97LmyXj9LXJCKLrZQoi7,KITLER,PumpSwap,amm,10.1,14053,55373,186,95,,,13.85,True,False,41.1,,,[],False
+eAZzXTAtuymKAQjEwwNdx88yxvA5pHQWKUAx744bmFW,Bxe2wvEF2M7VTjNxRUg3DNJAuvE8xJD3FjinA9Hzv41E,DARIO,PumpSwap,amm,11.0,12247,41711,194,109,,,16.27,True,False,37.7,,,[],False
+3oQ32ihHD9C8DUQh4a5Zui9Nnx4BpQLiMxDcumMB5NpE,HMnvFxYLGkKMFFYA5p8i3ZLrPNqsrLFGM5N7a66Eip6M,NEURAWORLD,PumpSwap,amm,6.4,18252,40200,114,90,,,15.06,True,False,43.1,,,[],False
+E97ptXLTG1EfH7sxP1XYVUkSbBgfPtkTz9L4fLBsthgv,8EFu328ASS4c2oPMTgQZQ1vhac8UcLi32AQ2uGwVJkuJ,EA,PumpSwap,amm,11.5,12251,39741,182,106,,,17.44,True,False,40.7,,,[],False
+5UeTbTa2DR6bxhpq2HQ53QBQM16TeGovRxQVUoJLK9vA,H2GifieD8RXbSpnHEa2XMkcuZ2Z367gvvaQ8Uh7DCTSJ,TWODRAWERS,PumpSwap,amm,12.0,14254,31403,131,115,,,14.76,True,False,43.5,,,[],False
+58bPA5ouQXqxbRU6AGAzXkbjnYtUDStZM3jGwKw6Cn2y,9RpumWhbrqg6iYfmmVHtUeSrEZG6uQ1651JYbtvq967J,PAT,PumpSwap,amm,7.5,14105,30540,132,87,,,14.51,True,False,41.7,,,[],False
+7XStQStnqMSFUfRT2hmxgYDLZUbXSa576iKvvBtnTsGi,C4q4GJFeomZxVktJn4qN5nhAaU6DAp824rafrZ8p7hHx,ELLIE,PumpSwap,amm,6.8,15812,28002,129,91,,,12.85,True,False,42.4,,,[],False
+8Ygpv4eXgatKDq79w5rBrhCWkNeArCmwQkeuSDjSfzEM,EzMwva8UeRKutvonrueA4sfqa9DG9AGUmumKEUUDpump,QTC,PumpSwap,amm,14.8,15579,27561,713,77,,,37.75,,False,24.1,,,[],False
+G9N4ebkDBDzu138tjLKzLBqCVoomXn9Nk91reZ6K1hda,BZmudaatzpebiQfvUWYP1Effwct1mSiCZbSWDBCWhceG,QEPE,PumpSwap,amm,23.0,14118,23631,588,191,,,0.0,True,False,52.0,,,[],False
+5jydpx9UZqS2HUUDvRENrkayK8Nv5dg38dZVDaTnRaTB,AKZRY2FegiJ5yxAaKPZbuwVtk5ZASqLmUsC5Ajz9t4FZ,CNT,PumpSwap,amm,6.1,13411,23351,427,123,,,9.51,True,False,27.1,,,[],False
+D5VNd9AMhckkC8Xjkod6zbZdPKzB4vB7kunaF5b53Nh5,RAvMaRTqKH8nN47xuPs4bKkNxukSt3Tc4xJ5wiZpKez,SCAT,PumpSwap,amm,22.4,13266,22642,127,60,,,15.69,True,False,28.1,,,[],False
+5c2D4puLaPxS81qjB2LktUqmTKoR5bd2FYgmg8S2gCnY,RLfBjGZWdVouzpmQryNGhdfn4Jgs689QFHXQBwYHjTV,Xmas Cat,PumpSwap,amm,23.1,29995,22349,586,72,,,0.0,,False,52.0,,,[],False
+22PttZiA1VFYUZJzkavEve5nsj6Q3AqVYTFL6SUpgV2o,6WWMKzXhCW55bdXV4TsEzC3DdGiqmPHkG9NuLyezXJGv,NETS,PumpSwap,amm,10.1,13676,20302,116,78,,,14.15,True,False,43.3,,,[],False
+8EVyeU5EmZcLzeYJw4ineyMWfBcJciMHb6eLo2riFdpZ,AX4LV2tLG3YcDj5TJvLQoNLghq66hsWPMAH23m6D8AqD,NEURABOOK,PumpSwap,amm,8.8,17182,17912,124,72,,,62.37,,False,29.1,,,[],False
+6QU6VMTGK6NXzNEEbz3khgAwDP29xE91UVfvHvNgUzeo,CecmAEoQr9X2i9kktmEmzW1APyKVPtRmyQRaSZ5apump,RUMORS,PumpSwap,amm,19.7,44356,17424,4070,4017,,,0.0,True,False,56.9,,,[],False
+B77vXrkGkPhR3oo2A8ShJSc7bFGireRVzivyuFwZ8QGN,2G1FXxmMjfrb6D6QqgZeP4BAZfAZY8B2ke1n1k8JrVQZ,PABLO,PumpSwap,amm,15.9,16171,17306,54,32,,,91.7,,False,22.8,,,[],False
+BZ58XeNH1eqdB2uT97ZBdvV133AThR4q8BZSxS4AkVHq,8HgVFmjoZqZdqm7KDMSovxBG7Px5hHwSCX65rKP315ef,DROPCRATE,Raydium,amm,14.3,18210,16978,313,200,,,,,False,18.9,,,[],False
+GquPABQCzdKw7k3XPfb8P5D7N9qAMFs1zUBP95AjFX4Y,j79BSaSwPN8rAU8hkwmzpg11HXgi3T42YHFWZopGJDZ,QC,PumpSwap,amm,20.1,29790,16348,381,57,,,0.0,,False,52.0,,,[],False
+EEvmdGubuDiLPgavVNYSkzdTZUdwbuYYT5xf8BTxw7Ya,6ehwzuPPKyMMMNUSFVbMurSggDHihZexMmkPnw3vgWi4,Cupsey,PumpSwap,amm,15.2,25682,15607,148,21,,,0.0,,False,54.6,,,[],False
+9squTU4ZnEYqWqmTENNfAuWshTnzjNnEWzRQNTUyBHpQ,EqdrPaVSeRKjgN3jHMAxR3fjWZvCd5RHoCmbTk67NBZq,SHRINCS,PumpSwap,amm,22.4,14901,15255,266,131,,,0.0,True,False,47.6,,,[],False
+5uQmizU33UYHaSrXp5f3YsBMQb4Quv7whpjMxz3v2hqH,9yi6YsAhDmX4NvRZZihsBDCfFp6cKK3wDaftjDGQJkbS,0XTRACTION,PumpSwap,amm,10.7,14094,13676,80,66,,,15.15,True,False,43.2,,,[],False
+2tQrZ56R8e3Ydgo9Twjrmty5CK5cGkFpDjiRwX19FQFE,BfUeefcwmwoPo5XftxQtifyoWx8Lku1ewfXFMwZbcd3g,5,PumpSwap,amm,6.1,13265,12958,74,45,,,15.3,True,False,41.0,,,[],False
+6sNRxhehdZADzYBTePDzz4ccyPwyzxUQNxnkurDoj3XV,BNycRhK2tojNDDfjg8oGQek3WeASx1JpztGxTXXpWPUE,WIFOUT,PumpSwap,amm,21.0,13567,11465,80,47,,,15.41,True,False,38.8,,,[],False
+7M7JodgGHWW6UtD3K5MTU1RJnn8vHrCm9zesyVFaeiMu,93QHT6y4fmeSY1xWPhcXWHTXM5DnF4JQ4Z1wUAjWaYAr,HOPEBOB,PumpSwap,amm,7.8,12636,11269,54,43,,,17.07,True,False,42.1,,,[],False
+7VGzTvrhFYR3vVodiPz4KHXkB4q4JXCEaDj4i2oviox,84HjTRcRS8qjNUE9QFHjawbrJt26oSLPRiqt6cmJ2bVw,SATOIMO,PumpSwap,amm,9.8,17069,10902,51,41,,,18.15,True,False,38.8,,,[],False
+FY65zBZuyPsSQioSxRrstVc9fh89xPpz8uZRcVQFewCC,24PfU1WCnGFHv54yAdXCfqjSR2etEmrGhaz6P7k53Kvn,CRN,PumpSwap,amm,21.3,12308,10843,61,32,,,16.86,True,False,26.0,,,[],False
+7NBGRMW9LqbP7dz6W9cboqmWGR4v1FnRS2abMBrJpHcx,An4x5LduP87jg1L9gDfXFMAVrTQyoc8h3tAzxgswxcJa,ORSP,Meteora DAMM V2,amm,20.1,25345,10703,102,30,,,,,False,8.4,,,[],False
+Gb6UV6QYvhTHnEfYshniFG8ohTtrGv2WLMoCeJ7C9bAn,END9pEQ7fJbDLNkizQ2nfnDHwSYcs9TgdENazsVx18KU,QOGE,PumpSwap,amm,20.1,14246,10596,225,123,,,0.0,True,False,52.0,,,[],False
+9GDJVEaRuLNaHFMm7cVXqi2kSjmLZHRgEdJBTWpnt18T,5YsZYCdyPsewjBhYx2k4vgtbWut45sJJunuJcaenY4DY,NCAP,Meteora DAMM V2,amm,20.2,25048,10571,101,27,,,,,False,8.4,,,[],False
+AddnLpu1gizmzNmBZRbZLbx7AuNnhVjs2Sb976yp1TgN,63k6T6B5FPtukRYL2GiGt2VMzqqeTVjp6oxbJoUwgZQq,NVSNX,Meteora DAMM V2,amm,22.8,25189,10542,103,26,,,,,False,8.4,,,[],False
+HYLeRNkvcgKJfFZE6iJ5b1AMkefuov4SuMBFqS7YLXQk,6nhuqrdP44M5r18GmWehWtNDy391xCkJ4Ao9sUdLu1zH,AURF,Meteora DAMM V2,amm,20.0,25067,10508,101,23,,,,,False,8.4,,,[],False
+AH1Vx9V9KrVkQ86vZTybagfDfasLTNHwe3RXeRNyddhM,8M48Hx1ubAFNKfgGDRKm9X2yaBu2j6fq9AdFJWBRSsSX,LCCSGO,Meteora DAMM V2,amm,22.4,25014,10435,102,21,,,,,False,36.4,,,[],False
+8e1bJLXZf5Jm7iVMdEPty4EMqLYuWBq3SQDMtw2nDyi4,H3v3CuAR9SrdswfqmPG1mRrHsmT6bNHLTaWtK4t6zvsA,BNFSX,Meteora DAMM V2,amm,22.4,24913,10412,101,22,,,,,False,36.4,,,[],False
+E8J1suKA1qWuGhFjT8N4FTxNCY6ridkeDFitnQ8XvqBe,Ba3mbCi2QT2ravgviTAxQQ3YwTTQorkujVtPkgR82oUz,CBCR,Meteora DAMM V2,amm,20.3,24806,10396,101,24,,,,,False,8.4,,,[],False
+HdvAjRHzQhe5ms48pk5MMSUfp6T1pWiyk96rM5vJtdBu,3U2jobZwNS5cCpKc62QRnhkfkomcTrcusc3CHMhbiYwq,QEPE,PumpSwap,amm,23.3,16013,10377,148,51,,,11.35,True,False,54.6,,,[],False
+HWJjC3gzZSM4UbcL4MNp5Fe4KJvY4bq3LPrvndFiriW5,C8qE3enGDVJjnSUEofVZzJRft9ENettA2fyyz3XA5UVf,ZINU,PumpSwap,amm,7.8,15293,9926,187,81,,,0.0,True,False,49.5,,,[],False
+CC1BSCEqF1nh9kENsTuJvFCYq2QhXrhXWS46vcLsU8dY,GHovKaCjX83yjdxQZ9UpSV1efWCbxUdjYtzgwipbWApX,ELLIE,PumpSwap,amm,6.6,21911,9440,272,35,,,89.93,,False,22.8,,,[],False
+7cdHGaCHKWQeAJfdgMVWcwTibf3WhQBr1Bw9AvqN5h8Y,DBShyWkh8gVAb4edVX8f3JvW2GARYWweZxN5XgXsQsW7,Gifts,PumpSwap,amm,22.6,15274,8474,218,64,,,0.0,,False,50.8,,,[],False
+EkCEbziy9Gdf2TbQXCsvH4BXd2DQ92boGs4fo7c1RzK6,2XK61c18GNpmaxPFRKfaKVXcVgseFmAka3oAiUEb13nf,QEPE,Meteora DBC,bonding_curve,20.7,58179,5246,203,197,,,0.0,True,False,51.1,,,[],False
+7moipJf7o3AJzt6nX2BRWUnjVEdAThqXM3eyPEZNu7WQ,387FX4vorTX82giEtLtkR1vbSgYVAsDB9wzM42BNeN9J,QEPE,Meteora DBC,bonding_curve,20.9,55155,5161,209,204,,,0.0,True,False,51.1,,,[],False
+DQLNAJHXjvkkLdS1h6rWmadgGWtifRuY4FQzPs9U6RPr,8MW7nYpjQtBDbEj92gcSJdeumTWg4BCyZ6vhnmarqkS6,coc,Meteora DBC,bonding_curve,18.4,57056,4999,213,206,,,0.0,True,False,51.1,,,[],False
+HiRwvSAsPZjgXRY6bJZfehE71G2tK3jSwodey1yuBEpm,Drbh5v4ZRGsN9xNrXvezKMp84XGFL2rbddhPz1WEpump,GOLD,PumpSwap,amm,9.1,10882,4329,59,39,27,96.3169,3.02,True,False,49.5,,,[],False
+KPkwfJ5yL4JecQCD2mjxE2TnwRwdLdB866SJcomMh2N,6yCbEKzwmYX6Sp6J9vs4rajMxN6w9hCkVTMKAFxrMNq4,LLAMA,Meteora DBC,bonding_curve,18.5,20878,4298,130,121,,,0.0,True,False,43.1,,,[],False
+8cHeuaqxsWWbnP5Ur6N39kgoCSE3kxxUwsHAuuNS2pDS,D5idYf7nUF1NCQZ7wiUhGCJqL4mBTrnbYkJsZj1hsD2C,QEPE,PumpSwap,amm,9.2,24088,4074,197,30,,,89.92,,False,20.9,,,[],False
+HAptq5pd45ScoEx7uCmJPATMsWYM3P9rwuZmb22Hqwxk,AnuMrKGygDnzQ8Zkkm4Frd8c51mRp3BEEZGrKQy3wRYr,AU79,PumpSwap,amm,8.2,20509,3892,127,19,,,95.99,,False,20.9,,,[],False
+HUjfQPFcf2TxVdgwYkLoYHgu7U96REoVu6NQX5eTqMEB,3sPChTxyyj4cdw2MyvmrDSHTeZzcMTsbZpUhvnE79yjM,梁杰财,PumpSwap,amm,16.8,51758,3778,196,27,,,95.61,,False,23.0,,,[],False
+GSNg2iRKkMdLESHsoZKJP8wNGrHYUUEVhjn59ZTiFF2j,FGz4xB2NkkdMjtMQbGLiQtutqzQq3JZRAwjr25mH6CKW,NEURABOOK,Orca,amm,12.7,29965,3043,107,12,,,,,False,34.0,,,[],False
+A5SJkcc9WhV3KVcAjoM1CCs1gqiimS4vfpfzFg1Ydmm2,FX9JY7cpQkEATum4jF3Mw91s9XwfZd3GrByQZK2Sa7eX,FATPOINTS,Raydium,amm,9.8,16166,3041,108,59,,,,,False,15.1,,,[],False
+4ui6Pxmz9X7PuQuwj1hv3i3gJRiGBmhssyxrynAn1imM,6RyYAaHd6enooGpqa8StVPWaGcMepDrtkm7f21btM72H,TWO,PumpSwap,amm,20.7,24810,2559,79,16,,,0.0,,False,50.9,,,[],False
+ASt6sGysy1NuJ8yZyPeBjbDjsWyoQv1VGBzCFCt7y47R,2qmjyXgDquLrino52HyMrwdFiC9B2J9rbFYuznmBgwKq,PUMPCHAN,PumpSwap,amm,6.7,12315,2239,83,31,,,10.01,True,False,23.1,,,[],False
+7VgYyAVt9Doh7EvhtUdGM1poFo2uZKW6sRA7YUXm3TQv,HK9FvtpevJqqCE3g65kYXhM4z8MnnEpyYCpPnkZkQ666,DEADFRESH,Meteora DBC,bonding_curve,21.3,21309,1556,70,64,,,4.93,True,False,49.3,,,[],False
+4mqysmis4ep9pKziuoo7dDXQ5asZL34o27gszW8aA7Qs,H2GBJX3MoZ4XTh3gL4bj6Ejo9qFxtaESYnuamFbRQjK9,STRN,PumpSwap,amm,17.4,180707,15867364,1970,26,,,92.55,,False,30.9,,,[],False
+6QXCXZphjgaqpMG317FPX59ABf9omo98PcoztEXbAsZq,CZkCS3eBLJQDFyHTQ4bZceF8GQkx16tTrA44x4amtkfU,PUMPCHAN,PumpSwap,amm,6.7,134750,15371382,1938,30,,,92.86,,False,41.2,,,[],False
+6CefPNyePtp7cDh59rsT4uMLXrc7neDEZBfESYyCKBe2,DAmZDjzGn3KPxmMZME323uscP45z5EDF7zmdxDdjFj5T,CNT,PumpSwap,amm,6.1,116782,13780955,2810,28,,,0.0,,False,61.2,,,[],False
+Gwg9awfhXNCtYVU8zJ1ttsXs8eBWYnJW31qs3YAmdjim,7a9mB6zC1Prcdbrg1LJNZFN1njno5FHjKmwnLe1YHwGd,AU79,PumpSwap,amm,13.9,153186,13201472,2023,16,,,92.52,,False,30.3,,,[],False
+MPRP2DgRo22sd5QA9xWCsLh75rjjCJZbTP4MkGSHGqD,9ktfc4zxREZKWMBz6xYGkne7xPdpm3sx4MboiChsKAuo,LBC,PumpSwap,amm,8.5,156903,10374691,1983,26,,,94.84,,False,31.6,,,[],False
+3KoQowbujJv437BD3UTyuvK8j25VyJv4pfevXGp8gT3V,E1kNoVB9XskY83mvYo8Sysoe8cLUAsYrsX7fU6kkqyBM,qrBTC,PumpSwap,amm,6.2,163307,7653216,2669,28,,,0.0,,False,55.9,,,[],False
+P4mNvqUMVn2dgVbvyczctJpYV7uEr1JZdUEN3hKJwn5,5HRShrikLjCpKXm6jEnH2FrPpi8nhW11VkhgvvhmnwXq,Netunyehu,PumpSwap,amm,10.0,147991,6017183,2876,27,,,96.31,,False,47.8,,,[],False
+2tZvALQFvFGwfDf5qikvBESpQmphJ3kJK1tv1jvL8D56,7DtkkmrR9Nfy9md5nzsKJG4thYtR4KQUdzy2fYuA9tap,QEPE,PumpSwap,amm,19.7,103402,5824962,2006,28,,,0.0,True,False,72.2,,,[],False
+6MpB5fCMbUZ8tbk8Whu5CmKxU9Q2jvo3CedHiqi9nW75,7mDLdiX195vSHwAFf4tx1vRC4ddutCLfgApEikwgzG3M,ALM,PumpSwap,amm,11.1,90464,4344377,1866,16,,,95.38,,False,30.1,,,[],False
+9sSjuJMtKBssaWe6GParSsEGHGbz6GZZoXqCt9K9N1Sm,9T159ThfZu8zfnf4wmx4ou1XkcZzsrh2fm9Y37HUNMVc,Pumpball,PumpSwap,amm,9.1,146579,3964740,2943,38,,,0.0,,False,49.4,,,[],False
+C8gwF1or7jJwe1RdAB1enUKhnRdb6sSTokdZZh7HGZK1,R5W6pch1RQAwfnD8eoB5AaoBotd54nyeUAoyv77NUat,STRN,PumpSwap,amm,21.9,103368,3440472,1996,25,,,0.0,,False,73.5,,,[],False
+5UdAhwaLyNEmZQYSfwDrVzTwbVjWEKnCPQn1kiFbq75n,5xzFGwQm2CubbfWf7XRbpwDwzav8jUediYWMPwTTfG8,ETCHY,PumpSwap,amm,7.8,94980,3372142,2003,25,,,0.0,,False,69.4,,,[],False
+GRidJQUTpJyU2HmpsqMmmRESXt8rsjQuMe7X2nG49ESe,N98H8uLDNe8DC7LyEQizobgYFqQLBNyHTXrqe7U9Qvg,AU79,PumpSwap,amm,19.3,107701,2898125,1994,24,,,0.0,,False,72.2,,,[],False
+9CmRkatTTcNZWHynYbCUV1SsiXvYqy73U7U1UXpagM97,B9qp971dNtPCzmn8jV6LQDjscqeo1pXXGQKhL9Hh6Woc,KAS,Raydium (CLMM),amm,19.2,11837747,2535105,114,4,,,,,False,63.6,,,[],False
+Hm7pU7PH2Q7sn8sbwzFmPrBAfW1Zxwpnttj3dGPoZAni,12SThVWFcLzoyjjq16PeH5HDv8H6CrVkUgmpa4Nk7DCe,STRN,PumpSwap,amm,14.2,91471,2260659,2002,25,,,0.0,,False,69.4,,,[],False
+FEBXGfgzkByWEb6towkM5cMXgP2SEii62wTJ9gjVFWry,ALe3MkhTSXXkdqrUepoAPaKjC8gUbLkzMn1bfWpWj6ne,0xTraction,PumpSwap,amm,10.7,34807,1830723,2173,165,,,4.29,True,False,53.2,,,[],False
+DK3BkajXQ45idKRDnmqcrHX2KtBDfJvGZxmCKPhcm3xy,KY523ttMvyDdAFEyNtqXQBVtYKwk1SNCawrkyV6N8TM,ACR,PumpSwap,amm,11.3,83161,1708439,771,24,,,0.0,,False,66.8,,,[],False
+AUs8bRUmARN94REBXn3xVAstu9rsZWQAQ5DXVwvqypJ4,57Bpf3iKmD8yQVNMGc7evQwt4owPz1cxdK6szsvQCnGm,ALM,PumpSwap,amm,9.2,26572,1573528,2111,104,,,5.68,True,False,65.2,,,[],False
+DuczjQwV2tPNGLbXit87ythVNq8XaLcquA7aqGY1zgLD,CwfZfjNQWQ281QfQD37JXaS9RUqca9hfchKhgGtcU7br,UBF,PumpSwap,amm,11.5,90954,1321520,1074,23,,,98.7,,False,28.8,,,[],False
+DjZhjWRwEbfqDjCfUAY4Fsiq9Bfu1LfjnoYP6G4vcNkc,J8xJDFv4WL4JaFqWqiEwmE5NY44mYcCH7ZxjxmeJJXbU,SC,Raydium,amm,16.5,43679,1303016,5101,4118,,,,True,False,49.6,,,['transfer_fee_100bps'],False
+EDEVokd2jW1gj3iR8Mzof5RyYjXMmTHJrQ5nJqxJVroq,4KoEC81eBKPtjLgaQvoyHJ1TZPU9JnU8iUDKykRRCv7x,coc,PumpSwap,amm,18.4,42039,1097306,2148,144,,,5.46,True,False,57.1,,,[],False
+8XKPUTkuQ1ty3iGRy7rETQ6JD4joQeNjz8Q4Bh5KVfem,14jAaXCPPK6y2DK1DiyfgYiqaUVEU5fUaJEXDT83KvAE,DOOMSDAY,Raydium (CLMM),amm,12.8,11822141,983764,113,3,,,,,False,60.5,,,[],False
+5nsCm8u5b3Jet6DkTExtvv3sWArK6tEX7wrc6dr5s2QQ,BYyeTAELA223TymcGDiVnjbFWSubLwxNA3bRWvKRpMyM,AU79,PumpSwap,amm,15.5,98540,897923,516,17,,,99.23,,False,26.6,,,[],False
+Bq8HfE14xGditDtmtaDtJEJjh6MEkd9weYdUJsXgBnbV,4mjc278juVXVePghWBzzdxsJbUG7smYBEmWBUyairjp1,TWO,PumpSwap,amm,13.2,15171,862395,2059,162,,,0.0,True,False,59.5,,,[],False
+CZofMncPmU1v59TcXRTfkuNYyFRfMBX8eQfLhPgWDpza,HYzULuknPkEwnCNTdCYsS42VbkAwn3ABVz7xHMbaJtxW,QEPE,PumpSwap,amm,21.0,26291,861310,2018,179,,,0.0,True,False,55.2,,,[],False
+6BpPJ5ac4tBNGd8gVF53CNetfMxDUJgWxM4NNgiUtA42,6mBxiACEXoczAYWykVQ3GatcRiAwfDeaRPfUZNVyd9sa,JOSE,PumpSwap,amm,18.6,17641,641667,2145,137,,,98.47,,False,25.2,,,[],False
+GJYXUFbnR9tBWCYRszobMfeF3qUVNRuDv6153zCGb7zG,HNMCjBAsbwvDMJfbHfConS95EdL5KAEWQbmt1oCqpump,QOGE,PumpSwap,amm,19.9,12664,507360,2094,115,,,88.62,,False,28.4,,,[],False
+3Cy6KdrfwpDfQZhm5yFFn8nACErmwWXmGKebytNZizez,884rDJmxNKyW5NfPpX2P5BgzJACBfgwxvxTefDq5BU4N,HypnoToad,PumpSwap,amm,12.8,27305,500864,2105,94,,,14.66,,False,24.5,,,[],False
+BiqNWW8ZGgjKUBJoEXNyz9gyikpzv68f4Ez61uo9u7qo,C4RXW9GzyQSPVJHoa7cV1dyt7TU5N9oyAH56M5D8Xt4S,STONKE,PumpSwap,amm,7.9,22177,488888,1344,125,,,10.38,True,False,51.6,,,[],False
+J3VkPnikw34NH1EGzsUPFQSsCF6GHjQH2UYpS75gPooy,Hf4JW7FUCpeSk6Gk7TtVffnqGZbUQL2ozu3exHfJ5cZn,大A,PumpSwap,amm,13.1,34371,461989,2130,144,,,5.2,True,False,58.3,,,[],False
+CfXTRygZ5NEN4fhcQDGobivmRq5GnX21NnsdiVGr49FS,At1AFwDfYfJod5gQWwHjGEAZUAkQYDDoXH8euia1UaLk,neurabook,PumpSwap,amm,15.7,25211,446530,2126,136,,,7.07,True,False,58.3,,,[],False
+B5VTFvm9Z8L7GVzWi6Uf2KwUStLVjjuA2vRUzVbRX5xc,3Fkn9yNyg6St6H954mG1qRPh38zK5Ba7a21od8qoSpG7,JEFF,PumpSwap,amm,10.4,23848,445369,1232,122,,,9.13,True,False,45.7,,,[],False
+2ffXMDwQwYdRW9n8iQsTT3nk62md2FwV7zBq73W2XyEs,J9mxc1LtadN3H7o3KXtn4VWg4F2M2WvorLzyH5XsTnGa,satoship,PumpSwap,amm,16.6,26871,434074,2138,141,,,6.6,True,False,54.9,,,[],False
+JCukr44xKsKNQYAnY6Afa37BZygwNSgYrqeWan6N1hds,VxJ4uprp6iHqaqHjQAWjoFApm5h3mLGumUV3XVcJgj8,Green Cat,PumpSwap,amm,24.0,76967,433461,2110,108,,,0.0,,False,63.7,,,[],False
+9F3w6MM5VK4MM8rHjGYdEb5DXuZWp4fJtfjnRboB8Eaz,8PzPNFJGUnE18FYdTtFnLTGXBPmbgE1S7WxuSS9Wpump,ACR,PumpSwap,amm,21.1,755370,389997,33,15,,,99.7,True,False,26.9,,,[],False
+Fyu2UueBQv4H4z6oeMJy31MhWufyS4LJiS4Us9wr7P1V,HbFz9wBbcxzToVUbGzyNFQ4Wyc3ge6hebSHTewQxpump,GORF,PumpSwap,amm,22.7,608179,388499,41,35,,,99.65,True,False,26.9,,,[],False
+76bWuH1gUsaHpLSSvR8kKRhUjAyXTdSDuHABf6TFLfm7,2BrESBScrGgefRfCbSJMRTgmYELerkpC2Mmi988Vpump,UBF,PumpSwap,amm,18.6,613091,380651,1917,20,,,0.0,True,False,69.5,,,[],False
+4zDn2dQESHknczT8Da1vV3FzTzaLoPDPma58hs7MAqJq,AP1nrrvUrafUtxgPuVWk9kAa77WTU2Wmxrq8Y49mcS9M,NUPU,PumpSwap,amm,14.7,22385,368470,1963,149,,,0.0,True,False,44.5,,,[],False
+A5JgPJ6BzdbLNDkyY9kbrv1EBJJ5f9qKNwxrPtuLpK9d,9ubVwHwyEvjkSQPNKyj7b1D8zrMiyhroDU2mxmA2cWeZ,梁杰财,PumpSwap,amm,16.8,60379,361267,2116,109,,,0.0,,False,28.0,,,[],False
+FbokYNtkxwXFDyUAbLZ2mUUJupHGMiRcoyD7qr86CKi3,3hynB9UCvNEgTv6sba83Jrk27Hhp8yo2YD57HFM1pump,UBF,PumpSwap,amm,19.3,667821,358087,2320,28,,,0.0,True,False,32.1,,,[],False
+9iq1PjMhEi5tjt46e1nmVKjLiLqaK3PqKJiqdrv2etEA,14DA2SC5SfJLPgcrhFttANW3gyJzHE1smNm1eGYMHRhT,TWO,PumpSwap,amm,6.6,72627,357816,364,10,,,0.0,,False,65.0,,,[],False
+3hR4vTJEzPAj52BQukTgs9pc6WdP2UTPxkjEiE82LaUu,HmsKGee3bxehqEHgc9shYwqhteMrpogHAkmb1ABGCPUP,Beta,PumpSwap,amm,12.4,970901,355215,2224,214,,,57.57,,False,33.4,,,[],False
+2Q4NNMGva1ZPxzYpB6enWFbqob6uC1rg3e4DDt5zK64K,J4PvFKrN9WReqk6BpNuNrVXYGE5MsLqnhuKQhUCgRGZL,Jesus,PumpSwap,amm,22.6,34785,354288,2211,208,,,0.0,,False,58.3,,,[],False
+DaLhAy7YEthNUPwksV7RdLyStaLsaFUxXqKwFdzGyjHL,gFeRwNLcjHJ3wwiXcitnzeWjFp4dg1GPrZNkr3rpump,UKFLMS,PumpSwap,amm,22.2,618510,353959,28,22,,,0.0,True,False,65.5,,,[],False
+9j4gNtqz8NHJY6r2MgGCKzG9LV4r1tMaw4atTUXP4HcZ,HhPb5Keg37nuShAo1L6pkNfUSZoyswD4hwrZsEkpump,UOF,PumpSwap,amm,8.8,673552,339437,24,14,,,0.0,True,False,69.5,,,[],False
+7cytmRjAPjt1WoqYa2rcHLgkrPEMEZDuHs7NBNqgfoip,5Bdd8N9foZVxyGzreu5Zx76JQzs53Umd6ApycLRkpump,ACR,PumpSwap,amm,22.5,606988,330794,31,27,,,0.1,True,False,69.5,,,[],False
+ExKuwuau3NHkmeWJ95LD9hiGqB55DJB2XHz4VEHvjUp,9nD7XR5oMTmgYTNhoRDDtpEyzvA3TtedwFd5EUi7pump,USOV,PumpSwap,amm,19.6,489977,307565,29,18,,,0.0,True,False,65.3,,,[],False
+7NENho3Rqu37yMM9c6PNjC34s8Tq9DrUHedKKsM5nPaQ,HQY5Xn75ikzK5uMKNcWUJeHeHS8mDSJVMcXu6cnXr9u,团结,PumpSwap,amm,20.9,82027,297563,221,21,,,0.0,,False,62.4,,,[],False
+4WGJF2Mv17wBcHPVw79KozWD5gqP2fN1r18tmYXbtVNp,9pAi3rmqKAdCMtcNhc9NRuiRDp9BxkxEw1QF6sxxLWwG,QALL,PumpSwap,amm,17.6,20317,289473,2124,117,,,53.97,,False,27.2,,,[],False
+2ycHpYEaZxBDtXFVqLYx3jZtVFnBWpGhouNM3GnmBUcC,EGvQjuRBcc7vV7YaLjYVwuYfgwhYTBijoxQxCPYCKtUq,Tappr,PumpSwap,amm,13.9,17787,264598,2101,136,,,9.32,True,False,54.5,,,[],False
+GMcM6VzNkMnsvoCw6TxJh61dpHjKPhDoArZ2HaNWHER4,CvGyhH8q64uXWWr9MdsJhQ2GDj3itpUFgA1QUZHLBe27,QC,PumpSwap,amm,17.8,41378,261197,1109,107,,,0.0,,False,57.0,,,[],False
+E2GJqmtWidnY3TN8KutWvpEktMDZXx1keSfc2jaQAZCs,tBeYYvt8Mjm8kLyi1TXAZXc3oVHbzsgvARFvHpzbYGF,BITCAT,PumpSwap,amm,17.6,39863,239766,1104,110,,,0.0,,False,59.6,,,[],False
+5TLQWy1HhBufnRz6PABYowkxe4ZeH9ES69bgMrdeaUFi,5izX9Y8QWAdWcfLJ5RcXSWnANNyH2LvzGQnfrViVdFJk,梁杰财,PumpSwap,amm,22.2,60644,207556,2108,106,,,0.0,,False,61.1,,,[],False
+6g4pb4XM4iYprb2XAZ2MJKqgLyjX5oDXXE2n2jbk13BL,oNpqBDzwbMhKpgCXcA7hHMZYK5GsQXK6CYFZG8Rpump,XDC NET,PumpSwap,amm,22.9,224642,201723,2277,23,,,0.0,True,False,57.5,,,[],False
+6wjkxT7LCX9EWbRabqh2QGkkdt5KyDii67jZ5bExi19J,FpJ5ijgfJP6PFYEDYQEL5UCuktjp7E4sKfoZhhjKUeUj,qFART,PumpSwap,amm,22.0,15402,182665,2126,136,,,11.41,True,False,57.0,,,[],False
+FttZPpUWfBoGDMLPEKYKnB1P74S6bjXBYt5TZTTFXkxD,9D3G8Qpg9BJCP8buXjhkQ6X3Ny7CXQQNZoyWcyV8h1rZ,MOGGED,PumpSwap,amm,13.5,37640,180061,1115,110,,,0.0,,False,58.3,,,[],False
+HShUgYqToYvPnuab2SXHChjtDkJgUUfgSeXeAwWZh9gq,EiH9avy6xbLDvUA2e53d5XGJehv4jRX59VS6147SLwj1,moots,PumpSwap,amm,12.8,26610,176533,952,62,,,69.74,,False,27.2,,,[],False
+7FRVjaKUDvW5ALNxdvufpUXzmcS1ev62szZVGVU2ZenX,BqHRufnZVneKE6fTUSoSQ9LV38DRZ78jLkupvr8duX3d,Snowball,PumpSwap,amm,11.9,23708,169074,999,63,,,76.93,,False,27.2,,,[],False
+5Dmm28cGBWzgxs8yrqXVnydaRobD3s5b2QujjF17jcYZ,bGSGYdk8AXktjLzSqAHCcvhSosaCc38XCz1CJ3epump,SPCX48K,PumpSwap,bonding_curve,18.0,236216,162173,1970,64,,,0.0,False,False,60.1,,,[],False
+3QrL6dW5XebPZkHxgfRWbi8JHBrD1hoySaDd1zrTBynH,3kcAdrVX847kUZSs2ygCEiFWjnfvzCXpq7FDxNU6g6da,SC,PumpSwap,amm,7.6,49763,149464,2212,213,,,0.0,,False,59.6,,,[],False
+CppXEMYfr3iJYr2AwCdefFUEqzXvvdTrvpgxk7bZ3cPw,GtcPqzrjNboxrH8tUJieuxWrtY832rbDHszq4utsBUr8,Inu,PumpSwap,amm,7.9,19405,149165,1647,119,,,0.0,,False,33.1,,,[],False
+FazYCwHHfCin2yqqFUfiZ1mDyBWeU2bzubadXYvMwXup,sFm722dKufDwrXFukYmbFGcG3GGwhftEzDgG9Mdpump,DOF,PumpSwap,amm,23.4,236295,119865,790,17,,,0.0,True,False,66.6,,,[],False
+53s1UARpHpJSYKXdbocWHABqWyYSRPdoDRQyLPoQ962a,5ppCo7F8x7pCfWNjdeLXzK7WuuDFAWnLz5cV1xbN374K,HYPNOTOAD,PumpSwap,amm,7.5,37756,115160,1061,59,,,52.88,,False,25.9,,,[],False
+7RgLksZVPgVfJzQfe2jr8DmxUmcstbL2RqD6XgDY7L5y,BwTgNbJ13DChb8DcH2FCECduNU576xerYuWARUBq1jcG,Punch,Raydium (CLMM),amm,22.6,28488,113972,1062,88,,,,,False,20.1,,,[],False
+4cFaY1WqpFGaQ559JGaRgYRbDF4TLdaxDDaeBB9sNcqg,13UNsHfP7zXxRL71Ax5rBcWYWvqiBgSLk7Ny4kzJpump,ABR,PumpSwap,amm,22.7,219091,109223,772,11,,,0.27,True,False,65.3,,,[],False
+FXxqi2YgseyR2Nt6Xy6RmA1oqGAg4fPbWxSG264yB8G5,GTNTEHgaGGG3K6XtwH8Q7jJEdWUhjZqajX5ZPqcQ2Jbn,QBTC,PumpSwap,amm,6.6,34354,104296,1063,58,,,58.19,,False,58.3,,,[],False
+6P1ZVKBD52R73RNj81gWuCQHrvevCAnPLZY6FfP78x6F,BAGDaPQZjG5KJH7SUrrX3oZHUaxHo4jeAeG3XjXPmQf9,TWO,PumpSwap,amm,11.4,26366,95108,2130,182,,,0.0,True,False,54.5,,,[],False
+HvPiiTATG3YZZ3wioEMnD8TgQMRZ95nHyBq6Bgs2BmKB,pehET7WcjUjbFmroEavuCgcaxAZ1HE3CPshoLKMpump,G0TF,PumpSwap,amm,23.5,177208,88258,773,14,,,0.0,True,False,64.1,,,[],False
+nWyL34H26pbWi2iREYGRGKYHk5GkX2zwbB5wqggmuuP,MyvmyMijnEZMaUF4K8dbu34LWuHBPPQhv67W11Apump,MINT,PumpSwap,amm,23.0,177531,87748,781,18,,,0.0,True,False,66.7,,,[],False
+818Mhs1vAF7yZvwtR94QtHjevZbfSEvKAiVXehEtadGK,ePQvcif8oEPTVD9uNywDJfaiBZghvkEnq93pqcXpump,GORF,PumpSwap,amm,23.1,173518,85922,779,12,,,0.0,True,False,62.8,,,[],False
+25N8KFZacqY9CDMLgX4b3S1r1g6MC3j9szYeF57XLeEW,2QBfJ2BRvbNk9t41pyX3bSVp53p1UaipM4cVKNmGnSAQ,durio,PumpSwap,amm,8.9,22609,84111,740,59,,,83.83,,False,57.1,,,[],False
+CpDG8pkTVeWZsSVSwJR9rtqtC7BGfJDzgPmAJKZNFkcd,36MXbkFd65TARVXucGRZbyudBWsffZ1PajCtgH7eFpLX,QOGE,PumpSwap,amm,18.7,28158,82510,2066,59,,,35.36,,False,25.3,,,[],False
+FkjuxjLHoxcvc47gXp5L6CJFCtZ9MvFSL4HaB89hvprV,JKXz91SoouUmkZAke1TaYzsd4xjyvxpYeL1ELmEpump,UBF,PumpSwap,amm,22.2,153091,74403,771,15,,,0.0,True,False,62.8,,,[],False
+7WVxRqck9HjjeheYkWUoySPE8xpszk6fukFqjtGgy9u3,CoYH9gh6ijtSFsUwyrmLtzg8dLPJ9H2FqLn5tJ3upCov,Butcher,PumpSwap,amm,20.4,29143,64862,1454,64,,,99.72,,False,25.9,,,[],False
+AB8XSVRQBGKCtdHEC4wzLm4DBHNc57fyJy5NcVYQLfY3,FULyZcCM4wickbnsbXJvT9e3cSVJ5BohWp39frnNCpj1,QRL,PumpSwap,amm,12.6,31605,63070,2095,73,,,0.0,,False,57.1,,,[],False
+218uzsdJwwtnTo4nCsVpE74DtkSC4hS7BY2PgiKRp3BK,wUDkEDBpDqsYXrzVyfm5FDNMHm6V8NV9dLUJyKbpump,USOV,PumpSwap,amm,22.6,130654,62752,772,16,,,4.51,True,False,64.1,,,[],False
+J7NXLeQja5yuSoonUsNUreLZrPUWwhzv2bsP2wH525uc,iK24s1uRMRVstc2XiXUyqgDVSLocnWWZEQAZSdxpump,CIES,PumpSwap,amm,8.4,86145,57991,1980,74,,,0.0,True,False,56.1,,,[],False
+8CYxemuMMJ5ZWLceTBoTf11zD8U8yCSpyPQNE8cJo13G,J9nvQgbdkhSoWSRJQ8epLXeDy1eQEqFkgysnz1xKFiM2,Spongy,PumpSwap,amm,7.3,10794,54322,2098,84,,,59.64,,False,57.1,,,[],False
+5x3pNKzswckgtWfgt9FhY9kTzpKtV75PimdL5XurYvrQ,k5RE6JU9tT2PnFizkrbhFDThSmwjaH5woG7Lhmcpump,SANTAHAT,PumpSwap,amm,12.2,102888,49583,2060,48,,,0.0,True,False,65.4,,,[],False
+8ni9PhJdCNP3Knm2B7DABNPGeyq7i5mBE9furYs7gzDu,DHcZgwTJnoiRxEcAz2MbJahPsvyDutmw5RjyKrga4fkt,DEBTDOG,PumpSwap,amm,15.3,33351,44369,1115,105,,,0.0,,False,53.3,,,[],False
+2GFiHzhjzQaqUwhMDVf1gFRcr9kdx24iNGPDNXMao1pE,kxKQqJSY3vi1iQ7ZeKb69MDBQ5fWRRpTpmQPuCUpump,OPCAT,PumpSwap,amm,22.3,89421,41013,789,17,,,0.0,True,False,57.5,,,[],False
+63uj4EU66JnmUAvNZidjZcroLwjedSuFZAnDKeG7Vugr,5d7LFeYAZQ71B3JREoPb5FycpmKjgTyaT5CkhRTTdPTi,TWO,PumpSwap,amm,18.6,30058,39708,2010,95,,,0.0,,False,53.3,,,[],False
+GqPFnMtUzKMQ3fM4xsoLidT43mtxwELWvPpmjkPWipN5,Gv6RAa3ay5twAwPx4aqqeZTQVK7HWuHMrkKitJHQ4B45,AI,StonkFun,amm,6.4,12687,37015,368,277,,,,True,False,39.0,,,['transfer_fee_100bps'],False
+BnwREAwvTLSF8PPXLw4Y7vurCuDzaqBA8Gpfek9ppa2S,F9mas1oj6ALfEAsSGZ2JPdyw3CBzrqga2mNeKjpGsVrQ,HOLD,Raydium (CLMM),amm,21.0,24837,35601,39,22,,,,,False,16.9,,,[],False
+2FXNVeWz3WKWUrzARQDZN8URJfkJa4Dc8TL7ygP6jYqp,yqWFWbN5aCf7SLEYucHeQULkBPRHNsPUemUhyjFpump,UOF,PumpSwap,amm,9.5,48296,32853,32,20,,,0.0,True,False,52.0,,,[],False
+9i5WcRrUek11mFMpCviEfYMyypMuSDAd4uYknfvHq1Yv,57zWH68pH1EKq6E3KQsVuQQzAYnm8BJY2CZmfCwY17Ut,MEMECOIN,PumpSwap,amm,19.0,28456,25756,953,70,,,0.0,,False,54.6,,,[],False
+8rqMbd1VzfPWLjmNZEwNqt81Rx5M53yAurpykbrVUxk9,2nx5Jp8DxYHvQjgPUcegWow13DmevKNcW7aaUSpTpump,pillo,Pump.fun,bonding_curve,21.4,80229,23776,15,15,,,0.0,False,False,51.0,,,[],False
+FzusZgcvjMaZkW3zNbVqPNfkqh3bvkxMHmp4epksDLBp,FBYGVRnEXREeAUYFLBsBpWGPKrESZeUsYTuzUgwUpump,QALPACA,Pump.fun,bonding_curve,20.3,13820,19236,16,15,,,0.0,False,False,48.1,,,[],False
+EcezB1xQtG6S9XntnEYFbY1peFMy17LgNFjoBqiEJwHH,4gJgZiHK41EoPHMtn5WmdzrGKAA1mZPHYERvbMSgpump,carpet,Pump.fun,bonding_curve,20.5,12803,17907,11,11,,,0.0,False,False,46.8,,,[],False
+EyEScEeLFFort438JgNRWnf2cupwFvZPLvUGneZxobNp,9xaskxQXoh2UQbqu1QuVQ3EUaB81a5Ts9XooNVPBRF5A,Democat,PumpSwap,amm,21.6,22402,12250,72,4,,,0.0,,False,54.6,,,[],False
+Aq4XVCN3mWqp5LThmuJ6Ya6i8oBV7L6LUiHXsUbvhnMw,DhnHqVJ9rre77Y5Vm6bxfLdFBEpZRk91ir9qywqKpump,ch,Pump.fun,bonding_curve,19.2,31866,11877,20,20,,,0.0,False,False,52.0,,,[],False
+9pMV3nYA46qTZghxtbK7uYzBrAKWT7WQH1NnS7xdWCnD,Bww2DrXnkGeddUq4xik6vkst1Jpi4BSx8WT9HvkELean,LEAN,Meteora DBC,bonding_curve,8.7,10875,11218,30,30,,,0.0,False,False,48.1,,,[],False
+Ek1gYyZb1jA5tzD3rqv1HrswnyzcaZN9QGKHeQ6jrHfx,46txW633Eqxp6EYtXVEZybrPWzpTyZbw8Geh8drNpump,CCR,Pump.fun,bonding_curve,6.4,80432,11126,11,11,,,0.0,False,False,32.5,,,[],False
+2huvHCD7zkWTZ7VXAAf89CpfjeVRinHdkanKJZYfp5Yr,ENH8e21N55VFhTpsGhfoQa4JSdNMiXuwdzifPMdApump,TOAD,Pump.fun,bonding_curve,20.9,80173,9914,12,10,,,0.0,False,False,53.7,,,[],False
+9iVos1yo5MfDkYjsQyrXBXAmDFqTKwwg8SsVpJrub94R,C8kfCrLHeKWr4wcm1H1mWx1qGXSRXEgV5urKWGLdpump,YUM,Pump.fun,bonding_curve,8.9,41209,7802,23,23,,,0.0,False,False,44.3,,,[],False
+7e8oucuA3y1NEVP2RXUbZ5VKf9rs1TmDGEVqLFu2ETje,H5beWBDNUep4jFLJpronMNPgrUJruAEQD36buHUspump,CLOUT,Pump.fun,bonding_curve,19.6,31806,7623,10,10,,,0.0,False,False,49.5,,,[],False
+DekRYC55R5Y3pBvcjWC3SSxQghQkZpzj9xApm4Ld7VT7,9WkCGxKW6Q27Js6MjCRbgugfqdZTDjm5BnpXGFtcpump,IM STACK,Pump.fun,bonding_curve,18.8,14910,4925,18,18,,,0.0,False,False,41.8,,,[],False
+3TMAxPHxad618bzzNTkeNsjPs1qzrT1YpdPpyPenRU8r,9c8QRdHsBgX6P7qczZcmqmZPtdVxSWh69yhPRFrApump,TwoPair,Pump.fun,bonding_curve,6.6,36264,4798,13,12,,,0.0,False,False,31.4,,,[],False
+AodxHZqB8Y6mcxhXLYddYRKHR4wicUD6rTKEvaDeeAYC,7ANmtCASdwkUJhr7Z2EKFktKA1RbtQXTKkUAXP5Kpump,BPCATE,Pump.fun,bonding_curve,19.3,13412,4393,14,14,,,0.0,False,False,41.8,,,[],False
+DKmSNVfo3g9pJtkwDGDHbm3Rbgz75WkScU9bdmQRtqbJ,DhLmMYhoo57BXbiSbeFghGh3cQ67LhoYD9Zg993pump,GETPAID,Pump.fun,bonding_curve,6.7,44574,4008,17,16,,,0.0,False,False,23.1,,,[],False
+DWRQc5q54GP36CuTDf5rx8QHru1DKzaHqwCb18x5iGHw,3vdXGkP3Nkhx3u1Ntn9ggrLrkydUc7C3r8wBvBSypump,SOLQUEEN,Pump.fun,bonding_curve,8.9,27531,3778,12,12,,,0.01,False,False,47.0,,,[],False
+75eBroXcoYb8sv8UHXawhWBiegdjbFHcxQcgCSa8ma25,32DVMwzpxNZA8W6mG1X6dzkXg3hXktc1YKLjtCa1RYpX,MM,PumpSwap,amm,8.8,11431,3679,26,15,,,18.36,True,False,34.4,,,[],False
+AnMXgtyNdQdnURvWPFaKc9meWkuFUdhA2HrTSAzNu3kr,2cfEWuAPAAAktqvaApaz7EaxY6rGcDhJnuCcaNJy3dTV,LDR,Orca,amm,22.4,66791,3634,107,8,,,,,False,14.5,,,[],False
+FACAV5UiVM9DixV2oTs11XZc4kM4jVheLX1uTX66cB8v,BSYng6BfaNBNDLxnhsLHwDarrZoHaGZFpYo5pPV8pump,BetOnBlak,Pump.fun,bonding_curve,7.3,29173,3502,14,14,,,0.0,False,False,41.8,,,[],False
+5HTkJdjvDaCdsowRoLy8fHoetMBWzGzkcojkRrCHoEHD,3YfwxSGGbBQCyEqVNsytm9nkjAcgfithCDjcW3WSpump,LMAO,Pump.fun,bonding_curve,15.0,58059,3413,12,12,,,0.0,False,False,51.2,,,[],False
+H6pFQQRkMMFveKgaY6ccqfAmNrgp1vq3kxvp3dZ2PrvD,7vbK1QTuJ7JWmSkX4XTkD413D47k2xeW8kQpSrrvpump,TOAD,Pump.fun,bonding_curve,13.5,25136,3337,17,17,,,0.0,False,False,41.8,,,[],False
+3AmA962NUKk7U8yhK6VU7MnorBb4MSgVvu5YAv4qxwkb,3whvQh2ZsQhVpfStzPmT2J55cNF8AL4LjffG7KKrpump,WEIRDCAT,Pump.fun,bonding_curve,11.0,22348,3313,18,18,,,0.0,False,False,48.3,,,[],False
+3CzfyVd9aHFQE7MR2e9XbzkTuic9jfpEazzgPNcajnU1,BDDkvFqansDAeDd8Bd6DQAPG6QDozyDW2KEQVc3kbtSo,JOSE,Orca,amm,22.3,18652,3240,107,7,,,,,False,13.5,,,[],False
+CLuJ1JQ9RWUcJEVqhzGMWVyJLmm6qTHNenELNejAot2S,CtwC5nALubVSBMk7zfwD9i5MsT3VQr1WUDYn3xPhpump,JSTR,Pump.fun,bonding_curve,24.0,27912,3214,18,16,,,0.04,False,False,41.8,,,[],False
+3Zu2HrXxzyAfc3BnE14Y5MxxMt6N2GGDpu81VtzUdFUa,C3zW74yTc4o4NHVoBMDyj9Hkupj1Lr5hzwppCaHM14VS,SC,Orca,amm,12.6,117956,3128,107,17,,,,,False,16.3,,,[],False
+5h2U7utndktWiYbbGZCTR1pczX9Cpzp641BTj5fidgwb,13ds6gMkH6zMrmvokhZ4CzuxseqqPgcP6c2VVRL9qx8e,QEPE,Orca,amm,20.9,406767,3070,106,37,,,,,False,11.4,,,[],False
+5oj2XQ8LqGBTgUN5RjtE95r27X6XGudoT7GgnFjkaPLw,ED2UhKd1AwLmwWDpqxKGBbLdW4Gk3657vNKBxAFRn83p,SHRINCS,Orca,amm,13.6,145700,3045,106,20,,,,,False,42.3,,,[],False
+EQ9qqDiRtAaKQH2Eioe96vLk2ErtvheWnGdEVvotNPLE,BSi6D2TobFwMCnb5Jx3scwfGQXtbbVuRohUEtgKypump,GETPAID,Pump.fun,bonding_curve,6.7,56431,2992,19,20,,,0.0,False,False,46.0,,,[],False
+oAmpuwUUJK9uEJKDenRvc8jhd4YxvQKnkGAtCYKCzFu,GwjqVCaxUV9AtjBjVtJ3LXs9tpAzpQAAFPbnbJhxskjy,HOLD,Raydium Launchlab,bonding_curve,23.6,23320,2815,24,24,,,0.0,False,False,47.0,,,[],False
+AzoygjaPjD4osRvLFTXuRkHqcCsQHbbrQ34m1tMDLLcf,8FohYDchciiMciYrpdR9GsrmjrsiDYGpFb9D9UWmpump,CHARLOT,Pump.fun,bonding_curve,6.5,14723,2810,15,15,,,0.0,False,False,47.0,,,[],False
+CDZY95oJNG4GjtcVoL4epBUnwmJ1HQrwUzAFS1zYKnZm,BQC72hoA5eTYuvABGwP5vd62RkJFUsH3ifSPbnmxpump,TRUST,Pump.fun,bonding_curve,9.3,15435,2654,12,12,,,0.0,False,False,23.1,,,[],False
+ExAVA7S1WJSqs1gxa6ekSV1n3iqznLCgNkgwvK2EnWQw,5LFVhT11SBXmD7GnRv51omeFBQ6qgJM6Q3egLAa4pump,DICE,Pump.fun,bonding_curve,21.2,43108,2606,23,22,,,0.02,False,False,41.8,,,[],False
+DcGdRSwJ5pA3gQrab28jk5J8z6rxSm8cgXYudFf6wjRT,YfPJLmM3zC3YcFraSLJSyxgoJyQ253GEH8bm4dBpump,BLACKJACK,Pump.fun,bonding_curve,15.6,41962,2597,13,14,,,0.01,False,False,41.8,,,[],False
+A6SC5si3Mphpym4cMyv19KPu5xhBtRhfgrHuz7D4aE8d,Eeur3mPFqbJwTmpaJCUMcuP6YsyadKdTiQWLVAycDX6d,LATITUDE69,PumpSwap,amm,10.1,11153,2597,22,10,,,0.0,True,False,24.1,,,[],False
+DaZWiRpb7vevqZZ4XUdeJmyCDW5AqSDCWDKzmYcojdU1,Aow2fcNrWtvixuLvJiRpe7LcGNt1tCZJN4Huez51pump,1%,Pump.fun,bonding_curve,18.4,35382,2518,17,16,,,0.0,False,False,41.8,,,[],False
+35ACJEd373oQPWLhDydgeMUawpP6c4f8h58QTuFGK8mR,25SFadSjqXgxaQ4VMghK5YKv3c2a9B6aCK3R766Lpump,HeLn,Pump.fun,bonding_curve,16.6,34901,2472,16,14,,,0.0,False,False,41.8,,,[],False
+GSCo5CML2g9VzY6GChvnZoWj2S83VhtnT9qegK9XMeb5,3SoLgqAnuip4cQswSQMW49XKtiq9t92c6mbTQqq7pump,Peace,Pump.fun,bonding_curve,22.6,16121,2465,12,12,,,0.0,False,False,23.1,,,[],False
+5pms98PpU7fuyfZEeW6WZFWEpqCLBWe5bNZE46d9Hieg,DEUctw2ZRHtmRDAoh9gQEsWukaVehtPjzBxzfJxmpump,ADCN,Pump.fun,bonding_curve,15.9,14946,2339,19,19,,,0.0,False,False,39.2,,,[],False
+GfZxVT9XxLj7PPgFLLvBA6FyyVaYauRoShqfXmmEfFbn,9e9nrCER3E2kZu67WpWGi8e3i1ztFX88CmuVMiLQpump,SD,Pump.fun,bonding_curve,16.0,14668,2147,13,13,,,0.0,False,False,49.6,,,[],False
+Ejb1VtvhaTY522K8oweKt7GpDAjvMBwHa2S4H5Zaigj2,8d3a47P2Mgapw9VhgT4UHfw9cCJsPH9xpW5EHHyNpump,song,Pump.fun,bonding_curve,6.1,34080,1872,17,16,,,0.0,False,False,47.0,,,[],False
+G7qatexwb6fYAsygiqwwLa7XRhGCFbBJNo8ZEdhvBdio,AxvvcEG3GgJJ5az8gpTsdCm2qPXBABcwRC5Bss6dBAGS,QEPE,Bags.fm,bonding_curve,16.3,11635,1728,14,15,,,0.0,False,False,44.4,,,[],False
+9XYKDccJoAAu2JDF463zTv3v5EbjQQLMELq8t9Qkqa7b,7W6a5U93M8BtbHiSpV3ntcgEDWBakpirm7c6dVnopump,P=NIS,Pump.fun,bonding_curve,7.1,19027,1727,18,16,,,0.0,False,False,44.4,,,[],False
+7FJ5gJSN6ZzxbZJyc6zKA7Hv9FFnn4pqXtNRZgdaD1wQ,AEbfR5A682kEru4coeafwvJnVSaqQPNBospTfpWMpump,HeLn,Pump.fun,bonding_curve,15.6,18560,1725,15,14,,,0.0,False,False,23.1,,,[],False
+2N5UP8ncGgdE5iNGiMEks9TcQ6nb6hvWv3LTxUJZQ1Yg,eqraZuxLEnRFsTfRCWivEGQGGP2vzMdjhd775YHpump,uinhim,Pump.fun,bonding_curve,21.4,16465,1695,13,13,,,0.0,False,False,23.1,,,[],False
+5vxNHEyAYr7YpdQWFNNmnutNoyahbniSYT4T5GcnzvMh,CiMMuxu8hcCtLbPj4Eaee1JD5yiU8z4VScyQGnqupump,SOOTS,Pump.fun,bonding_curve,10.9,13451,1576,10,10,,,,False,False,4.4,,,[],False
+8qaSWDW3f6Hu9rv4HX3FoRfeCBJMvSRnNSQjN8mHVbWf,8RsniPov6TmVNUmaonCd6RzyFDGxbDuSynFXKfXtpump,$LA BEAST,Pump.fun,bonding_curve,22.7,16238,1531,14,14,,,0.0,False,False,23.1,,,[],False
+6o9Et1fNhvWwH82Y1f4MD6NQLwcDKKK6nSrWNGK1UHoF,AM1chkWLav8wHvU6H2dywVc2QvdsHSZXHNeR7rWSpump,SOLQUEEN,Pump.fun,bonding_curve,9.1,20317,1364,12,12,,,0.0,False,False,41.8,,,[],False
+FDyRX2KXnvnx9hFZE6LvDJKut2iXMMXNVa7psJ7iGAFv,6RFHa9Mq8Us4eRzoTuZBPGm2EZYLcH4xctMv1N3Zpump,trash,Pump.fun,bonding_curve,9.7,22788,1310,15,15,,,0.0,False,False,23.1,,,[],False
+AFpfjkoEa5ERPphGUke3w2GWq1y7SfbjrFs4oiGZaqNg,DwhsSG78GE3G26kiXgLFakCMCmxkZ7Jq5ko4Wfkspump,TIKO,Pump.fun,bonding_curve,19.7,14378,1296,19,18,,,0.0,False,False,36.6,,,[],False
+FVPNa2eYWF5TvkELsk9cetk59BAhyuuArvCBgGL5WdHG,3jB7SSzqma8Msr1tDsJr77qn5r7pAjk4Js3ULjGspump,hooome,Pump.fun,bonding_curve,16.5,13729,1290,13,13,,,0.0,False,False,47.0,,,[],False
+3qwrvh6WTJGBXuoJp9R7NiTHuraYLhH3CDZB59f3XcK4,7hLZbcN5JVBUsECUkc8Cx5puBfGP7NQA62W1H7ySpump,Moon,Pump.fun,bonding_curve,10.1,22099,1258,11,10,,,0.0,False,False,23.1,,,[],False
+6r2d7NY8SDtp3G3VpDpJW5M7PVs5Dsd5Ez4kP7Kox7sA,CBRr9mnpKvE8Exb4JoqKcVhDoecLinQioZARAutwpump,CHARLOT,Pump.fun,bonding_curve,6.6,10665,1223,11,10,,,0.0,False,False,23.1,,,[],False
+AsFZ14aJ2Nn5BZmAv4V85RGkrQocS6RquNaTSoSuGZL4,Fu5c9xH9roqR5SQJeXXCy9nd71ofv9Qi7muE1aFqpump,WEIRDCAT,Pump.fun,bonding_curve,21.2,12250,1104,12,12,,,0.0,False,False,24.1,,,[],False
+3U5rYp4jD8w7yKsS5xPCx1o9nk7NL27MZu5pWvmMwjaG,EfTLcWXMHdyG2mGx1zU2JnpLKoUdWAxgD2Pdve6Rpump,UP,Pump.fun,bonding_curve,19.5,17336,1026,10,10,,,0.0,False,False,41.8,,,[],False
+HdtHmTpgi7fsYaggut5kCaqfReFzRRize7mkxeotUvVv,CLUqcxxj5e9CDKW4F5E1Av2uVyU1jrQF8mJMsdPBpump,MCH,Pump.fun,bonding_curve,22.8,13322,992,12,12,,,0.0,False,False,47.0,,,[],False
+46PEmPwY5DULu2gHcd74dTHuZCBrJrT4KkTudNKZ6T4C,CSqM5aT9zJw6EKfHPiqgXiasWfKS15F8RVcKAe9mpump,$STUPID,Pump.fun,bonding_curve,18.5,12093,975,22,21,,,0.0,False,False,47.0,,,[],False
+6Snq4DjM4ut2wkXdgCzY22F4oQuwkmWfwQyxzVjDcqkT,FkELLVmMY3kAaQGYVETBguxiVnkbz1LBYN7hdJENpump,GrenCAT,Pump.fun,bonding_curve,8.0,10823,931,10,10,,,0.12,False,False,23.1,,,[],False
+5AKkoVLixf1uAgYf61veEmgqAztBSJgcNNZo5HeitDjj,J7F5GkayfDx3UmgKiWSS7GMeZFh1doETYcCfRzur9iJm,MOONMUTT,Raydium,amm,6.2,14715,921,47,16,,,,,False,16.4,,,[],False
+522VEyCudtFKDeRDf953aaKEzVPtw9XsKQZeaDoPDoyR,DPxDfCLG7ZbWLkGVd1bvSEh5XcmNiCR4u1LcArYSpump,SoN,Pump.fun,bonding_curve,10.2,11107,895,14,14,,,0.0,False,False,41.8,,,[],False
+GbSnQKDtmzZXoR8hx7BTqkPYCcjV4yPqgfjc2DJ12KAW,77YD93vgzTEamwtXqGLP65VRLzFz9UgSUGw9pREepump,BLNKS,Pump.fun,bonding_curve,22.7,14414,886,15,15,,,0.04,False,False,43.1,,,[],False
+6bEwJvQpfnASvndhYnwmfFbxVRDfCjRUujeAaQoFdCsw,FpHE6xkNuvktRZ181NCs7xBtidjXfcYsvuQE4vvzpump,maxmayhem,Pump.fun,bonding_curve,6.6,11946,834,14,12,,,0.0,False,False,23.1,,,[],False
+AaN35aqTQKd7kRAiCCkQQFUfdjBwjgPpAGRJ4xVE31FU,J24odRKjaRuiqHKmDn4SBbE45HnHpWSR3NvGfBVqpump,UP,Pump.fun,bonding_curve,17.5,10375,820,14,14,,,0.0,False,False,47.0,,,[],False
+5deaBFwwNcEU7XLqMyW1LWDA2LTG9dSNWQfg4SaSvcxB,ArEfaoaXKVkjrm1ZQ1SFeqmJHJMW9ugnwCkcHJmjpump,HeLn,Pump.fun,bonding_curve,15.8,11950,793,11,12,,,0.0,False,False,47.0,,,[],False
+5FE89uEYkm4qyNwWoET4Gn21WRnw1SskcnfVUjXCQCa7,45SNpiukw7wu64pAh9i27SGFw5wLFeVsqScEvFdVb999,MOOTS,Meteora DBC,bonding_curve,13.6,22797,747,57,35,,,0.0,True,False,44.3,,,[],False
+5jV7EtivM7W5HnknVtCnhsTVjkjpoJQCdwczjNdB47H7,3eBZP2zMNvTpA7mWJVAhkrUSWtvW5YTRGPf9KkW1p999,TWODRAWERS,Meteora DBC,bonding_curve,11.8,22772,747,53,30,,,0.0,True,False,44.3,,,[],False
+fwry8noXG2gBcDfyunSJ1uwVQd3XQYE2sN2VKV7gbPo,8xxUkgRbqKkh5vTYbFRH5WN5acUFxfpsWbwNSL9Gpump,SOB,Pump.fun,bonding_curve,20.9,13053,740,11,11,,,0.0,False,False,23.1,,,[],False
+45edPBhKTgdZxJixw56Cac6tgGLwcg79jTrosLei9AdQ,4VV3KEnWMFG1N2xxZQ4u4dqNEdpjMy8EvnUA2rszpump,LaMisery,Pump.fun,bonding_curve,22.2,11040,718,10,10,,,0.01,False,False,23.1,,,[],False
+Bdpw6S6gLggrhTUTiVQU135WuaAvZaSp4NGtQcxivzzK,EFuksA43CLhwjPERsMxB1Mg33kg9QuhumiZQ7ihBEGca,RTPLv2,Raydium (CLMM),amm,13.8,16514,685,3,0,1906,47.272,2.71,,True,63.0,,,[],False
+FQFJVDQZz2GtDEwipyLeknsBnayEWZskKWC69kkvxzna,6kR4VgQvAtoyg68i8BDY8zGnvsXWmLx2DNVP7mxjpump,SHRINCS,Raydium (CLMM),amm,20.6,34993429,4198439,4,5,,,,,False,66.2,,,[],False
+E5xQ26CDKTMAZUaXmTPbfYAhpmcSWZkvoS3fx8GpCiqY,7GjMNczaNRYURRbPjeASEvmkaZkGshSN6H1tbqZaFUBF,UBF,Raydium (CLMM),amm,22.0,52604071,3244515,2,3,,,,,False,63.6,,,[],False
+s2c9CB4Zoqzm456ZWzJ2SL8ghsgAvTdRD77dTmFt7sh,FTJRTXcJ8f7v9EiVyS9z68YMaiAbahv719DHcp3di7UX,NEURABOOK,Raydium (CLMM),amm,14.1,11823432,1586592,1,2,,,,,False,63.6,,,[],False
+CM7ckUd9ivzopq5PDgpVx6iakj7RdJT2JqEBXUUXX9J1,3cETYzFj5oX5b8VUC7VtFp1YZ2eXqj2zcTEx265SAU79,AU79coin,Raydium (CLMM),amm,22.0,59888181,794279,28,13,,,,,False,60.5,,,[],False
+CRjgLJqRWRZs1m9KUV6wf1gEToNcAxUSgigJRHN7ZDQT,FAYrKgYQEGoUnuGdxpN6cn3k1XPqYyJtbp4DULdXUgSc,QBTC,Raydium (CLMM),amm,14.6,121523424,541462,112,1,,,,,False,63.1,,,[],False
+GKenH8qpjr169bL7xg6Nkn8RHQtCkNCdgL2SqHpA9y5h,aVvWeX9hWZcjv4UxFXtdZabhSNAExMdxnapT2vWzeHE,LIT,Raydium (CLMM),amm,9.6,1413885653,337239,52,4,,,,,False,58.0,,,[],False
+FCktaiuXQ6pVMSXzzQRga8PwgGsVipAXXmk9gfaPrnmb,BCPYbDKUoWFEufxZnXkmPm9rAN5WoQAii1uUQsdjSxYo,XDC,Raydium (CLMM),amm,19.2,11815102,261548,112,1,,,,,False,58.0,,,[],False
+6ztGNT6ZgsiWwb8bW3hMJ5gt5o2Nx4CkFvKyPLZRYQBz,AF9dbBm9apjYkcrp4QAUvgeM9WDNBT3vEskWSTorcmBL,MONERO🔥,Raydium (CLMM),amm,21.4,32014610,227542,1005,2,,,,,False,58.0,,,[],False
+64zojhnAdq7Y2zgUb9FkV6XdRTECZTxd6KnPLH1M5f9e,ACMMREcEGKkirGqPkXnLeaGK3DkQwba2brRd2yGwNW9A,GTA,Raydium (CLMM),amm,9.2,11811581,189913,113,1,,,,,False,59.3,,,[],False
+4p4egG6wPq7E2eUmAcHmCSWZBt5gtF8WccpAg2TFmtf6,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,SPCX,Raydium (CLMM),amm,9.1,73646,16881,39,35,181611,36.3946,0.0,,True,62.8,HK6jF79duLLLfCMRQFBSgo6CgQ5mF4tFMFU7CmKcXctZ,2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a,"['permanent_delegate', 'pausable']",False
+AjuHkoMDK9JqRF6G2qA3ecBMcQTHiY9rBCuLy79d4zPm,DCizGV1B986DVqMxbzjV9TyvbcQZBG35bKfvqTgUpump,EVIL,Pump.fun,bonding_curve,9.4,84485,9813,9,9,,,0.0,False,False,53.7,,,[],False
+9WCqsUehy3dDjnRQNUJUtxrXy6gw5tEctQEh3CBU9RUZ,7KMkkUFtZbhHwtMCvERsHmahG4RVM97WymSW8iYSMk4Q,USBC,Orca,amm,12.1,41255,6718,2,0,4,100.0,,,False,11.8,,,[],False
+B6cpQNApkBVjGDCv2wFG6Y4QJHBsnp8DYHTjBru9bq58,KJ8J8TU92srUAsJPZaCg98pF7mgnRkHqBiFVjdBpump,DSP,PumpSwap,amm,22.9,279714,5717,777,14,,,0.47,True,False,61.6,,,[],False
+51HETWAaxCacfNfv8rnvSeNx9uS8MUojhaXdkeWvZS52,9S3tMyPATKaEdiL5ZU5BXKihQgGjYmvY9pFyqCFigT2g,USSD,Orca,amm,19.2,40995,5168,2,0,,,,,False,11.8,,,[],False
+GgyRTQGWs2nRJZvT2JFKDzFFSazZQX1NvfMNCy8mcQdw,2oM6eZtLhqw8g21rw9gBAYhYRYJmLnNupajyw4jXpump,$Altruism,Pump.fun,bonding_curve,16.5,47570,5147,8,8,,,0.0,False,False,49.5,,,[],False
+4eLoGB7CmiorEsnx8WxGuuvtN359bSCqLei9rr4CPvmw,J7TXbhb2QEAqHKGiHD2eMCGtZX6KTjdjKmpvNFZARWrr,USCK,Orca,amm,9.1,41850,4826,2,0,,,,,False,6.4,,,[],False
+4z5hrnbPTvDHNLTP3cpFMe23R6pe3F1PDkerag5not74,Jxvkx58VxMNhRUcPQxzch7ZcMNsorbLb6AcYW5Ni9Af,Netunyehu,PumpSwap,amm,9.9,66369,4625,17,5,,,0.0,,False,52.5,,,[],False
+AH6i82Na9WLuTD7zs6LJGTTvE92xjdQ8WpcS3mKSdNQz,GEZjXcdvFc3EC6WN1CYqBXe3J3hCPLBMf51cvuFipump,Moon,Pump.fun,bonding_curve,10.3,84753,4337,5,5,,,0.0,False,False,51.2,,,[],False
+6353fohgJLfxWFnvd7NBZPbN7rVSSSwgGeqC3jzimDXj,7cTBzPt3RzfjiXE3coijZYNUHxB7yb1s5p7WYYPopump,JUMP,Pump.fun,bonding_curve,10.7,10416,3688,9,8,,,0.0,False,False,47.0,,,[],False
+FRpd9RfVy3gRrUou2AgqYiwibbmKCaGmBx6Cx83tE2pf,HwVxaubRFMV7p77cMbgEbRGCmE9KWmo7ehJLcq1Dpump,GIGACAT,Pump.fun,bonding_curve,22.3,13221,3633,7,7,,,1.18,False,False,23.1,,,[],False
+EspnkUhUPhxqXFCU3gb5Qvi3pjzZq1gqKsq11xF4oruN,3X5uS5nUhZswmmQsHiuHZmMs2R2BEgv3TWVvFFyiB3m7,NBR,Meteora DAMM V2,amm,12.9,10475,3588,4,1,,,,,False,4.4,,,[],False
+ChrdRZd44GqHs3u8WM7n3R6uuTihatF5fF1rNS9ArwfF,BxTQr8kXSbCJ9F419HBGUBLo1pdm9vfbAh7GadrvWCgA,TWO,Orca,amm,22.6,314000,3118,107,5,,,,,False,16.8,,,[],False
+HQXpxBF5BaixCbujcRKNbi8q5SJmeYCYsf5iTHyVMmdM,5f6YLR1a4x1wRLx4cSkkLAxb4uZqdj7Z8CnJxgWjpump,DOOB,Pump.fun,bonding_curve,19.3,24322,3071,4,4,,,0.0,False,False,47.0,,,[],False
+2q7boRhfsMdxaUkaG6mjBnHtvvZe6K7zZDTKRsu9TTBE,FLDcLJmGm2HMo5tWXN8rMZRd3kn4N8ge44tGeD8buMKA,ZINU,PumpSwap,amm,7.7,12323,3031,14,2,,,0.0,True,False,38.5,,,[],False
+ARct65rhT53dfJfKqfFZjdG5Fv9rJ64nRHazpBJemzPJ,2YMjyrZTrjvh3Cm4NqphUeJD1X9vTYvaKYXpKAisJtse,QNTS,Orca,amm,9.9,232366,3030,106,6,,,,,False,41.0,,,[],False
+5YUGqnpYXZTK5WwgZ7uj7k2wkamkHPJqFBQJEhgV6KV9,J4TouSPuM12n7bsMj32UoNCd3fgHTXwbQRgzephgGoVx,USBC,Orca,amm,14.6,42060,3029,2,0,,,,,False,10.5,,,[],False
+2Aj4UXyePbrMxY1i25ELfQxJF2k5xeDbgpTug6qK91KC,3KWqzAbE1LQ9fNirJyAW4zFjociosGgfCF5QGhxkuT23,OPCAT,Orca,amm,12.6,579551,3028,106,7,,,,,False,45.2,,,[],False
+35vHKiajnNHZuJLM5T4UZdDJqW6NTzfGSpzcbUy2b4Gf,7mYE1VUk4Pcr6q1YGMUk1qNMWxjFpjv2sZodWaaZpump,MoonaLisa,Pump.fun,bonding_curve,13.0,71968,2848,20,20,,,0.0,False,False,51.2,,,[],False
+GMxLugTajb1VN8QgA9zi3z76Cp9KsrHC5Wf4t4gQXwzL,5hGF5GNGEeUmNUUBRSntDGWiqKq7jfrLHnLJ55cupump,SOOTS,Pump.fun,bonding_curve,9.5,66683,2809,14,13,,,,False,False,40.8,,,[],False
+J52NyNhuUbGhKByGdyqJQKQP11hbnnQ2VhX89uaY6EfC,3i9N5hMZ8XJg9aZCtoBZzFcWW2yFutenf5vcJBRzpump,kittylick,Pump.fun,bonding_curve,9.3,13024,2719,4,4,,,0.0,False,False,47.0,,,[],False
+5S9bdFYLhUMhZYuvrNFkpr2yh5ivqiFFFBFHPYF273u,FXye4UrrenZwHDebHXFdUDmJWyqTmt6EHbnT3eVkEBbU,VITRUAL,Raydium (CLMM),amm,20.0,24760,2691,4,0,,,,,False,10.5,,,[],False
+3XQYc8SYHeUavJhjmUy5K7eYbRd2eE1dCh3FHVP7kETy,DYiY5yGxQqukduNkm51U2gpYWm2aJJPVPvxPuPVXpump,JSTR,Pump.fun,bonding_curve,17.3,85144,2631,15,15,,,0.0,False,False,46.0,,,[],False
+7Bphm5qm9MbLcSvwGa84ENni4BPw3t8UF1RoXHAbWzFn,HGdED4X91xFZnfSTrwWV1i1MtehqnZy8QnDcp52Fpump,TWURT,Pump.fun,bonding_curve,19.4,52669,2439,15,15,,,0.0,False,False,46.0,,,[],False
+B7yhUHv2ja5jd12LfQ41hRhUGa2nYoRAAX68KdWHKjYj,B7JKsuvBC9KrawzL85d2ugez3AvD8PMRC33q6ypyXjJv,HODL,Raydium Launchlab,bonding_curve,23.6,24289,2424,2,2,,,0.0,False,False,47.0,,,[],False
+B8t2yoRaEuHbyyz1iWYoEjgNY33U1zqnh5Ro3YfJfui7,Fj3hivbkCMBRaLLSGRV4PdbVwaiTCtP2rYGb3rK1pump,trench,Pump.fun,bonding_curve,10.0,54328,2387,11,11,,,0.0,False,False,46.0,,,[],False
+6uB51pdGgot8ASc45edgqWv13ZYvjKZskUp7mFKunAA8,9HAWa7hHAuoKdKU34kvyw3EPKVwW6Hm5wztJVBqqpump,FROSTY,Pump.fun,bonding_curve,19.3,17834,2211,8,8,,,0.0,False,False,47.0,,,[],False
+DD827D1s5AgyYKj19xCj2o48DCnxanyB8si3C7YebvZy,9ReFa27wXKjPCqaUkcRqTTPpQq73gmhaEYP8vzqUpump,EKOTEK,Pump.fun,bonding_curve,22.4,25121,2092,9,9,,,1.16,False,False,23.1,,,[],False
+DA2GfDGPkfHrSkiZXpnLRTuKC3WmRx4dWHfuBjVVJzdm,EqdnHivFaPKUseeS2Cqz5JcPpS5EGywTSdVNtMnDpump,$GOAT,Pump.fun,bonding_curve,23.7,19728,1735,6,6,,,0.0,False,False,23.1,,,[],False
+5fFV5Rh3zELg61GomWBbfuSwUfr7PQMz9pNHu4Wn8iMK,HxwzYJHKpAvVw3sSQPSq6csP94XBzTHuswA5akWppump,sol,Pump.fun,bonding_curve,7.4,14249,1666,9,8,,,0.0,False,False,47.0,,,[],False
+Ak7EMdQhhH5xsAN5TbSUdBtURibmp8gLmJWnJ4CJeAg9,BmZsDdaeNcNQ9n65mBFfCHn2LHmECqH1AZ11AZyGQP6z,JPYUS,Orca,amm,14.0,30589,1634,2,0,,,,,False,4.4,,,[],False
+FiZyt6LHxjXxB3S6JUd1MeJWnrtBbgsWbrv3iEuX3YyC,Cut9eS78H1f7MojMjbdW8NGK9fwMJBzT7zGA9G6Dpump,op cat,Pump.fun,bonding_curve,17.0,14413,1542,10,9,,,0.0,False,False,47.0,,,[],False
+GdGsqKjv6Lg8425xKetFYgNriY5y8CXDF24PmxPfH4w5,BsFR73eby8q1PKmWYrsPgzdbBDnqBNDprhjAaSTCpump,Myhm,Pump.fun,bonding_curve,9.6,26775,1491,9,7,,,0.0,False,False,4.4,,,[],False
+CmwhkbWARLRAyuuaHJgAmYABkmxWJ4TFbgio4Ca5Zygm,ANAsuCPcAm8UYNKPaucggkp5vkcgmfMe17qZC4Bopump,op cat,Pump.fun,bonding_curve,17.1,16049,1361,5,5,,,0.17,False,False,23.1,,,[],False
+73gtssGhTZ8Hh3gARA3AF3jEpmmJRG2nfZ2n8Htxf7bK,9JCzaZyjGFSzkVL77YBYt7fZNiNzPNyx4civKqCFAFCY,HOLD,Raydium Launchlab,bonding_curve,9.1,24007,1339,6,6,,,0.0,False,False,49.6,,,[],False
+CDAdPi4K5X6DbAS6eLrnaeWf73vtpd3twdSu7UgVvYK2,FKv58D43Bs6YXsae7VJDFYA9CVacTqat6TFeH4npump,FortBully,Pump.fun,bonding_curve,7.5,28879,1319,12,12,,,0.0,False,False,23.1,,,[],False
+JCK12nhUTP1GMAaGgBpqhuWvoD2pqNc4kN48sPiHjHUb,6BhSaYuYuoopKSHtgtN6rGX31jbj9YhRSEXMz5Uqpump,ADCN,Pump.fun,bonding_curve,15.9,32387,1198,13,12,,,0.0,False,False,47.0,,,[],False
+H38jQsSsNc9J8MApUeAvMxW9chPyhCnZiBGN44mjQDV4,AtDMe4DNNDQxWqtFdr1575snYXy3wCy25XPVfRbhL3fg,TWO,PumpSwap,amm,19.6,10911,1133,23,9,,,0.0,,False,26.2,,,[],False
+8cHS7VuEg6wjREmqU5yZ6iLFd57mfneeieDdeZvpL33u,CNjxvcU2nt6S21wA47a71mV4rsP7rRxrYoxWiaTUpump,SOLQUEEN,Pump.fun,bonding_curve,8.8,21443,1122,10,9,,,0.0,False,False,47.0,,,[],False
+4hFjxAhkdJ2WNxw5bTkdyPw6ucPK28wXxMEmUqytXvvB,EnrdkHZ3oGtWZJJ3LLGWPtUUvZGj2ayta7AsuagHpump,APEGOAT,Pump.fun,bonding_curve,7.8,11370,1117,6,6,,,0.77,False,False,23.1,,,[],False
+9EpHffkgp9x3j7jZLXqEQk7Eyk95BAf9BvBfX1YWkXz,4C7hGzmJcXgEQswkHkTJvZPyhwohj9zP6dTeD8iFpump,op cat,Pump.fun,bonding_curve,17.3,14945,1074,8,8,,,0.0,False,False,47.0,,,[],False
+3adeDzf7qdHAykVzYJcgqJRBDfYLYFs1sZTUscgbpZLS,26SdDZiK6duvke2AnhXVgXYfyRcVDmDbQdMP2YLjpump,mayhem,Pump.fun,bonding_curve,20.0,29403,1031,10,10,,,0.0,False,False,47.0,,,[],False
+23eXFvFb1Mas3mxGi2gatMSRPaMZ3RSo7unKGVsbrVax,5NSKbe2e2kUbVESuqXkG4KuC1oeeuEH5Lsu3Q6tDpump,UPONLY,Pump.fun,bonding_curve,13.5,23497,992,13,13,,,0.0,False,False,47.0,,,[],False
+4NQaYkrLxj5fEe8kQ93wkPFFxc2T57tC6LGgE98m1ucY,5twbt3WoyiZNi1qDPyKaEDJxHMUJj6J99q3b179Zpump,greg,Pump.fun,bonding_curve,9.9,11603,969,10,9,,,0.0,False,False,23.1,,,[],False
+5huE3gpmZYgchcJWzbia8CjLnDc6nx2rK54UEXPfUH3g,Fh7Q2gJbXqnMdzADjhfMeMBbiKATUa7GbzMKQsDyvK8q,TSED,Orca,amm,9.1,14993,905,4,1,,,,,False,4.4,,,[],False
+HiXg4kp91vgAMmKvTmR66x2iPMVpDYY7NSZpui7TJbo3,9FbStAoAefubBWST9LBS4n6hLZ11UabbDXwPBNJY8Kb2,JASON,Meteora DBC,bonding_curve,11.1,21334,781,20,18,,,0.0,True,False,46.8,,,[],False
+CfVKsxGAwcm31pBMkQeGG4MWJSLH7WURaBMHgkWshSDd,65ta8b7bFmCxNQVT7t2d5N4ou9CXnBvfTRfhXG32pump,OPDOG,Pump.fun,bonding_curve,18.0,23849,774,13,13,,,0.0,False,False,23.1,,,[],False
+GSy5PPjSYiBfCdnqxXF1TjFmY1YtC4JMrqvnA1F3rMPp,eik42PZ4jR4PEP3QHrxNSp1BLF9jt19SgmrXuurpump,KY,Pump.fun,bonding_curve,23.8,11203,766,6,7,,,0.0,False,False,47.0,,,[],False
+4xFxSiupqvbmQ7xQCZ4qNnzRcLcntQDu6Hmdhnmmcqcr,EY57JnXwH61T7EB3Yahx5ivMfr8DbehWLAzwUuwDpump,Stacymas,Pump.fun,bonding_curve,22.3,10339,753,4,3,,,0.0,False,False,47.0,,,[],False
+HRiTLrGRZPR4i2MQZfWcNaQfL8aZVE5Q2jZP5JHKBuMq,78FQD6b5wPCyjQ7htjrGj8jcEocqTPHpmSV1zsipump,$Pino,Pump.fun,bonding_curve,18.7,72230,746,12,12,,,0.0,False,False,51.2,,,[],False
+GaxzPToahmMoJDGRenWmv7AT7bUnxmRasX1Dk3LnUqBw,84SejbZzx7hTN1Q4xusCQZAAeuxSqPMjBvbc19Nnx999,波比,Meteora DBC,bonding_curve,18.3,22768,723,36,19,,,0.0,True,False,41.8,,,[],False
+9d7vXAQa2Zt5LbWX1t4Bk9EmaqeBGzHkyr1vXEAwGRWE,9YZepkz1AxzGedkpHhSoZojpaKxkPGhUyAgM2zzXpump,BLH,Pump.fun,bonding_curve,6.1,23351,688,13,11,,,0.02,False,False,4.4,,,[],False
+5xNL3GEjuoXPaYksd6X9Ws8XS4nH3PsiuSUkD2bCHcRm,Fi7ZQeG8NXVjbQunqJM7Uzuxi2LySpSoP4qvwsdSpump,ADCN,Pump.fun,bonding_curve,15.3,11264,599,5,5,,,1.69,False,False,44.4,,,[],False
+3TZ2nuMXG9hJUeRdAWAgJJbUpAaPXcMuPW7A4TqhkRX3,EhFBTS4HyKJJ5syMtymCPfmXmVL3MFcqQDsqDGfNpump,buzz,Pump.fun,bonding_curve,22.2,14784,591,13,12,,,0.0,False,False,23.1,,,[],False
+9iW3TqKvBJX1s79Q8z7X8R9RrBd4jbWaFAKmcGqMkKHY,5e4tzzMzgVSb79W4nBBAmPSV7ssApxHV5AdUbMhVpump,CHARLOT,Pump.fun,bonding_curve,6.9,11676,539,10,10,,,0.0,False,False,41.8,,,[],False
+6zD22vvxKYwDwGudXyXBq5Bv8JqHW8twYX4CYDEqJK9n,DjP3hjMoPBSyu5jss9T8j9uFPUQSBA8CHXm8YuX7pump,LIANG,Pump.fun,bonding_curve,23.6,15306,508,10,10,,,0.01,False,False,47.0,,,[],False
+68Zc7gN96ytowuEgTjaCRuKHK6vUM8egtKU8YTzr4mZj,6J8BuMme1bo37gcftdnG31RLNbkyuqxYhA8h3bA7pump,GrenCAT,Pump.fun,bonding_curve,18.0,11568,503,13,13,,,0.0,False,False,41.8,,,[],False
+EjZjnDvjLYMd83M1TLUAFPavukv4tNYkCw8mM1qhzzDu,9Jh48ueEhd76j1dHBTDZA3g8rg3YFUj2VNdY2Q7Rpump,grumpy,Pump.fun,bonding_curve,14.3,12623,474,15,14,,,0.0,False,False,48.3,,,[],False
+75jE14AVKYia3Rw8EfQRNm6iVwFQFmQjo7nqaKVQ3aMN,De4Xud18fFrh3BoGDT2xBfk9oKV3tB41vxYdsTdrBBKR,$1,PumpSwap,amm,17.8,752906,403,21,11,,,0.0,,False,25.2,,,[],False
+6kvxuNdBhqQSf5Tc7XZFWGiqG5jFF5jM4EDCw6E8THqy,HxTzKt7CTiVPzpKZbjq5VxRc2EEhadQJgpKMUiRhNAKA,NAKA,Meteora,amm,22.1,120439,0,1,0,821,99.9972,,,False,40.8,,,[],False
+FSAbWHhaSDegj8Ei6uVbH8zvyvsDk3ccii1rhwfHydtV,8Kx41uSvAsNTe97HSwWRRfZw97kVmddaQk1RoiTvNACR,ACR,Raydium (CLMM),amm,22.0,77702363,1110955,2,3,,,,,False,63.6,,,[],False
+E7Acp9eUnPjWGRumXVHXqfkkVopq12TLJrJyqtTqo4Qg,HyTbCJCYSHM3XexCkWCqRmWCeoHNrJyYMEcTwUDqSTRN,Saturn,Raydium (CLMM),amm,22.4,1149956196,1052099,3,3,,,,,False,66.2,,,[],False
+Gc9vZPZiAf73haaKhzTeu1qbJQ4C3PjtLQsWm6mvLaLQ,76ZdEF6DfdPoXAb8mgTYsQRp7u74Ac2eMfZzRHbmuDof,DOF,Raydium (CLMM),amm,19.5,21401531,1046465,9,5,,,,,False,63.6,,,[],False
+5rTvXV8P8A2scZo3Wiu3n87pkPft5jCLMbii5cwTyh4H,GedG7RPkSuTeLMtniBZTHojHNeZ5Fgeef39eHNfqrnoF,NOF,Raydium (CLMM),amm,19.5,25759416,782500,2,2,,,,,False,60.5,,,[],False
+6yYB5GPhk3dHqAqjSnsHKGjZFzes4vDNEqNuVBHpZNXg,ejUYDW9BQbyb6MuAPb1qi8rM2J27parEQeZoGxwaeRo,Aerodrome,Raydium (CLMM),amm,19.7,3326771212,654106,2,2,,,,,False,63.1,,,[],False
+F6UthmXPUN4vRgY5zyzoCS8GHGbDXz3VFu5hFYv7R4vZ,BHbHhd2pkWdsNQhuErP9iXLgxviNuPiCNNcm9h7e32ox,CC,Raydium (CLMM),amm,16.0,681672330,480433,36,8,,,,,False,59.3,,,[],False
+HVK8ktLu9FrfYV8H343QPzi65u1ST9Au4jc21ndG5hNe,9N2xt4EKsmf3kmivFyYjT5qS5yUSKLTH5t6NorSUpJUh,CATE,Raydium (CLMM),amm,13.1,11837475,261579,5,2,,,,,False,58.0,,,[],False
+Ga7ewswixYQFLjMUmH1wfwgD3hpuE3NRevaFKrFDtuqE,4YfPVYVUyHSDku7NzasETJBfnuzs5tXWdfntbb3SsNPi,FET,Raydium (CLMM),amm,9.5,3058311521,136248,23,3,,,,,False,58.0,,,[],False
+HDdzxRsXdfPapJgW2Wjxn6YhEb2PJ3zU97zgpKhc1FBd,9ZXBcoaw7fg8HqHUjXrRD9myUEKpTPSHh6uhZQBz2VRf,SKYAI,Raydium (CLMM),amm,9.5,1638895486,136117,24,4,,,,,False,58.0,,,[],False
+2v3WiCjuh2Uj3h6WFDV1Urx3MVjTSmMZpc8nJLQuL8PP,88ACZSp7hscwvErZ25KvJmR8Hdm15ADwWGbH3XPzDByq,MONERO,Raydium (CLMM),amm,14.5,916332645,71613,8,2,,,,,False,55.5,,,[],False
+5oSByAGL48XNMyGMkgWni58kFKvLjES5KCdMmYTAZeVu,7hrLetPdZUcsij5ucjpHzEwdJEFhkzdJnXe2aZtABPFL,USYC,Raydium (CLMM),amm,10.6,481394,13533,3,1,,,,,False,44.7,,,[],False
+3D3YNaihvJ4uWj8jpKTAxR3acWm4iXWCXvNq7vS6X8H2,8kz3NRnV5KAbmneS13NnJCrtA35Gyibk6xht2Ukt57S7,USPT,Orca,amm,17.4,392102,7791,2,1,,,,,False,15.9,,,[],False
+DyYtTgs4TaZrpdx6ap8GpAwuYJijtpCB85tTF2z3TU5x,372JZkcJMymJys1auzn5zPpqxJh82JY4nbLTCRMsLGGg,OKKB,Orca,amm,19.3,50205,7072,3,2,3,100.0,,,False,32.9,,BG6o8RCDiNbfv4KnG9BhSjdJxTJsZgiDtTC8FZRBbKsF,[],False
+4Fu5t9UtYBsjyaFHnL7FhzjJGiiicK3CPeEdwbeJnsbe,AowxGfNGha93MYtVZc9XuyhUNT9yU8S87mT4KgYXALtq,USZT,Orca,amm,13.9,392125,6191,1,1,,,,,False,13.0,,,[],False
+3qorqWLV1N5fsVzbeZck2R1XTcGgDorBBpstejJ9DQC8,5AundQkCYxReY4f6uMVvGoDg8MR3bvUbSUe8dk29vpos,CNH,Orca,amm,16.8,57546,5971,6,4,1,100.0,,,False,13.8,,332u3msobk53WV4T9T73rwS2bVVwKCMa3mzSK7p2nLdW,[],False
+HhSfVd3wM3Fs8ZBRzFWhV2gKZhdzEpF1jXMdBtQRabeS,3Yqa7b5FtrBvUcGhrPwQJDvqThpnukzj82YYs8NbT9AC,OKKG,Orca,amm,14.0,37691,5899,2,1,,,,,False,6.4,,4ys4oxMircoKCoWcqMj4dsmKxNDo3toojd8svqTCKNCa,[],False
+2K4wPoUePodqmmFgRi3qQC4kkA9gSxZeBv91xzY1uNET,EiXQrwTGCujvyZTMg5Sonafz4uT1oiz9wqfmvGKM2MXB,ABGP,Orca,amm,13.0,399417,5739,2,2,,,,,False,13.0,,,[],False
+BPKeAFMCbwjzJFnpw4oycN8E5fxpnLs4BNrNNuvffcJo,3Ys9rEaekoeMV9hvriuNZZeiuEKhSJCnn2ewuGiAmALV,GOLDBRICK,FluxBeam,amm,23.9,718376,5484,20,0,,,,,False,47.7,,,[],False
+AoGG8iSE5KvdnatKdM2ZfCLPnLoYpziKPBBa64fTLcKw,BknCugmzD9DWD4xMEaaSQgneujBzcXgyzhp2LswR68Qk,GABERIL,FluxBeam,amm,23.6,718376,5457,20,0,,,,,False,47.7,,,[],False
+5UTDiQMqZ2eZny8dTtBWH2kx2UyUdvg7KnuTuQ8tD9Pv,ELVpL6CNyVyAG6efF7pWJkTuDYFkRihyrRTvCw6a63oL,earth,FluxBeam,amm,23.4,718376,5440,20,0,,,,,False,49.0,,,[],False
+3brLUBSVZvtFd3dR7mbL15XEfYjyAiBrwmVSFHy5XcQE,Din3NiRckarAhzyFHf3wod1xnUUozCQkT3uL21RmN3dV,TWO,FluxBeam,amm,23.2,716502,5427,20,0,,,,,False,50.3,,,[],False
+FmtBXHVw4qXsRQiYDGZxb7gVLrbHQrC4GFWqv6GuRhVq,EPr73dJe5P427gzdNgTGgos1mtgCvQHEP4AuEHiUVx8q,SCAR,FluxBeam,amm,21.7,718368,5424,20,0,,,,,False,19.9,,,[],False
+C7o8nVZFdWNM1wTvPmyRfnzDiNc4zYkdzA5Ze3MSCErP,FsXb17GjEoivEgCM5AgXNHvc7pg4w9AqTD6SpLMBygqD,ACR,FluxBeam,amm,21.8,718368,5422,20,0,,,,,False,20.6,,,[],False
+5Lpm8pbrjPNZ3yrXKDw36nrrtamvzVJ2qKsCUqzjMGDC,4yt1SnL85z5kpcYuEDvEhyKufG9LvLa92kFqswwtKcnr,VITRUAL,FluxBeam,amm,20.0,718227,5422,20,0,,,,,False,20.6,,,[],False
+3Mog2d6cDvd7LdBYas9FQBYYazLvC5oecNQa77aHFb6k,HGGPXAV9NsajebupVWXpwg7jPo4X7eKUKxQy1RQVFQz1,ETCHY,FluxBeam,amm,21.6,718226,5422,20,0,,,,,False,21.9,,,[],False
+BhQM3AxuHWpv7VoB8bvWFcANFZknCq84vorWYWR9VqQy,A5cXy4aTQsJyXzi9zRskPi8t5wENe4AQAbWW99nrRoH9,TITTIES,FluxBeam,amm,21.1,718227,5421,20,0,,,,,False,45.1,,,[],False
+D9XYoJ3oUzcb7v1ycMQiLtjgEsccSrmi6Pd99ipf6EhK,6vMrbK73ZHvPL8qrKbGnuHB7MqMeQ5chRdxbxbEKUf21,AU79coin,FluxBeam,amm,21.9,718048,5419,20,0,,,,,False,20.6,,,[],False
+5t8b4CmumQWSe4JN2dyPncPWG5iyZ9Qt4GRnZWPKqULt,AMfkxntM2hzRPjKtV17cM368qtAwU48HMAkhpu1n8jNb,Saturn,FluxBeam,amm,22.1,718368,5416,20,0,,,,,False,21.9,,,[],False
+7xaxK9PJRFvXiRZZGRMYuo2DqyLmTk3g4eKdxFrFFYHF,8S5jub7oSF3dKzMCWkucrgWy9UcncCbd6rerB9qsTJmU,TEST,FluxBeam,amm,21.9,717931,5416,20,0,,,,,False,19.9,,,[],False
+B6GWScPppMaa9QTU6VKXYhDienStLtkGNc27jfLC5ZpW,EtifWvHaHWttoSAivgRhtRUTCETjP4Lm9YSeax8bi85N,HOLD,FluxBeam,amm,20.9,717739,5416,20,0,,,,,False,21.9,,,[],False
+2an8PpzzLyDveA1ZCqisjo7EkuNTopcqwMiixeNmYeaC,5FPQ1onHzuyLvsN4GTRFkjdMQ6KXPARJF2urX5pb6AdB,Pepe,FluxBeam,amm,20.8,718226,5414,20,0,,,,,False,19.9,,,[],False
+D4XfRmSUaFPPS3VPJRhTEMPAgz4qE4fTmVNRsn8wuMD7,JAHCF9HSkYQMZwZBHDTK7jLWHv4MahyvA6E9M9yEoury,HOLD,FluxBeam,amm,20.8,718227,5413,20,0,,,,,False,21.9,,,[],False
+A17j6ydimYqqWYeMcB2J4FWZQcfVzPpw9x3mgyf6barL,DRDaprsaq1yNFV4RzeZNix9GZ7XWCgQgmWJMQJ5xL7Sj,MONERO🔥,FluxBeam,amm,21.4,718226,5411,20,0,,,,,False,20.6,,,[],False
+5EPUroEsKUKWmqxEZCAcxLFXnkkerVc2yAEUzDs1o3Ta,Fig7SCd8YFLqx9egJG9pcxsvaaLYrKzxBDt52AsxJz4v,TripleT,FluxBeam,amm,23.1,718058,5411,20,0,,,,,False,50.3,,,[],False
+5GDGramjLvLKjfiXzVJkRbZhWgiCFSRc5epUjoWtMASJ,3NC4rLvg6r1ji54mMYAHD33cthp2neuw6f64HNeLjiEi,WEFLARE,FluxBeam,amm,22.2,714869,5411,20,0,,,,,False,21.9,,,[],False
+rhyCVLSxecHWytm8Fu6VVskv2mwKXaXwc7BYd7663r9,A6ma7vn1KFhCeD5eeY9dDn2SbMRzXv17GgAMG4u3ZBvG,VΙRTUAL,FluxBeam,amm,20.3,718226,5409,20,0,,,,,False,20.6,,,[],False
+Bx9GW2ncgmT8BZkiNHtM7QuoQhUi8iJRPw5ihQ9Zfuzn,CuZSQjPVb3vnwU4UB6HN3yvKDPKsxGyiUj8fSFBKqtUQ,SAFEGOAT,FluxBeam,amm,19.4,718098,5408,20,0,,,,,False,21.2,,,[],False
+4aSPaM17YU2zeedrAEuEF9dtePZFS9vbLoxMV4jw21Rz,FsAZc9feWVsynhT7U5YcEYVUj92kcnZAzbfQQa5fkpmf,VCITY,FluxBeam,amm,23.1,718375,5407,20,0,,,,,False,49.0,,,[],False
+A7FqBaFFwFbvEKjhSjZnQ2E8sXL1PswJFGuyMNJbZ8ve,5ue5dAnwTLubXiyD8EH5dh6Ga8r3tTn5LrWGJoACMJmE,DOF,FluxBeam,amm,19.3,718097,5407,20,0,,,,,False,20.6,,,[],False
+EVEJxtwnTikPfbRhogAKKCxSnJ3XMi1QKMwu3UMaYFN3,DudDJCkygFx7YwtmJNvejAEK1hnpq423ALap5Yt3Vw8P,KAS,FluxBeam,amm,18.5,718247,5406,20,0,,,,,False,20.6,,,[],False
+73gpATh1oU1iJx7xc3uyQciJaChguQyotR6ttcvYYgyx,4mkZpX5s75HVjX4Rc3y2bsbyubY9qGuYtwejiTvWW9XT,RICE,FluxBeam,amm,20.6,718226,5406,20,0,,,,,False,20.6,,,[],False
+4c9LnpLqKQqRnKQzJmZ83ggLgGHomaHe1VpVDY44EG3M,G5SeBycBdhpM2wYdUBXPVGXzHEMZShS3MCEnedSvkYHe,Aerodrome,FluxBeam,amm,19.4,717641,5406,20,0,,,,,False,21.9,,,[],False
+tHM1JUaB8zG95ZcgtMcNwAC1DFWUjzvWqx4Nb4u5rH8,F6bLz7oDNpPccYsUxLwxf3Z9PBWEYgzLsDArurtDHbmR,NOF,FluxBeam,amm,19.4,717610,5406,20,0,,,,,False,20.6,,,[],False
+9X9q6hDRf8RQhkKG5HDJE3sy6MH6mRuTdCJGnXsgCT3W,B2svfQRiHnN9gA4Tk4vTZR6Fzd6zuJp1uaALWfHqxoEb,SHRINCS,FluxBeam,amm,20.5,718227,5405,20,0,,,,,False,21.9,,,[],False
+6Y9ejd5SpB1jME45iv9xbsEzSAG2RfWicP47sW1P6KEm,2gAX9QXwsseKLbGs4A7FbA7SAvFUrN4SRcPNu7F7YkHg,WHEAT,FluxBeam,amm,20.5,717738,5405,20,0,,,,,False,20.6,,,[],False
+4ZzNunhgt4gkXRMxhUeuYvizh5kQ2vhhUGcWc8nEhdoX,CwBKrk6YEj7rpcXBdt3NsnnoDBdneKtwQW5YkZvevsXa,XDC,FluxBeam,amm,18.6,716224,5404,20,0,,,,,False,20.6,,,[],False
+DgWVT4kWUnNsQkst5mhYoGeLYYTbU7YkW3ipiKmUZUqo,F2eMgCVEyjRUDYBi5P1JvePZSnwcoggmHPkhDXPUpQZw,WTEST,FluxBeam,amm,20.4,717773,5402,20,0,,,,,False,45.1,,,[],False
+8HdK8FdZgnbub9RnazEJuLURKhmxAU522L4Kp4mgqRvL,EP1YUMybgZSZaVnK58mhnj9sPzTKURQqTwR4aPuCUYrW,PAPERHOLD,FluxBeam,amm,21.1,717800,5400,20,0,,,,,False,21.2,,,[],False
+5JsyQu7YSnqXi8cbZNZhyxwsdg82qdNxZaMbRcXYmput,7Wou4qCEUnfrWyF1ez7dfGRYivXqne4ubzcR3tQa14iW,north,FluxBeam,amm,22.4,718376,5397,20,0,,,,,False,21.9,,,[],False
+GR9JZ5eynuRYFWZYhuG8NDSqWpHp2nUKArQJqwfBHVET,6z2FdsrPD4iXyuvF9mdZotnBKVqPxJc6a1XRhyKvtBS4,XIVS,FluxBeam,amm,22.9,718375,5394,20,0,,,,,False,50.3,,,[],False
+Cof1Xo6giod7BwRRRxWZFDe6Cp7bzPxFomMhcMgCE8CH,2svvb3xtcs5N277jbfo1hJM7ewKps5reC3xAacBHygXc,OKKB,Orca,amm,10.4,51762,5391,2,2,3,0.0,,,False,22.2,,BG6o8RCDiNbfv4KnG9BhSjdJxTJsZgiDtTC8FZRBbKsF,[],False
+Hgr2swVq9vtcQXqRkwa5RpHnKymRT3UnmwPcac2Zev5Y,HNFG1C9zyH2G6dkxupgS8XSaPNhCgAapL2fPqyXS5bVM,VEIL,FluxBeam,amm,17.8,718882,5390,21,0,,,,,False,21.9,,,[],False
+3LsGH5htjJbdgC2w2g9zM8ZzWREVu8HWWf4YusPqbQpk,2Yjbzu1nBp425zJsDi8xMRrPRN74iGGoc3rXpnbYbzXM,CSDP,FluxBeam,amm,16.7,718249,5390,20,0,,,,,False,20.6,,,[],False
+EJSLsheHX5T2z192RBTiWorazRunc3XUUht9DWqJewgD,JXZpymKEET9oXns78yJRHq8ehhA2VFhPNgah5DWCe4U,LAMPORT,FluxBeam,amm,16.9,717765,5390,20,0,,,,,False,21.9,,,[],False
+vxRNX2UV4jAAeep1UCzKH4o1YQK4aG8akW3shrssvTm,CwWTRMHkjAuPGCC9VBghMnkBkoeDggGWouyB3W2QBtYV,TripleT,FluxBeam,amm,22.5,718044,5388,20,0,,,,,False,21.9,,,[],False
+G7gBCwHrqSCkXYjuc3Asm9kdciD2mU2UszDkyUE3679P,98GzR1mGHkk2NTFvLBGCDX3d9FvNSm18fb99LQ5x5kVJ,Punch,FluxBeam,amm,22.6,718376,5386,20,0,,,,,False,22.5,,,[],False
+A3Krn6NE996iejVhLThCSGF7uT7QzFYHvgwsrZH9UsJ7,FUNjVDUNgHR6wAqdtYysC5vKhaGYL5PrhmucRhHCjcSD,UBF,FluxBeam,amm,21.8,716495,5384,20,0,,,,,False,46.4,,,[],False
+GDJR8F5ZPLcLRgXs6hjNaq5XuDeLMHwJXa6sJgpqkWm5,8BQo8Tc2LCtnxB9dz5doaYiHdnqUposM6c5wv6FJyfL,BTCPIZZA,FluxBeam,amm,21.7,718227,5378,20,0,,,,,False,42.5,,,[],False
+FPQ6cUC67Vb8KusBku7JCwbcUwRDU3t26ji5zmUi4hMN,84UwZH4ounUvpvrt2zkCpN8J9kbmYP3Wdp6Gz7hXq3RY,SC,FluxBeam,amm,16.5,718249,5377,20,0,,,,,False,21.9,,,[],False
+4X1UxLnj5mD3baN4HH33k9T9M6hM39Gg6VviKfpp2wTL,E62nVG8bCDE7bCkS4UfNKweX5joJyyHbSe1kbsRwfcoZ,USYC,FluxBeam,amm,10.6,716813,5349,21,0,,,,,False,20.6,,,[],False
+9bNy9fAwmLFMTqqZUKwAkmron5h3K6Zu6wNxMSANkGth,GBfXKG3PiGWku1kJ5g5m82ikjCxrQoyfX9EDW2N6PgE9,USBC,FluxBeam,amm,11.1,718673,5346,20,0,,,,,False,20.6,,,[],False
+DanYJp7mPodE4Rou5jzd6Y1TMmaVV1HittT9Tx6gNkRR,7jEBxLR9bWe4KvL34XoCdbFoLxjRbtYfkRU5CUThFepd,BHD,FluxBeam,amm,11.5,715165,5342,20,0,,,,,False,20.6,,,[],False
+EXmDpNfVYQ6BA9TrMmEpdvYA8PPFgtY7Qb4jVhwKveYj,BceTnx2PUCvzKB91T86EiXn4wciQknj4RUNMitDUDGmG,FATPOINTS,FluxBeam,amm,9.8,717764,5338,20,0,,,,,False,47.7,,,[],False
+DRdWkcnq4uS5NZnhbRUA2UFH3nyzX5nJSKSHiCXNTFS7,FaxCrLCr7VJmbLRnhyZxQHK7AroE22wjk13Rgbmn6mTp,OKKB,FluxBeam,amm,13.1,718666,5327,20,0,,,,,False,20.6,,,[],False
+28rtmALF3kVcM4imuG4xJ74hTRRUURiffXSDwZ4LE3Nt,HCCtRgEkbT5o8r33emijTbQW598DffpfG4qyc8kqVzwr,BOOST,FluxBeam,amm,9.8,718252,5319,20,0,,,,,False,21.9,,,[],False
+AYfjYNKWYDTXvrsHFX8DJdp32wWHkHQrPrFtaBwzcomo,EgvaqQyTebMfbtTajkazphYBzDru5tskCXVurj4BZHrD,CC,FluxBeam,amm,15.8,716376,5318,20,0,,,,,False,21.2,,,[],False
+3Btg1PgF9e8h2gLnyYGwtPrDtxc3UjL9eFfNTmoS8cZV,7qR2LRaetWEmwdcyvQU8KGHr66vmBhMVmtrmYXhNLJiN,LIT,FluxBeam,amm,9.5,716155,5312,20,0,,,,,False,46.4,,,[],False
+8be6FhuFrwznwz7ShMc7wiGyyayCVuJFPK6SrNaxhUW8,5bDvCs8z27fNL92FXJLEb37vhVMFQEjzHGM2jnQfBnNB,SKYAI,FluxBeam,amm,9.5,718109,5308,20,0,,,,,False,46.4,,,[],False
+3FYavLdZHpRXhZFc2G2mY1L2J7TnAP1FyGNPQUYahvKG,5dG9QkFBV7bfns8BeBYpijhLzoKT9SbpL6X2SitNbUFA,DOOMSDAY,FluxBeam,amm,12.8,718670,5307,20,0,,,,,False,20.6,,,[],False
+6zjRbEXpryEEk7dj3Gjt4PpFcPSW6nYquMRP2vBeXp78,4BPQVpFLY7Zd4ASuU3sKyXcwCsb2FYnxJezLPGJCGh7S,CATE,FluxBeam,amm,13.0,718667,5305,20,0,,,,,False,20.6,,,[],False
+4qzqgDxgPdyc5BBszZj5EKe4atbrvPxsZMHbKo7DQ3Za,BJowGP4pjk5dy7jBHSAwAvi6mz1iDZRWtYvm8cSRQmDy,NEURABOOK,FluxBeam,amm,14.1,718667,5303,20,0,,,,,False,20.6,,,[],False
+2nxPERAw3t7rSVNEg3tymkB4i5hEddK6s28N2y2xjWnX,3kkyJkCSzycNq5WXRmkWbj1vMLksdfASLxe27Adhn9jW,DROPCRATE,FluxBeam,amm,14.3,718667,5302,20,0,,,,,False,21.2,,,[],False
+8bw7iFhVdTRhe6gSugw5UJCM2caq4YPppfXC3ypPAr6x,5KaV6E1Yc93c6iobzwA97TMPUrAQ74pwT12CSqodkRXd,USBD,FluxBeam,amm,15.0,718666,5302,20,0,,,,,False,20.6,,,[],False
+vL3GYf3FWf9B6JCs4dpNJD9zb6LdgbqKpfkxeG2VtB4,FEbFJnA3ELcPisZ9HwzS2Ek2xkCw6nN9SEpd8VhAnap8,QBTC,FluxBeam,amm,14.5,718182,5302,20,0,,,,,False,21.9,,,[],False
+E9XasQ6pCEuMoCWJMtur9eMvrNR21KmMwGu9R24qNK2k,6dpL7XoGJwcJugaAs2x6fVigrFbQwVWMRQ5SHoij3nsr,OKKB,FluxBeam,amm,13.1,718666,5298,20,0,,,,,False,20.6,,,[],False
+BeceQx6KrmvrNZXR9VjjoXQkHDAtS186RFvmAKPpnCbJ,FmkST1voL6uM5sCk7jFDdoJ5u8h9wjmtJoDUVjXWaLL8,MONERO,FluxBeam,amm,14.4,718231,5298,20,0,,,,,False,46.4,,,[],False
+3e3QC3pCYw4GSnCZCUTJ86StiA9BkpBLpq5eRwYQwoLF,48vZvKiSHJnZFNvCQ4oTceKgxNMYRjkpWYJut6eEf9pg,FET,FluxBeam,amm,9.4,717817,5290,20,0,,,,,False,20.6,,,[],False
+HGk4KAwyLuRtMEvyEjhzNW534ADbQALUtCXByzzroJBQ,DxwCxq6hdiW4gwhLRiUKA9TCb2QhamXAcaTK57PfNAnw,RTPLv2,FluxBeam,amm,13.7,718666,5289,20,0,,,,,False,20.6,,,[],False
+5CNrfU8Kx67SKXChutbKriRqsVEo7bZW4hxnHEZ1n5Ht,DzFyFQbfk8RihMtkyPKaTGWG1W1wfXM2LqMrmktvxrdh,LQED,FluxBeam,amm,9.3,717620,5280,20,0,,,,,False,20.6,,,[],False
+2znrzD69w9gG5XP7jnWreszzPbuJhXe6o8pPbbcgWaGv,G761zBRPX8NMPdBQjg4bHd6xKq4tGacH26vqpdzXazaN,TP,FluxBeam,amm,9.1,718101,5274,20,0,,,,,False,20.6,,,[],False
+FdzFbcUi2TBVxRyjyxzDTfTtvDjvD7f9YTaA8wrkTEyh,9ho5sECXRaqWrmvYWv4TKrBuCMd6DGtwoiZ9dL7FeiAq,GTA,FluxBeam,amm,9.1,718102,5273,20,0,,,,,False,21.2,,,[],False
+6WBFSGk9yFZ4AHPsMHAHmL2DbKznQQk1EH4JUDRJjhMH,CJmTEJroMhXFsr55Bh2DA2K9DVdP8xKWm7uewTQC5SdV,QuantBULL,FluxBeam,amm,9.3,717992,5273,20,0,,,,,False,20.6,,,[],False
+ENwZKMFiGv5ieubgLdPv3egbtb5dyM2N9YSYebGPh6JV,86Tw3TtW6YonHcPbpX6UVhmYhmLxsYn7smxsZp2CmPSJ,AGI,FluxBeam,amm,7.4,718518,5266,20,0,,,,,False,21.9,,,[],False
+8hVKFJJs7wgpjc3sRNYzSzYjbHPQpm3ZuebrKEe7gtNr,2esitwUsHchgcpmB3YJFbJP2ZfECdcc5rBqHTL8M4VRc,BANDIT,FluxBeam,amm,6.5,718099,5265,20,0,,,,,False,21.9,,,[],False
+6gPAa38i2T9Fzc6Dx7MpmgEVFaZu3dGEZTiBuimibkwN,7obU5VHuiXdJZyoXEsnhsmN71ygo8aZC8fRjBEcTkTLz,MOONSUIT,FluxBeam,amm,7.6,718518,5264,20,0,,,,,False,21.2,,,[],False
+9QbeqxJymX4jkDxLkUTeuBtBPCQP9RQmyJr8NRYpHqeq,CZykDcK4egqWXjb4kZDRumGYfe3FeyJ8KMuKvpKrifMH,PUMPFILES,FluxBeam,amm,8.2,718101,5263,20,0,,,,,False,21.2,,,[],False
+CTUcTTMyy3HBLQ37vieecTx6LBJC94V5MSwkVpm7WtZK,DS5xncrZRhiEYvWSV6d83MZvE1idV1s2DKdw5RvjKwC7,ZETA,FluxBeam,amm,8.2,715011,5263,20,0,,,,,False,20.6,,,[],False
+Sc5UtuXcqvrzrA3ZoJmJdkdXKhErNGEP3TWzgbJDf76,CyN4YaVToJrcqswQGMPVcryYjyQsD8tWmJobaAMTKebD,OKKB,FluxBeam,amm,7.3,711177,5263,20,0,,,,,False,20.6,,,[],False
+7VBVhYeRYsqXh1qCaTGoSYBAn3uoVyWTWPTd2ZHVwvoR,CkSgfWgMzDQUb2heoRQzXDNTYzWHxXwgYNK4JnbmxjR8,STONKE,FluxBeam,amm,7.9,718518,5262,20,0,,,,,False,20.6,,,[],False
+2P59hXoafHDRoLxt5VjqG194Na7AGwKrcWKGMrEvAZWE,8VeWMJW61Ez5DZUpBH9sDmDWTxotgr36Ro8Q25fJeNBC,USCK,FluxBeam,amm,8.8,718102,5262,20,0,,,,,False,20.6,,,[],False
+89aJQDLsDEfkEDVpxFsTj9iaWxSbf94kZ6ifVxxjcy7u,dGf2aEV39uN8eT9Q5BuZcna5ABnCibuV96rHFahHRHM,ZINU,FluxBeam,amm,8.1,716577,5262,20,0,,,,,False,21.2,,,[],False
+4sWAFUrwzUscaJmz6EBkmac178dSigkAnFNErZsfWVs4,C9Zc1bZZ95i7MQtzkx1hp7dGsTmqhuR8yCTXSL7cNPFz,USYC,FluxBeam,amm,9.3,718109,5261,20,0,,,,,False,20.6,,,[],False
+CYEMRiUchv7A7G5cZdg31bWiET6gxUD5bXZydWbH5nhs,B579XnXtMUPLZgg518bp8KPfz4ZBK1SEffZuX1CLcM7e,SPCX,FluxBeam,amm,8.9,717919,5261,20,0,,,,,False,20.6,,,[],False
+7cpHdqn2TCUiyP7aKKuTYsLA4KKTypMDL4ZgpctZvUv4,9Es2MrH13GVjvgA67txT1rmCy24ZTpMvC3Sk61w4GpUi,POTTER,FluxBeam,amm,8.4,717613,5260,20,0,,,,,False,20.6,,,[],False
+2xpsDcejQZZwuebKKwGFYE17Jp1oELkKmcGsHQCcAXsD,3NFVqmoymYP2KQxkt4695TGu4kN2ac8FHDz1spBtwQNV,LTFD,FluxBeam,amm,6.7,717984,5259,20,0,,,,,False,22.5,,,[],False
+F8EAYYnCtH29UyaZ5wymK7PKRNhh1N1aSCrJnjRsRNGQ,31ToLmzTMXAFzWKF6DPPDxjmG7saYQotxgXTVC95m3JW,OKKX,FluxBeam,amm,6.4,716820,5257,20,0,,,,,False,46.4,,,[],False
+6oVzE861dJ2hYFvKeWr9iDKFeK8ASxP6og8SxRNcXBtM,3vJ4yxn3exUcbfmwmzcet42tmMBF3JvzVFttdnoHkZtM,NAME,FluxBeam,amm,8.6,717864,5243,20,0,,,,,False,20.6,,,[],False
+BpXUiVkuABvDctkCEUNCgLwLr27aXabrZnYc3aAVSmB1,6ZLUMs4HCUR7mqdR7Ln6mEP8NEcSYPgHqFyejV2JGD6s,BASIS,FluxBeam,amm,6.4,712059,5233,20,0,,,,,False,49.0,,,[],False
+8AGWRdDQJf5ofFu8oynQgna1oG3p2gv3iAPQgHpcXynV,HgzZJT4vmXCV7vvfgg8zv4r6DoVV7ipnpBX6eELRKpCy,SVEX,FluxBeam,amm,7.4,718518,5232,20,0,,,,,False,20.6,,,[],False
+49iRpCmnqpZGjv4UhrL8U1HSSJRkJjqKz8MWRu3KML8a,5yVUuBgLhvbWZWRTVSAFzDsKEDgEmzHLUWtLErGQPgSc,MOONMUTT,FluxBeam,amm,6.2,711389,5223,20,0,,,,,False,47.7,,,[],False
+GRVzYDXRom1D39mn958YwpbmkDKKfZACgvkWD2PtjY7M,GH8CkhMd9gKp3KmLPzxH16Sjsij1KsczD6qD4VaKgKS1,USYC,Raydium (CLMM),amm,9.3,482638,5210,2,0,,,,,False,13.0,,,[],False
+9pnnTzyUTuG5dH9HT1tRoXzhf68sTQcyWGgSJz4DagMc,KpuRP1KnVL8yGkLeH8TQGW4eCQse8pwws9axAqJnbDp,JYPS,Raydium (CLMM),amm,17.0,596308,5075,1,0,,,,,False,16.3,,,[],False
+Hc4UW7TnMKgfooqcWLP2rShXDw1GnZvgGsG6zDxLP8aj,6LMMW6SoFsesJnqBwM9sPMkcAbN1D3N7dxS5pmBBi5xU,OKKB,Raydium (CLMM),amm,13.1,656183,2896,3,1,,,,,False,14.3,,,[],False
+9om3STQrwDg2CcqmthJA46L4tiX8giBC9xnziDFcZzNj,EBi3K7GFMUMjgqNqGYAirVfjC4p7Ws5svBjkZiGF9tj4,USAD,Orca,amm,20.3,82428,2410,4,0,1,100.0,,,False,16.0,,,[],False
+BzV9UXtBnnUAm19hA85TZDETeY6nm9CVBRBEPKwqZ7d8,4ymSdxg9hTsa9bTAJRVwQXWZx9183FD7mVMJSWr2pump,SOOTS,Pump.fun,bonding_curve,11.4,64582,2366,4,4,,,,False,False,40.8,,,[],False
+ArXr4MjqD9j3WJTy3JCkHxdNAnVJoB8zZNVtJiAVn6TR,6rujAsKQiGwwLwjXuRzJa88WDkHg32YLr4v7jhLZU28Q,USBD,Orca,amm,10.6,262420,2283,1,0,2,100.0,,,False,14.7,,,[],False
+J1tZtyjbPPqdy2hc6woVR3tfLHyiX1fF3Xit1ZQ9HUJJ,G9pK4GoKELLsdkTbXBvf9mc59UodxDFd1Bswvkwipump,TWO,Pump.fun,bonding_curve,6.7,85099,2097,10,9,,,0.0,False,False,26.4,,,[],False
+4EPktn8Jo1U4o4kw4LmgnMyyEJLbPGBGqQxcpBHR71Pa,wskHBApMxjtMoVSNibKGA73KrreR82dgJKtNpAv3oYJ,OKKB,Raydium (CLMM),amm,7.3,654766,1960,4,1,,,,,False,14.3,,,[],False
+8wpKdA7E3Y7RtdZgHMjhXEhXi2deuKwV4SkH5bmVTTii,G3xo3VXn6Gso5N5bgPnGW8Nv88UFSvyzp5zun7NDpump,FOMOCAT,Pump.fun,bonding_curve,7.8,41975,1833,7,7,,,0.0,False,False,23.1,,,[],False
+7Cd1jrh2YAN5n6XLwWZwdLuTC1YVhUgoYfmZRWYGq3Ng,GKtDT1Z3xaQ4UHfuSYTyYjEW7te5qGcCkrMQtb2kwULy,UOF,Meteora DBC,bonding_curve,11.2,1162101,1590,6,4,,,50.0,False,False,23.4,,,[],False
+4fCYR9JLp7UbQouv2tNrRjJhVBELTYHh3t15jrihGDSJ,FQXpi7bWxfTxhzDF6aaJQdcCmtXRaSMRR3NtKZJmfkJw,NBR,Meteora DBC,bonding_curve,11.3,1162026,1550,5,4,,,50.0,False,False,23.4,,,[],False
+2RvSdxWGacwagaaiAAGEBfKViFtKSbeiVewJRm3z8gjq,5moZP75zRqvi8sJDvsiUzrjPZLhtLeGPCJBT7hdi4mmV,MONERO🔥,Meteora DBC,bonding_curve,21.3,1161243,1529,4,3,,,0.0,False,False,35.3,,,[],False
+C6H4xH6JNRm9Du9sFeqWwvrdJfEtDXRRGsrs8aMthjSz,BHDzAGzsdadWLm8noCswjAGCRzDi9T8hqqg8eofvu8Fd,UBF,Meteora DBC,bonding_curve,22.1,1161471,1522,4,3,,,50.0,False,False,62.3,,,[],False
+9U6w8CwTj89KcBE4fuqn3ggkfhZnnrW7njhUHtS39eV7,9bxGTQUDznnS9bjRwEeWprQDMy96ThvPE5Hp765spump,TOAD,Pump.fun,bonding_curve,19.4,28284,1198,7,7,,,0.0,False,False,23.1,,,[],False
+Fk92Vh1vdMbAugzRtsDNNyKggWCr37KQK93TA8DWu3RL,HPWva9Jct7d72He94bt8RjgthFwsGMm72Z5jbFEZyuXY,‮SNWOD,Bags.fm,bonding_curve,10.6,1158048,1155,7,4,,,0.0,True,False,57.1,,,[],False
+7DNEjNcPceR4ohqGRtsuy9mBMfrgiczWhucvdHvJs1Gg,2eCgdxFKmacjboz5TKcDpRHec9GWcv2SuHDz5L97F4Wa,FLYM,Bags.fm,bonding_curve,11.3,289076,1074,8,7,,,0.0,True,False,52.7,,,[],False
+417NHKirQsvv9cq6VfPd1p2fDDRQs1Gsynm225YGn9fh,D42jLe5p5i9ACZEawX8RkEAGZaGMH7fYHdayo4Uen8My,‮SBOIA,Meteora DBC,bonding_curve,16.8,577645,1062,8,7,,,0.0,True,False,25.2,,,[],False
+CQkXe3cHWC3dYxqPtyCg8azW3AqTskTHRQSxsVjEDeqg,8MaS2abJTE9q3KqLotnXk24y6FB3bd7HKs85ZyHepump,SOLQUEEN,Pump.fun,bonding_curve,13.2,43935,1060,6,6,,,0.0,False,False,47.0,,,[],False
+CztWTw2EkfTZsz2a6FShDo16AaCF6xu2zKeCYkPCQigr,F1S9wEEwiG56b6ZgVjMv8KFfvTAJPtjmjocupTx3ZQiT,‮KCI,Bags.fm,bonding_curve,7.9,288443,1013,6,3,,,0.0,True,False,54.0,,,[],False
+H7VzR6J4pzah3f4ccj2vPDZHdSSZcgWH83g9JxyWnomw,4L9Ho1deiTXn8roDhaZmFDEG2c9ZgJmA6FUFAgEXE4uc,‮PMOQ,Bags.fm,bonding_curve,7.8,85154,935,8,5,,,0.0,True,False,48.6,,,[],False
+7vgvZ95KUBJqw4JgVQ5jnMjWfmwW32GwnAga9yc2doLB,DnpcU8CoU4JH2RnUJkVCJmdqxUhtguDYMnHAM8cSpump,lptp,Pump.fun,bonding_curve,7.2,31323,926,9,8,,,0.0,False,False,47.0,,,[],False
+8jsSucV2Rhn7wDCqEiigypQZRr3rocMe29rPZggaX4YN,J3uWJy8J3cqsrsuT4Bp41HecjXbYHfYATfMwuFrQpump,KING,Pump.fun,bonding_curve,13.6,19711,808,7,6,,,0.06,False,False,36.6,,,[],False
+HnU2fULwq5wQbFSckSvDiiJd7ijhfHesLjwN4jsodGPH,6Ee4HHDKqzq8C9J6oVRsS8BannNsokgqA84SrkLAQS12,HOLD,Raydium Launchlab,bonding_curve,23.6,23358,796,6,6,,,0.0,False,False,47.0,,,[],False
+F2eepM6kqmik1pS8QeaaXUbHxSPpmzohn5pHtNZM9mDF,7KekpKpMba1qqr5Fqw6nZD3753sTbAi32pL4qPcTpump,JSTR,Pump.fun,bonding_curve,22.9,14887,739,7,7,,,0.03,False,False,23.1,,,[],False
+3fW82G6KvPUrVav8MnMqKWtmxB6kxDqcKXhTumeyLaNu,EWTruAaPZDpovL5AVuU6pErGymkjWfyNuBBmxgiEpump,SOOTS,Pump.fun,bonding_curve,10.1,73419,722,4,4,,,,False,False,38.2,,,[],False
+B9nb9KtchBPdeEVujmiKde673Rhc2pQmBYnJakh2xBmj,6bYXmAsmmNkvtjRAN1HEaKud8Dx5RVpHiybcG5szpump,wind,Pump.fun,bonding_curve,19.8,14468,718,6,6,,,0.0,False,False,23.1,,,[],False
+7RTUD5bRrze39SdXUSWSgqScNnBPkx3v2HxPYbzKRedn,GCMejUtNR8SrynvwcHmeUNjGVRWnEUApJUEMktGUpump,hod,Pump.fun,bonding_curve,6.5,13318,613,9,7,,,0.0,False,False,47.0,,,[],False
+B1BKLszA67mGMuLUjoEbABEPVt9wifS12QqHu334tbsf,BXTepySbYhGXQjjzLd5q4ZNy4FCP5tKbMEE7PtGopump,DOPUM,Pump.fun,bonding_curve,23.4,18212,589,4,3,,,0.0,False,False,47.0,,,[],False
+4ZKgYQAdXeunYDkEpnborpHoYpSFNMnxLAkhBAAAY8yZ,DVr76FDwDPiyNG3A86WPNST4pfQwvPsYdsYZFKHApump,OMC,Pump.fun,bonding_curve,11.1,11669,577,6,6,,,0.0,False,False,23.1,,,[],False
+J4LmSkwGTB7owJZZk92Wgd42BtfCfBVAujZFNJQ9Sgyw,EBkvVkfUUCh5YkwDPDavcJP7Ro7J7LskX62RvTmjpump,TIGERBOT,Pump.fun,bonding_curve,11.8,19017,572,8,8,,,0.02,False,False,49.6,,,[],False
+8jwnmD9KZTU9w4NMcaqYiK1HtdfjaSkuX6Svus9NmbR,ETxBJ7SJXpwiegtwJLc6KGD5rBNdvG2xm6VGRyiB1111,ㅤ,Meteora DBC,bonding_curve,20.3,11747,571,6,6,,,,False,False,31.4,,,[],False
+2CyBkvbFFyiTU9mSHDEFkRLyzD3po18cdcfAff2RRx6g,5tomEShAwFfDgKQHNoyd6PLo89jCURscA4SsQbT2pump,OCTO,Pump.fun,bonding_curve,9.8,11778,568,5,5,,,0.0,False,False,23.1,,,[],False
+7GYz2tXukfr77qg7uWkZZgqvpk7uSkZ6to2skbPknCQt,yjNX7snUyUCrBnBN2PzZZojuapmB66WG2qgaQx1pump,nICK,Pump.fun,bonding_curve,7.1,15357,543,6,6,,,0.0,False,False,4.4,,,[],False
+E49BSsG5pmXHEvN6h1SKDB6jcX8E75HNdeZUZtDoyXNq,AgVnwxk4m4Mkz7R7uP1Y2VtTxGoeFDveJx9paGCtpump,HANS,Pump.fun,bonding_curve,21.4,11434,538,9,9,,,0.0,False,False,47.0,,,[],False
+EmBduekxiZ73KQw5haZQipfV8r8mcRXJtj3ySs7SxL1E,AEoZysgGoMGJQ1CRP6zprEzwBJdASdrDEKoKA6fCpump,TRUST,Pump.fun,bonding_curve,9.2,34046,530,9,8,,,0.0,False,False,23.1,,,[],False
+DfuNESFZiENktcZvmBobm1cxc2u7WbMJuDPPnSDQjxYw,7mPZKhgEfs7MKHGMZSr7djQtSyDDpYoTNs8tcY3cpump,GrenCAT,Pump.fun,bonding_curve,22.7,30871,516,7,7,,,0.0,False,False,47.0,,,[],False
+DVDrZc9Uudi1bsBGaRVwSFt5Ui2Fs74u3s1WRP28CVvA,Fb9fNnmrV1oSbkd7VGtg7fZ1RLq7566yGDLBs9WVpump,TFOR,Pump.fun,bonding_curve,23.0,12746,507,5,5,,,0.17,False,False,47.0,,,[],False
+2GCnczotHcZ5eezRoBYoGjUA3vGLPZ5HBSPStYf2T5Kr,BiaSrMnskUJpchKqp3sn7GGFy88fbSTASD8eJe4qpump,SOOTS,Pump.fun,bonding_curve,13.0,15817,500,9,8,,,0.0,False,False,36.6,,,[],False
+4ZycrZhH5xWgJib6oHyUMo9AgcgP9rpn72vhhd3Np1yZ,7oxncYcy7tas4JNvchFKy5icVJSrypTPFHCDzWUkpump,bulldoge,Pump.fun,bonding_curve,9.4,11309,489,7,7,,,0.0,False,False,25.1,,,[],False
+3tgJv4CtRrLntrwqASAczSszQg6yKZZzmL6kHxjxrgKG,727YzhCvARYhQMyX8N2VxJgcwGcgjazoi5Eq5rFLpump,BPEPE,Pump.fun,bonding_curve,14.5,13682,472,7,8,,,0.0,False,False,47.0,,,[],False
+95jgoUAaeTbWQR245NBwJyJb9osW2UHYRVNWSquXUzRc,A2joRsrqbJKqMbVi4BLHKNkGEvwSBrCg5yqzEnyvpump,CHOMP,Pump.fun,bonding_curve,10.0,11920,467,8,8,,,0.01,False,False,47.0,,,[],False
+FE326Ewbzx1fE8jXWpHxhCAVJvj8idNFW4bL8PGxZmhZ,4Z8CteHUSiveyToUfN4qCNikbnby6gs6q85fSmAppump,mayhem,Pump.fun,bonding_curve,21.2,10499,465,8,8,,,0.29,False,False,44.4,,,[],False
+AViHxLCjmau1NuFZeM6DD3HfuqoBhRNLyFTAjNaAMR2L,2RuQ7cYH87LQjjEq5LgSQ5VJDoV6YhFbnfCcwzxMBAGS,MOOTS,Bags.fm,bonding_curve,13.4,11629,464,7,6,,,0.0,False,False,49.6,,,[],False
+CXCY8haTGL9W5qSFffa2vpX1HZ2SFA8SCt66EXki74fX,42Dz9Z5acb1fKb9ktHpqNLFCHtHYCHZ2H3kB17cwSKn5,HCAT,Raydium Launchlab,bonding_curve,23.6,23352,463,2,2,,,0.0,False,False,47.0,,,[],False
+GHzqBHroD9sKLuBeWhT1uZerVVY7mcZz8bU4wjjdZUcx,w9JacoJA5NG9UBBieE6iQAPFnHLrMwP3pbufTHipump,SON,Pump.fun,bonding_curve,8.9,10920,422,10,9,,,0.0,False,False,39.2,,,[],False
+ANcwmdih6ejgsM7YZyuo4nB6nSPMMYgQ7JvCk7XsNLuo,Gk8rXj88V2KABTnEgEkJztUpXyWYdZCuuZjVtX9JBAGS,QEPE,Bags.fm,bonding_curve,14.5,11616,406,3,3,,,0.0,False,False,49.6,,,[],False
+418tkySXoPhx76yhcBDjjfXPd5TLXZZQ1XPP62JV92TT,2Sj6UtZvY38KWtJ8T7QwZdewMJ8jznCXLLrBibprpump,ChadCat,Pump.fun,bonding_curve,10.6,11331,402,6,6,,,0.0,False,False,24.1,,,[],False
+2zJKhrs5WioXUcwBGjmCEC6Xac35YbCXZQDtbxiephrt,ABxmUnzUitVsVAyheiXxiXRMp1EbLgURnXUrGUoupump,SOOTS,Pump.fun,bonding_curve,23.8,10075,399,4,4,,,0.22,False,False,23.1,,,[],False
+3Fd3Tckpfb55pFkZANiLPKqYx2pGdQE3MLzUD9UE2Jaa,BFL6bwVhhBMfnmZkyvmvPEK3FwVfo6EXcuukzKDQ6QV4,USZT,Orca,amm,17.5,386609,390,2,0,,,,,False,14.7,,,[],False
+EZXYMvp5zfSyWPnkvnF1grVWXwbY417yDnLnb9rco1pE,3N1b94unjHr2tgi9oS7jutKVGQ34moqGLMMZgBbgpump,DOOYET,Pump.fun,bonding_curve,21.1,11487,386,7,6,,,0.0,False,False,23.1,,,[],False
+2ymEYV9AhjvqdoscKWgsiyfLerZCGD4CGT4oTBuqhnUv,8PrzNoM1iKwa6ivbUxiCKWtLGCTASh9qeb73rjcipump,SOOTS,Pump.fun,bonding_curve,11.1,31641,356,5,5,,,,False,False,31.4,,,[],False
+EmJTaugnKn2qskj3KLzjj49wCcmnCUzFa8eE7scQcoAw,EX4xV1XN7BPwTqavtFTAVLm6SBcdsNWzViknoQV5pump,FortBully,Pump.fun,bonding_curve,7.2,12657,336,2,7,,,0.75,False,False,23.1,,,[],False
+2MJ22NXBf8cS5XtHr7fjyLgR4wd4GxLjurV7Ra2KwzJq,AhQ83HKDpwgCsiUf4NkyJ9aog1S3C7TFjszxyxA8pump,$PumpS,Pump.fun,bonding_curve,18.5,10180,334,9,9,,,0.0,False,False,25.1,,,[],False
+3HchY2RqyTEgQL2FFZpWYMeRkFBtFuAJnv8uhUuzL1P7,2AtaRhbPL41N5tHR1kjR4L4Vsyyzg3i41CGVkZy8pump,PILL,Pump.fun,bonding_curve,22.8,12810,328,4,4,,,0.0,False,False,23.1,,,[],False
+GSEVKMWZSSAPkvbs4jvDYw4K8q6upYGDQqqWEqGRTAqX,Crt2hq2aVSWhrFs9FZMwhizxJ4KA4oJDXxL5snczpump,QPILLY,Pump.fun,bonding_curve,8.1,33761,314,3,3,,,0.0,False,False,41.8,,,[],False
+3K65ow96mRfRkxNXQWcxTxg9sunzTqPAwoGb9AcarH6T,AFQFmEbHm7DoLyJaJYXcSfvgwhHdFsrvBohgdn82pump,PILL,Pump.fun,bonding_curve,22.1,15993,288,2,2,,,0.17,False,False,47.0,,,[],False
+497gSigMxgZ5Jgaco7wy9ibPSZ2pgGwqhfkzSVX7XQ7A,99am7kp7rKqVxqQsH67sRAB8VT9XBWHJPQUwU2tupump,SOOTS,Pump.fun,bonding_curve,11.8,19824,274,3,3,,,,False,False,36.6,,,[],False
+H1QJQ8xRQPSd4NxZ6BViNth7LdqmXJTbGEk5EAHxYu6T,CqeDJ8ZUPqrV2rYKEQdDpt8eGSRjUdeJyEWGEmKJcb3q,OKKG,Orca,amm,17.9,37140,263,2,1,,,,,False,4.4,,,[],False
+G4CubQ7Yv5eQPsJkomYqx6E1pbk6urb3NfWKCqd9PGrH,AYc55o3CYHhGWjUXfDBwBjR6b1SfAuQ8yuw9RdZ7BAGS,QEPE,Bags.fm,bonding_curve,22.0,12693,243,2,2,,,0.0,False,False,44.4,,,[],False
+E1sbdDCS6VDQvzMbuMkw3cgD26SpeYjcGRuprZcB8wGv,6xKPFKsaj3c6VJvbczW1N2dwBUn3GMNRkRQUZKDKBAGS,MOOTS,Bags.fm,bonding_curve,13.5,11615,234,3,3,,,0.0,False,False,44.4,,,[],False
+3BGVhjSr1hzK6s5D6JxYc4WnMTQ7bTds2q8V9DUF51Yt,5YfxdGZbZQZsXEGx2UxTCgZjYfG1mYRAFWSH1C9Kpump,DOOYET,Pump.fun,bonding_curve,18.0,11832,230,7,5,,,0.0,False,False,47.0,,,[],False
+3Y52a1odTJ33UkeHmNVuKQ36jNEiNPb24seLs1nbbzAp,GBqiJyAYrPVs8PeJjLn5hbgNSbevHkW3uXLpBhG9pump,TRUTH,Pump.fun,bonding_curve,22.0,11436,226,9,8,,,0.0,False,False,23.1,,,[],False
+6qRLPGjzAFKD5BvJrUTCjPhQYd1GoJ3UbbwLPCnY7Hwe,ENhcskKvuvQV1aYx1GzZEANcG39YXv1Jsnb4Z6zVpump,SOOTS,Pump.fun,bonding_curve,11.6,12522,217,4,4,,,,False,False,4.4,,,[],False
+EKd4koC8YeWFSr9wJiAuq3zMCbBqmTHDLXBb44Z9V3fF,7c4pDRazXE5tu1GP6yQyyiWpfMAu8fQ8e6gxZ76Zpump,sol,Pump.fun,bonding_curve,23.8,10050,201,5,5,,,0.0,False,False,47.0,,,[],False
+5dxa5Xszi6uYEuSnptj6S2mZBiYN6bebRrLgbgomGAy8,FLiny24qhtSFhDNYHC75PK5Dywwd9EvbHT7G9XNNwYrc,ROOT,Meteora DBC,bonding_curve,17.0,181256,186,3,4,,,0.0,False,False,50.1,,,[],False
+hbhJA8ZLxHkK9Jzo2EPp612oEvf2W63y2BniDUpWGWk,EqrRNpJZdMAGzTruD4ikJmD1CnbKU1ZSTtyVuJ5pump,CN,Pump.fun,bonding_curve,13.1,12187,165,5,5,,,0.0,False,False,47.0,,,[],False
+DecXWx17hrda9PqJEsRPyurfrRWkWnKwuyKmcGqP2drr,8GPZVQXCEw7WCoMfeRqytd82bMDqsgm5ZaHHT1Lnpump,lilnig,Pump.fun,bonding_curve,17.8,10391,165,6,5,,,0.0,False,False,47.0,,,[],False
+7onpNJpQCrdauNx6P5r8ERHjEicAfpKYVNcpYn2W2Cgy,GnPQx8wzXCWJns4tTrPLKobrjjEuDMPrVHnvzN57XNZ3,EDKK,Orca,amm,10.6,33534953,163,2,0,3,100.0,,,False,42.9,,,[],False
+HpMgs43sccySGBx4qNP6SPT7kh1H8ssySaZmigs2zKKD,3DUywcDEQDwBjzXswKZEWD8C5o4yCjFADxGW5qAqBAGS,QEPE,Bags.fm,bonding_curve,13.1,12316,152,2,2,,,0.0,False,False,44.4,,,[],False
+3RVa8buQwZH3LTugimnqDCXBJeMJaPmyythyBEwnkUYk,1oVsSmpE9K2hkisw5hZoc2k9X8jYcYgA8L6rqGABAGS,QEPE,Bags.fm,bonding_curve,9.2,12306,150,1,1,,,0.0,False,False,25.1,,,[],False
+v1JzZ39AexT2sCMRrKuT4YW5cq9zeVF79LovRQSrwfz,BAp8xg5yBm6rAbD5rJ4R4WrWA9HnuznKZqzenfpGyMLF,VΙRTUAL,Raydium (CLMM),amm,20.3,24818,149,1,0,,,,,False,4.4,,,[],False
+A7F3svRw4MSJoq7eAFBhDhSkp1BnYcaEPUDNqsgt68du,9pFYKC7TQmUyLUYi5LJAYmeGSn2Xi44y3ZgoWhtkpump,SOOTS,Pump.fun,bonding_curve,13.4,19642,140,4,2,,,0.0,False,False,36.6,,,[],False
+FfEjdT16t4DaP5wa6rJNWPbV8nSDRevmoy5DF2k3dRva,34CZAR639LKaZb12owYeUQKHZZDdCE56E6rTNzNrpump,CHIMP,Pump.fun,bonding_curve,21.0,11557,138,3,2,,,0.0,False,False,47.0,,,[],False
+9FgKRtaoBigQEj9KtnHqFgcj6h7PrmsrzNdvnU2HmD3c,J2qQFkgZHpS2Ng253WuLt6iKM45bpm8M4tw3gWEopump,HNR,Pump.fun,bonding_curve,15.1,10209,121,8,7,,,0.0,False,False,36.6,,,[],False
+7uFqD5Rw3LAmNgqqiEDcc1PqnRicFa4W9prRr4zJk6fD,58tYTKVHDboFy2D8sonj7FwmGSEJijz7i9zmiQKDpump,Fox,Pump.fun,bonding_curve,14.0,16804,117,3,4,,,0.0,False,False,47.0,,,[],False
+Du9P3wvjfLFqiWR6aV5TVgsqcXpXdzrEAFYKLyeGmDB,BvYkRRMji1fM6hbFoe25cfQi51mP36bsaBF8QfYeBAGS,RUN,Bags.fm,bonding_curve,10.5,11709,106,5,5,,,0.05,False,False,24.1,,,[],False
+BgvewpKh2s2RfSVq2qgGdLvSeLUKJM75PgT6mg1ySNpg,DkdFF5A64xA9dtE1wsoyPg18CqYmARcB5vf36pUnpump,GOOPER,Pump.fun,bonding_curve,11.9,12215,96,4,4,,,0.0,False,False,23.1,,,[],False
+7jVmTowfJn6kZGpJ73oTBmgbLW5V4EUGCxiAtSy4jjAX,H5reCmH2Hse1bbGDyRfs2u2T9muENDfvHqNZEMc9pump,later,Pump.fun,bonding_curve,7.4,10403,89,3,5,,,0.0,False,False,47.0,,,[],False
+9XtjAdpVu9dMJWL8wPDVJSUz567xE8HUhTpJ3tVTgfJJ,9QzhcN4mnBAb45kjFifMJRymDDG7WfmsmvHpm3xypump,SOOTS,Pump.fun,bonding_curve,19.2,11058,85,3,3,,,0.0,False,False,47.0,,,[],False
+HTbQVyNG8F8zHC2Dzz3D9CjfKFz28Hsz89bTo2sbW3dT,HczAewGAP5NyVQWJFVgoybLRNqVBWm2iVqUGAARV8KKn,CNH,Orca,amm,16.1,171986,58,11,10,1,100.0,,,False,19.3,,FJNCLHGqrBLoLhzD6hnLgT1hGLQkpMbm9iUqFAEW2PVu,[],False
+AJbyvPekGPE2J4GQ3FfLBw7GvfNwYJLuTiibjfUEgnqf,6n6hRTavziYMcSHgvXRHjshxhTVRfXzLMGeJkipcpump,RICK,Pump.fun,bonding_curve,9.7,10673,53,3,2,,,,False,False,4.4,,,[],False
+CmusDu5vWbnv5SkN1Nx3QsHP1ctGPxWr6mFnxmTxp4LU,Bp3hSd3y9tTYMW72B1b6ZSyaupV13GW5E8ujMxsBhPqJ,USBD,Raydium (CLMM),amm,15.1,48464984,51,1,0,1,0.0,,,False,42.9,,,[],False
+2MQMZDj5TvD9CJELoxKKuv2FQuqTUHfNLaxxAMZN5mu4,52X2khqgXTBWhUwi8ZieyKUQwbnFEkpwdEse7y3fzo2r,HXTB,Orca,amm,8.7,51273,46,2,0,3,100.0,,,False,16.0,,,[],False
+4hLxeGR37QJZFecdYugtkSo87dQvakNNp5Lvtufc9vXk,3ELgPPe8hY7cwNWVib4vAYX2w521EB24mrAZDhzCshk1,ADDU,Orca,amm,10.4,33669153,35,1,1,2,100.0,,,False,26.0,,,[],False
+8Xvs78dM7D7oy7TpLmiQYdXNwj7s1cVE4c8rezUQt8v3,Gen1qaDBNmyYsTMu6iiQkDfR7u8QWHxv1g3KTBrNLHrV,JYPS,Orca,amm,15.4,169454,24,1,1,,,,,False,11.0,,,[],False
+FAsPg7VyLa86oUicn4qEtP5Q2EBBfCMnbfoMaM7Eq5iX,Ucvk4wUq7pEQWoFJ5NdXXA46xwipcj52zFvp6HQt3dP,ONLYUP,Raydium Launchlab,bonding_curve,23.6,23260,24,1,1,,,0.0,False,False,47.0,,,[],False
+69rmZ3xx83R3YRJ4FGfLP2vFz7omsPb4NF57q5WZ2YZo,FXTzs4Ko4V95AeQcW3Qcygd5FZppHwDRfNS1KG8ABAGS,CLAUDIA,Bags.fm,bonding_curve,12.8,11607,13,4,4,,,0.0,False,False,43.1,,,[],False
+G7SWkjtCc8KWF4W8m68bCavqVkoHTEGZULqQ7GuC13W9,FpMAUct5nm6Q5SHn8UgrmKjazNfn3uKpG31oqFMnzyVR,MOON,Meteora DAMM V2,amm,15.1,14220,12,3,2,,,,,False,3.3,,,[],False
+EQ5QVDnjcBRNTQ3iXkP4eQKvF3arKkTeoeCxnfQByQVY,7k8hgJKb8ujxGc6c4Az3KnbdGnT1FdgvoQXNLPDPAXzK,HDKK,Orca,amm,9.2,1005115,10,1,0,2,100.0,,,False,42.9,,,[],False
+4yR8ootJXfNoUV2HWVySSMUY18Uc7xhh7jL1E51QqdHm,7cuBRsxmya7Y8FS3KZLsTp4979cznDfEKe61oZJQvqp,ADDU,Orca,amm,10.8,871811,10,1,0,2,100.0,,,False,38.7,,,[],False
+B4wyfkfiHbWFsHkZSnFuDPt6J71aAP1pYtxPprCRHRem,5BMwYjYonGgHKZZBxtvq6FY3tTbb3PKmPvR3dmkZqwcm,RBMHK,Orca,amm,10.1,30826,9,5,1,28,100.0,,,False,26.2,,,[],False
+7uV3NkQQpWT8uWBJhFcn9sXQpk8cvZVdgZ8thznxUZ1F,7SKqJiHRijqNnGjLshi94Thgg8tq53AevXmErbYdnLNN,USBD,Orca,amm,15.0,3336782,3,2,0,,,,,False,48.1,,,[],False
+2P99A7UJNEZ8GhQoneHDiwBvBWm7zqjvR2y5TsXYToeU,9xnULEMRi3fPYxLBLnvm8cNkHXFop7hKCsJ6WhaVM5EN,KHRUSD,Orca,amm,11.2,3324767,3,2,1,,,,,False,17.7,,,[],False
+D1mpZXCdbRsohxMJffqiyCMxtzpNaNeCNmeQJP68fDeA,7HJsXvFMSpwcZKywkFKanFT7bT56xwGE9snty6w3bnm8,GBDP,Orca,amm,10.9,8759872,2,2,1,,,,,False,18.8,,,[],False
+3U8CD1HYrWtnxPgXr4g1GdV9xBAdbGLKkRhZHBRuoBCL,GUhfVvpmrwSKuJDPU8qDCsxVUC8DpQEdhNQuDSeMJwiz,WIZTEST,Raydium Launchlab,bonding_curve,22.5,14139,2,1,1,,,,False,False,7.5,,,[],False
+28yh3LaEcoBr6ryHmsbnzpRZbPdcB2uh7Tg3yNF5ExXW,BN76vBHuchebLcN5Fa8oF4UfdvipeG49Z9EDhdBa2uSR,SVEX,Raydium (CLMM),amm,11.6,214352,1,2,2,7,99.9999,,,False,34.5,,,[],False
+8skCEm5mGLRmp1x7K5oDwBrexeTyHsKU7Z56tCdZot1t,D1gZ4is1X1vETeXN48RLSEa7e6PVBJLT9Cxj2a7xhyzV,PQS,Meteora DBC,bonding_curve,9.6,21898,0,1,0,,,14.67,True,False,40.9,,,[],False
+DREH4qrhJ19U7sDRnsG76FbZwDQpkP94mM9h6mJYVfxT,68axXemZcS47cn7emjwMB67p58DVjoRxa7HAyR5BAGS,BAG,Bags.fm,bonding_curve,17.2,17400,0,1,0,,,0.0,False,False,41.8,,,[],False
+9GkxGba4eYpM4tcg3t7CVw3YDLctb1hgNGnWCfY3dpEp,B5Paxeo9HqrUzaazXydhY9oYs1wxsyZXQfZ17Vu6FQ9H,CHILI,Meteora DAMM V2,amm,12.2,11615,0,2,2,,,,,False,4.4,,,[],False
+H8mDWKM33ZNy9RGRdhPBsZsgCAEf4cyRVy9MLxGR3wxr,Ajhpb7Do8R7E1rbf8RNBvS7yWJQwhpjPq2cuR1N4Jssa,GBDP,Orca,amm,14.8,8866596,14930,3,1,,,,,False,53.0,,DtsaT6UiXw86Y48tF9jJuprZYCvgRY8j6HQpDu45hfUV,[],False
+GNaUad1adB1Ttnh5zNhMmgMX7rbdJPPin8YSVhcXB1y6,EUgSMBFtdxr5quuh1rc9VbdeFxCXhc5JYtq8Ptaftdgu,OKDT,Orca,amm,14.5,197496,7942,3,2,3,100.0,,,False,15.9,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+4kUA5J5UPfDKa3pdpmUb5biTEGqd2LgX8Xb3jf7SQ3qt,H9GinFrD7WG14DUczb7xSrYzdKtU14iKkHBRsWgzYRRd,OKDT,Orca,amm,11.5,198123,6991,2,1,,,,,False,15.9,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+EyfcZAotxhax2nFVXNKeuQDfY8NNyCcQ3tknjN9ktYfj,5cEBTnQam7SHmY6B3sW2zmLSsWToWJmaiETZU6eKK44D,USRD,Orca,amm,10.5,160896,6960,2,2,4,100.0,,,False,21.3,,EfNx43znUBGUMN1GsDFkTNGXvBuPStM2nhgtufYE8QcU,[],False
+2ZuGcQswTTGx839HHJKboaRzdPiBsRVEMm2ACxqwqNB4,9uNj9vKSDb3G4jVhDwLGFW9VNDqQu8uPTYMm7b14uD6F,OKDT,Orca,amm,6.8,201818,6225,2,1,3,100.0,,,False,37.0,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+B2dXuSR4scJ1zrbpW4TYZAWkrUvK5pss2rAAiiDroxGj,8pf1ePHngYHxsBZqnpkUidQWbaHzLaaFtzL4wri3XdCJ,OKDT,Orca,amm,17.6,196646,6147,2,2,3,100.0,,,False,21.3,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+GWjfRSPF6RWLzAC47qquepZmBB6P6orkKdw4bzcet4vd,4WvHX2Cvx6e3YSLV2YmNqJ5SHnNzFJmRYfhFyvZJhd7n,GBDP,Orca,amm,7.6,8906822,6050,3,1,,,,,False,50.5,,DtsaT6UiXw86Y48tF9jJuprZYCvgRY8j6HQpDu45hfUV,[],False
+55RkRyh9qzLW2cMPSGQpxaUFt8AVpRofafwDqmeYVnDm,DQpuJ8QATeTx8QMGjRpjFmSgEkuSWSkc8mP3p3wtE8AA,USRD,Orca,amm,17.5,160038,5990,2,1,4,100.0,,,False,37.0,,EfNx43znUBGUMN1GsDFkTNGXvBuPStM2nhgtufYE8QcU,[],False
+B3dhwi7a65Vou6uyWBfqsUTFEyqiWmGpMxdpigE1hbCN,7zrvKF1vrBBnxRbsgPwNGgTQtXH4RgDejK41WCHMDKUx,GBDP,Orca,amm,14.7,8853351,257,4,1,,,,,False,17.7,,DtsaT6UiXw86Y48tF9jJuprZYCvgRY8j6HQpDu45hfUV,[],False
+2dWkrLJvBF359YPj81NJURgFLHQAEURVd5vkH9v8UWus,CAewWUTTqYErhRodRoUyzenhcYcbYaaRkg1ZkSABnAgM,OKSG,Orca,amm,15.4,161835,209,2,1,,,,,False,11.0,,EfNx43znUBGUMN1GsDFkTNGXvBuPStM2nhgtufYE8QcU,[],False
+EJcLsXHpC3bKKAQ8Wi4b9V7mJeLGCnZCWVbnGsQDiZNo,eJhrV3GUa4BVcZeR17KcmMG177eXSgAmGPcarWCaoTH,OKKG,Orca,amm,16.6,37437,45,1,1,1,100.0,,,False,10.5,,4ys4oxMircoKCoWcqMj4dsmKxNDo3toojd8svqTCKNCa,[],False
+C5DVmwXRF9cYvvd3ZVDRatZJwkncWeeqXvTx8BfTZc9k,HCrEJ4EJMhkV3R8NPm1syJ5JjYbGzdZuFYWJv7GXEYEv,UBTC,Orca,amm,14.6,528040,43,1,1,,,,,False,14.3,,CXsq5231t7UdkykE8RVqx5Y6TnfC6X5aXycmcJbEGWdr,[],False
+5bSApyz1hGiUdkU8sUATeZ4SyAdC5mDpa3VQFjQHRuyB,HFGddx912D8feVMVqEYMA7C5eGDdxAba3nTNET4nWsJA,OKKB,Orca,amm,7.2,51638,40,1,0,2,100.0,,,False,16.0,,BG6o8RCDiNbfv4KnG9BhSjdJxTJsZgiDtTC8FZRBbKsF,[],False
+AtHLGFk1Ct4ZVuTAd5GGa97R5sMLpqyUKPFznRACaiBu,FMXayr8UrSynenQSw5UVae7E3E2biwsikRQJXPuBc4SY,BNBU,Orca,amm,18.1,50255,40,1,0,3,100.0,,,False,30.4,,BG6o8RCDiNbfv4KnG9BhSjdJxTJsZgiDtTC8FZRBbKsF,[],False
+GcnTpGTQ4kce7peAUnXarsQoHrwHTjmGzJN3Pdf89in8,6EMkGdGikCLDgXivkkwkCx7bQFbi5fGGxRczi79L2jwd,OKDT,Orca,amm,10.2,196521,33,1,0,2,100.0,,,False,14.7,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+GyxKUpaLF5LnaHYyuBTWaPzbBbYqDM1qbWXW6WrsSFSP,BGaCJUToaJ4cqcZa4zY8vLCcH824A9g7JoA5n44jGrok,OKKG,Orca,amm,15.8,37966,26,2,0,,,,,False,13.1,,4ys4oxMircoKCoWcqMj4dsmKxNDo3toojd8svqTCKNCa,[],False
+Ej5wNS8AkBNG8srY2dBpNEMsfmKYDhYb7sMT2i49bEND,3V19eKfWJUJ8C2PbLYcR4nDbwnCHuYVBighv6RcdZdLM,OKKG,Orca,amm,11.2,38190,24,1,1,,,,,False,4.4,,4ys4oxMircoKCoWcqMj4dsmKxNDo3toojd8svqTCKNCa,[],False
+GVWG8nFbkpXBZrwpdgrop5ufkjKpekdH2bqqj19LyzFP,81usnRHrdY9NUuguGKty8Ff9qq1AJ2L9gtGGsU3eiYwB,USRD,Orca,amm,9.5,163800,18,2,1,3,100.0,,,False,19.3,,EfNx43znUBGUMN1GsDFkTNGXvBuPStM2nhgtufYE8QcU,[],False
+FJFXJN4TzqFeNvwDCBXkA4gDhaXVYiDvUiHhiJsAzL4s,8NxmgXN1gTdLXLSVXorvX5g757gapLz75PoYm451BBg,BNC,Orca,amm,15.9,481160,16,1,1,2,100.0,,,False,34.5,,5Xd9E2624pSENqMTDY6oarvHVgCLTSWMuBpJHd8ftdtL,[],False
+9qYPfBRUm15MFM7fHQgF2Z6rt8KiJjs85TQQ7McmTUmJ,F5Ts1VPot5H49ZAg6u37BwX8A672fxxgytAhZLmuzVSA,OKDT,Orca,amm,18.8,194927,13,1,0,,,,,False,14.7,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+9tqjooTbK9zzwoGPKtH4UcJesRSDoDYn14ysR7qeWrcg,3VffQneADi74PKYjTAAPCrkwxQ69x8pnsg4EbsoGJDDj,OKDT,Orca,amm,19.6,193904,13,1,0,1,100.0,,,False,14.7,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+H7h6F4bXwX4NraHHEEmMHz43E6VUtLXwFxutja2BbyZw,jn9toh3fmaL8jcqkq2YV1VxWMAxqjV6JT5R4SnqTETX,OKDT,Orca,amm,15.3,198598,12,1,0,2,100.0,,,False,34.5,,4m3vwR2kCDfnZwDSGUyHv35n4xC3QwpvJtUz3fFtZtmb,[],False
+Czwa9oUNZcei1y5R8fbMRS6bXkasoyQJnbSUKw2hDEKA,HropoQBtDJ31My65X4UHtGqQ5yHxbGax3tsJwgpVY5dR,OKSG,Orca,amm,16.0,161149,11,1,0,3,100.0,,,False,34.5,,EfNx43znUBGUMN1GsDFkTNGXvBuPStM2nhgtufYE8QcU,[],False
+ETH7HLvKxab2ouytAX8XW1vcy28r3V8WAvUBNYMYkJEo,ACsqb7oT3aEAbbBDAnhuovXyGt6wCpVX88zj4JWhqWHL,TEST,Meteora DBC,bonding_curve,23.1,23651,5,3,4,,,0.0,False,False,23.1,,,['transfer_hook'],False
+wNjBAkGvnui5fcDu7qiH6r75Lid3A4DV3Mhxrtm32NR,BB2cFqU3vZTCQfL9kRE73Z94iecaSt1RRvse8NK8SF8m,NVDAx,Orca,amm,23.8,50946759,4,1,2,,,,,False,48.1,,EQyV7Rq8uNDP4n3ms7yEUE5dKRHmDoR8Aq9wztaqQv6R,[],False
+4p4aK5ktR4MBm9aQxUcUwBPu14msZP8AXHGmn9p1UKaY,51CwVNVfy8Hgoq4MgcDYq84PuBKwpoefP71YBgSvcMtP,TWO,Orca,amm,15.2,3860497,4,1,2,,,,,False,51.9,,37nxraGcLMdVH7RSqRnAx7VLwZGqouN4o6BheGmmAK8m,[],False
+GwnYcQoCqYfaVGmMXuhsT9bbdkd2FDZDBALptG7HJqa3,BMqevCdkYxsNc82eAVdpZQx4eEkGhYN278aaXWr4777q,GBDP,Orca,amm,7.1,9113614,3,2,1,,,,,False,17.7,,DtsaT6UiXw86Y48tF9jJuprZYCvgRY8j6HQpDu45hfUV,[],False
+Cj62dkp2yuJyUmMKGSZnLeZswqvtht4Vq7ci4CZ78CPc,B36ngTZMPbbysgdQtKy4AsHsisNyL2ADH5ZzX7rMAfUj,USELESS,Orca,amm,23.8,304191032,2,1,1,,,,,False,17.7,,7ncFDa9kKd393nMGm9sd7PrbfAiup4BDbeWHRpzF9pru,[],False
+7VjpPrdoJgu4adPq3VjV9W6FGN2VL18B9oyc3DKVN5NU,9PavSoxnR42iWsFuxCkEyCy2EH6Umng48yc3pxK5NF2B,TROLL,Orca,amm,23.5,79619998,2,1,1,,,,,False,48.1,,EQyV7Rq8uNDP4n3ms7yEUE5dKRHmDoR8Aq9wztaqQv6R,[],False
+7PY685QbSTPxpPa6qi9aP6ZXgR6NyiLRoNWq7M28iG9V,6gE6dH8mbk95xEM5qU7SMXHYjf7jGQ1WPGhaq893KSdx,GBDP,Orca,amm,13.1,8827692,2,2,1,,,,,False,48.1,,DtsaT6UiXw86Y48tF9jJuprZYCvgRY8j6HQpDu45hfUV,[],False
+CP3nEvA6ZCw67m75T9FQ2Bn6FaJPZ6XMZ39cDrTMmjBC,5rXDcMbZ15LJUFrJCz5FeoZYE4evpFEXvxSaA72nEEmr,BTC,Orca,amm,23.5,6815715,2,1,1,,,,,False,17.7,,7ncFDa9kKd393nMGm9sd7PrbfAiup4BDbeWHRpzF9pru,[],False
+DUFWBnSPT9nJZP9hHcMJ9asPEMc7eUf1jxqsBdeQSTjV,BNzyFrGLNHVYxF3E5pWVXP8sKfaoYEQsqKGCg29nQJam,CNH,Orca,amm,16.1,171518,1,1,0,1,100.0,,,False,19.3,,332u3msobk53WV4T9T73rwS2bVVwKCMa3mzSK7p2nLdW,[],False
+CNY5YqzqKJQoEMudEDiA95Nau5P7uGwXy59AAvDuparU,7Jgn9UAHtdtCPRWBQddugN7PjcdYmTwt9gDWMKixndPZ,ZQ7T,Meteora,amm,9.9,3837454,0,1,0,,,,,False,16.6,,4jTP2mjPqEfKJqY54e6edR6FFTS2J15ikAxmusM4BDzj,[],False
+DDiGeZVAF2bt2dTriCAnzepH8rRyKm2xbJTR7nVGFiA2,8riFrD2RSiSqpJLDG4sP8m7BvkHYSkqdWFGB7L6ix5Lt,ZQ7T,Meteora,amm,10.7,3653346,0,1,0,,,,,False,16.6,,4jTP2mjPqEfKJqY54e6edR6FFTS2J15ikAxmusM4BDzj,[],False
+65RLRfUX5kdA3U56uxoLfs3FTPwVzdPJzSy9w8fBuFER,Eo8JDWankt52QR4crnpMSpr9TNvA81gh5Eq5iwCqBWUF,BTC2,Meteora DBC,bonding_curve,23.0,950694,0,3,4,,,0.0,False,False,55.6,,,['transfer_hook'],False
+AjgtXrrjZNpwTF6mSs7YY5E1XcPmSMFKFw92movobDvJ,GzcTAEr7eAEKcZnLLknaL1W79FhN8UMETG23JdQAwA9o,TWO,Orca,amm,24.0,2596326,128,2,1,,,,,False,48.1,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,[],False
+EZ84sMwwSycHKV7LUacAf7VaKHKf4PzK1VesJgi5MZ6n,uGcXf4789re8W6pyQLMXC2BvT8tZdz8smeumkSvqjcH,CASH,Orca,amm,23.7,3741092309,2,1,1,,,,,False,48.1,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,[],False
+4iVczz3VX88keLEMtspYj3TVPHV611MHLYWWVJsFPCGL,7Y49GgpguxfDVGqHrukGPQPs8ds4rp7kayU5dYnXTLqa,SPX,Orca,amm,23.6,919415831,2,1,1,,,,,False,45.5,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,[],False
+4Wk26wfFzAHPVtpQW6hGUX5DgDWJXiZLcEaJiqXhZPB8,ZLpfff6ZNDRAqXfZoLGy44aZz7cYjC1zDTq7P6bXXBh,JUP,Orca,amm,23.8,755284340,2,1,1,,,,,False,48.1,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,[],False
+5bP8h7C84gs81aDAPM2JtM2rBLpGqFBgy1B5bBHvmamE,NB5XNWGrt68Kaxuq7hJRTJVcveG12uCzS5LPceSjyqU,USELESS,Orca,amm,23.9,304219989,2,1,1,,,,,False,48.1,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,4KtUCTjnr7npHeJyNfgGzgGxsV2LLtH5wn1Uj9jUZJE2,[],False
+3weiS1rStMfp8LLiuxzS28bHmHELyEbR4Yr6caLeMAEs,3ReRok559k4Xvo845YXE5v9CpYNGkvXWUk539b5sWZkr,QEPE,Orca,amm,11.1,2664698,2,1,1,,,,,False,48.1,EQyV7Rq8uNDP4n3ms7yEUE5dKRHmDoR8Aq9wztaqQv6R,EQyV7Rq8uNDP4n3ms7yEUE5dKRHmDoR8Aq9wztaqQv6R,[],False
