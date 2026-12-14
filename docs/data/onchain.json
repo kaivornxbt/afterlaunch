@@ -79,5 +79,14 @@
   "signature": "2A1af36B7FXgt7fJ5kgMVxhiSsYqLrXWB6QxyAZqsrHcF4Mvk62wbc8Bhw8C1ChiveLGhob8nbdgMAtsojJmUKBg",
   "slot": 480805575,
   "signer": "BvmeNNJocdMMpTCDUiSET7gt9mzegVbqSKg8YFYPvpaV"
+ },
+ {
+  "date": "2026-12-14",
+  "file": "daily/2026-12-14.json",
+  "sha256": "bc11ce37dcfea3521cdd72f7aed22f1284b3f61e5599d032a4690c6c6ca57831",
+  "memo": "afterlaunch | solana day-one survivors | 2026-12-14 | daily/2026-12-14.json | sha256:bc11ce37dcfea3521cdd72f7aed22f1284b3f61e5599d032a4690c6c6ca57831",
+  "signature": "4KGo3wJw8m5s2h4yo4kt5Ws6w6zYN3jk9xgAc3yTVemDPUw9GMtVMXHWtpF6w57CPvojBVQdXBBq2ZxCkR3UsMqV",
+  "slot": 481207953,
+  "signer": "BvmeNNJocdMMpTCDUiSET7gt9mzegVbqSKg8YFYPvpaV"
  }
 ]
