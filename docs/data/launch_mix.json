@@ -1,16 +1,5 @@
 [
  {
-  "generated_at": "2026-12-15T14:17:15+00:00",
-  "mix": {
-   "Pump.fun": 146,
-   "Meteora DBC": 13,
-   "Meteora DAMM V2": 14,
-   "PumpSwap": 15,
-   "Raydium Launchlab": 11,
-   "Orca": 1
-  }
- },
- {
   "generated_at": "2026-12-15T15:17:11+00:00",
   "mix": {
    "Pump.fun": 165,
@@ -267,6 +256,16 @@
    "Meteora DAMM V2": 15,
    "Raydium Launchlab": 1,
    "Meteora": 1
+  }
+ },
+ {
+  "generated_at": "2026-12-16T14:17:10+00:00",
+  "mix": {
+   "Pump.fun": 149,
+   "Meteora DAMM V2": 10,
+   "PumpSwap": 18,
+   "Meteora DBC": 18,
+   "Raydium Launchlab": 5
   }
  }
 ]
