@@ -1,19 +1,5 @@
 [
  {
-  "generated_at": "2026-12-25T18:17:12+00:00",
-  "mix": {
-   "Raydium": 2,
-   "Pump.fun": 151,
-   "PumpSwap": 20,
-   "Meteora DBC": 7,
-   "Meteora DAMM V2": 12,
-   "Raydium Launchlab": 3,
-   "FluxBeam": 1,
-   "Orca": 2,
-   "Bags.fm": 2
-  }
- },
- {
   "generated_at": "2026-12-25T19:17:26+00:00",
   "mix": {
    "Pump.fun": 143,
@@ -289,6 +275,19 @@
    "FluxBeam": 9,
    "Bags.fm": 1,
    "PumpSwap": 12
+  }
+ },
+ {
+  "generated_at": "2026-12-26T18:03:32+00:00",
+  "mix": {
+   "StonkFun": 1,
+   "Pump.fun": 158,
+   "PumpSwap": 14,
+   "Meteora DAMM V2": 6,
+   "Meteora DBC": 4,
+   "FluxBeam": 10,
+   "Raydium Launchlab": 6,
+   "Moonshot": 1
   }
  }
 ]
