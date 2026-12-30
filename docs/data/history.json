@@ -5993,5 +5993,15 @@
   "tokens_checked": 695,
   "passed": 8,
   "median_holders": 3.0
+ },
+ {
+  "generated_at": "2026-12-30T23:17:16+00:00",
+  "launch_rate_per_hour": 3654.8,
+  "est_launches_24h": 73532,
+  "survivor_pools": 768,
+  "survivors_amm": 310,
+  "tokens_checked": 717,
+  "passed": 8,
+  "median_holders": 3
  }
 ]
