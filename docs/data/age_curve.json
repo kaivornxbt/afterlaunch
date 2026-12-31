@@ -1,290 +1,299 @@
 {
- "date": "2026-12-30",
- "generated_at": "2026-12-30T00:17:16+00:00",
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T00:17:17+00:00",
  "min_liquidity_usd": 10000,
  "active_volume_usd": 1000,
- "launches_per_day": 64302,
+ "launches_per_day": 74340,
  "days": [
   {
    "day": 0,
    "window_hours": 18,
-   "held": 589,
-   "active": 373,
-   "active_bonding_curve": 132,
+   "held": 780,
+   "active": 478,
+   "active_bonding_curve": 150,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 145,
-    "Pump.fun": 104,
-    "Orca": 41,
-    "Raydium (CLMM)": 33,
-    "Meteora DBC": 22,
-    "Meteora DAMM V2": 11,
-    "Raydium": 7,
-    "Bags.fm": 5,
-    "Meteora": 3,
-    "StonkFun": 1,
+    "PumpSwap": 191,
+    "Pump.fun": 126,
+    "Orca": 64,
+    "Raydium (CLMM)": 52,
+    "Meteora DBC": 21,
+    "Meteora DAMM V2": 16,
+    "Raydium": 3,
+    "Bags.fm": 2,
+    "Meteora": 2,
     "Raydium Launchlab": 1
    }
   },
   {
    "day": 1,
    "window_hours": 24,
-   "held": 687,
-   "active": 81,
-   "active_bonding_curve": 5,
+   "held": 835,
+   "active": 84,
+   "active_bonding_curve": 3,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 30,
-    "PumpSwap": 27,
-    "Meteora": 6,
-    "Orca": 5,
-    "Pump.fun": 4,
-    "Meteora DAMM V2": 4,
-    "Raydium": 3,
-    "Meteora DBC": 1,
+    "PumpSwap": 35,
+    "Raydium (CLMM)": 28,
+    "Raydium": 6,
+    "Orca": 4,
+    "Meteora": 4,
+    "Pump.fun": 3,
+    "Meteora DAMM V2": 3,
     "Meteora DLMM Pro": 1
    }
   },
   {
    "day": 2,
    "window_hours": 24,
-   "held": 1200,
-   "active": 33,
-   "active_bonding_curve": 2,
-   "capped": true,
+   "held": 676,
+   "active": 58,
+   "active_bonding_curve": 3,
+   "capped": false,
    "active_by_dex": {
-    "PumpSwap": 10,
-    "Raydium (CLMM)": 9,
-    "Raydium": 8,
-    "Meteora": 2,
+    "Raydium (CLMM)": 27,
+    "PumpSwap": 18,
+    "Meteora": 3,
+    "Raydium": 3,
+    "Orca": 2,
+    "Meteora DAMM V2": 2,
     "Pump.fun": 2,
-    "Orca": 1,
-    "Meteora DAMM V2": 1
+    "Meteora DBC": 1
    }
   },
   {
    "day": 3,
    "window_hours": 24,
    "held": 1200,
-   "active": 35,
-   "active_bonding_curve": 0,
+   "active": 27,
+   "active_bonding_curve": 2,
    "capped": true,
    "active_by_dex": {
-    "Raydium (CLMM)": 21,
-    "PumpSwap": 11,
-    "Meteora DAMM V2": 2,
-    "Raydium": 1
+    "Raydium": 8,
+    "Raydium (CLMM)": 7,
+    "PumpSwap": 7,
+    "Meteora": 2,
+    "Pump.fun": 2,
+    "Meteora DAMM V2": 1
    }
   },
   {
    "day": 4,
    "window_hours": 24,
-   "held": 978,
-   "active": 21,
-   "active_bonding_curve": 2,
-   "capped": false,
+   "held": 1200,
+   "active": 30,
+   "active_bonding_curve": 0,
+   "capped": true,
    "active_by_dex": {
+    "Raydium (CLMM)": 16,
     "PumpSwap": 9,
-    "Raydium (CLMM)": 8,
+    "Meteora DAMM V2": 2,
     "Raydium": 2,
-    "Meteora DBC": 1,
-    "Raydium Launchlab": 1
+    "Meteora": 1
    }
   },
   {
    "day": 5,
    "window_hours": 24,
-   "held": 912,
-   "active": 33,
-   "active_bonding_curve": 1,
+   "held": 978,
+   "active": 11,
+   "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 13,
-    "PumpSwap": 9,
-    "Raydium": 6,
-    "Orca": 2,
-    "Meteora": 2,
-    "Raydium Launchlab": 1
+    "PumpSwap": 6,
+    "Raydium (CLMM)": 4,
+    "Raydium": 1
    }
   },
   {
    "day": 6,
    "window_hours": 24,
-   "held": 895,
-   "active": 37,
+   "held": 908,
+   "active": 23,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 15,
-    "PumpSwap": 11,
-    "Raydium": 7,
-    "Orca": 2,
-    "Meteora": 1,
-    "Meteora DAMM V2": 1
+    "Raydium (CLMM)": 8,
+    "PumpSwap": 8,
+    "Raydium": 6,
+    "Meteora": 1
    }
   },
   {
    "day": 7,
    "window_hours": 24,
-   "held": 115,
-   "active": 17,
+   "held": 167,
+   "active": 34,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 9,
-    "Raydium": 4,
-    "Raydium (CLMM)": 2,
-    "Meteora": 1,
-    "Meteora DAMM V2": 1
+    "Raydium (CLMM)": 11,
+    "PumpSwap": 11,
+    "Raydium": 8,
+    "Orca": 2,
+    "Meteora DAMM V2": 1,
+    "Meteora": 1
    }
   },
   {
    "day": 8,
    "window_hours": 24,
-   "held": 84,
-   "active": 28,
+   "held": 60,
+   "active": 16,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 12,
-    "Raydium (CLMM)": 10,
-    "Meteora": 3,
+    "PumpSwap": 7,
+    "Raydium": 4,
+    "Raydium (CLMM)": 2,
     "Meteora DAMM V2": 2,
-    "Raydium": 1
+    "Meteora": 1
    }
   },
   {
    "day": 9,
    "window_hours": 24,
-   "held": 37,
-   "active": 19,
+   "held": 58,
+   "active": 26,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 10,
-    "PumpSwap": 8,
+    "PumpSwap": 10,
+    "Raydium (CLMM)": 9,
+    "Meteora": 4,
+    "Meteora DAMM V2": 2,
     "Raydium": 1
    }
   },
   {
    "day": 10,
    "window_hours": 24,
-   "held": 30,
-   "active": 15,
+   "held": 33,
+   "active": 19,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 8,
-    "Raydium (CLMM)": 4,
-    "Meteora DAMM V2": 2,
-    "Raydium": 1
+    "PumpSwap": 9,
+    "Raydium (CLMM)": 8,
+    "Raydium": 2
    }
   },
   {
    "day": 11,
    "window_hours": 24,
-   "held": 34,
-   "active": 18,
+   "held": 29,
+   "active": 17,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 7,
-    "Raydium (CLMM)": 6,
-    "Raydium": 4,
-    "MetaDAO": 1
+    "PumpSwap": 9,
+    "Raydium (CLMM)": 5,
+    "Meteora DAMM V2": 2,
+    "Raydium": 1
    }
   },
   {
    "day": 12,
    "window_hours": 24,
-   "held": 26,
-   "active": 14,
+   "held": 30,
+   "active": 19,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 7,
-    "PumpSwap": 4,
-    "Raydium": 2,
-    "Meteora DAMM V2": 1
+    "PumpSwap": 8,
+    "Raydium (CLMM)": 6,
+    "Raydium": 4,
+    "Orca": 1
    }
   },
   {
    "day": 13,
    "window_hours": 24,
-   "held": 27,
-   "active": 11,
+   "held": 25,
+   "active": 13,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
     "Raydium (CLMM)": 7,
+    "PumpSwap": 3,
     "Raydium": 2,
-    "PumpSwap": 2
+    "Meteora DAMM V2": 1
    }
   },
   {
    "day": 14,
    "window_hours": 24,
-   "held": 36,
-   "active": 18,
-   "active_bonding_curve": 1,
+   "held": 26,
+   "active": 11,
+   "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 7,
-    "PumpSwap": 7,
-    "Meteora DBC": 1,
-    "Orca": 1,
-    "Raydium": 1,
-    "Meteora DAMM V2": 1
+    "Raydium (CLMM)": 6,
+    "PumpSwap": 3,
+    "Raydium": 2
    }
   },
   {
    "day": 15,
    "window_hours": 24,
-   "held": 24,
-   "active": 12,
+   "held": 34,
+   "active": 16,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 4,
-    "Meteora": 2,
-    "Meteora DAMM V2": 2,
-    "StonkFun": 2,
+    "Raydium (CLMM)": 7,
+    "PumpSwap": 7,
     "Raydium": 1,
-    "PumpSwap": 1
+    "Meteora DAMM V2": 1
    }
   },
   {
    "day": 16,
    "window_hours": 24,
    "held": 21,
-   "active": 10,
-   "active_bonding_curve": 1,
+   "active": 11,
+   "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 5,
-    "PumpSwap": 3,
-    "Meteora DBC": 1,
-    "Meteora DAMM V2": 1
+    "Raydium (CLMM)": 4,
+    "Meteora DAMM V2": 2,
+    "Raydium": 2,
+    "StonkFun": 2,
+    "Meteora": 1
    }
   },
   {
    "day": 17,
    "window_hours": 24,
+   "held": 20,
+   "active": 9,
+   "active_bonding_curve": 0,
+   "capped": false,
+   "active_by_dex": {
+    "Raydium (CLMM)": 5,
+    "PumpSwap": 3,
+    "Meteora DAMM V2": 1
+   }
+  },
+  {
+   "day": 18,
+   "window_hours": 24,
    "held": 17,
-   "active": 11,
+   "active": 12,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
     "Raydium (CLMM)": 5,
     "PumpSwap": 4,
     "Meteora": 1,
-    "Raydium": 1
+    "Raydium": 1,
+    "Meteora DAMM V2": 1
    }
   },
   {
-   "day": 18,
+   "day": 19,
    "window_hours": 24,
-   "held": 33,
+   "held": 30,
    "active": 18,
    "active_bonding_curve": 0,
    "capped": false,
@@ -293,27 +302,27 @@
     "Raydium (CLMM)": 5,
     "Raydium": 3,
     "Meteora DAMM V2": 1,
-    "Meteora": 1
-   }
-  },
-  {
-   "day": 19,
-   "window_hours": 24,
-   "held": 28,
-   "active": 13,
-   "active_bonding_curve": 0,
-   "capped": false,
-   "active_by_dex": {
-    "Raydium (CLMM)": 5,
-    "PumpSwap": 5,
-    "Meteora DAMM V2": 2,
-    "Raydium": 1
+    "Orca": 1
    }
   },
   {
    "day": 20,
    "window_hours": 24,
-   "held": 20,
+   "held": 28,
+   "active": 11,
+   "active_bonding_curve": 0,
+   "capped": false,
+   "active_by_dex": {
+    "Raydium (CLMM)": 5,
+    "PumpSwap": 3,
+    "Meteora DAMM V2": 2,
+    "Raydium": 1
+   }
+  },
+  {
+   "day": 21,
+   "window_hours": 24,
+   "held": 17,
    "active": 10,
    "active_bonding_curve": 0,
    "capped": false,
@@ -326,7 +335,7 @@
    }
   },
   {
-   "day": 21,
+   "day": 22,
    "window_hours": 24,
    "held": 25,
    "active": 11,
@@ -335,13 +344,13 @@
    "active_by_dex": {
     "Raydium (CLMM)": 6,
     "Meteora DAMM V2": 2,
-    "Raydium": 1,
+    "PumpSwap": 1,
     "Meteora DLMM Pro": 1,
-    "PumpSwap": 1
+    "Raydium": 1
    }
   },
   {
-   "day": 22,
+   "day": 23,
    "window_hours": 24,
    "held": 23,
    "active": 16,
@@ -355,85 +364,86 @@
    }
   },
   {
-   "day": 23,
-   "window_hours": 24,
-   "held": 25,
-   "active": 12,
-   "active_bonding_curve": 0,
-   "capped": false,
-   "active_by_dex": {
-    "Raydium (CLMM)": 5,
-    "PumpSwap": 4,
-    "Meteora": 1,
-    "Meteora DAMM V2": 1,
-    "Raydium": 1
-   }
-  },
-  {
    "day": 24,
    "window_hours": 24,
-   "held": 23,
+   "held": 24,
    "active": 12,
-   "active_bonding_curve": 0,
+   "active_bonding_curve": 1,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 6,
-    "Raydium (CLMM)": 4,
-    "Pancakeswap V3 (Solana)": 1,
+    "Raydium (CLMM)": 6,
+    "PumpSwap": 4,
+    "Meteora DBC": 1,
     "Meteora DAMM V2": 1
    }
   },
   {
    "day": 25,
    "window_hours": 24,
-   "held": 23,
-   "active": 12,
+   "held": 22,
+   "active": 13,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
+    "PumpSwap": 6,
     "Raydium (CLMM)": 4,
-    "Raydium": 3,
-    "PumpSwap": 3,
-    "Meteora": 2
+    "Meteora DAMM V2": 2,
+    "Pancakeswap V3 (Solana)": 1
    }
   },
   {
    "day": 26,
    "window_hours": 24,
-   "held": 19,
-   "active": 8,
+   "held": 23,
+   "active": 11,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 4,
-    "Raydium (CLMM)": 3,
-    "Meteora": 1
+    "Raydium (CLMM)": 4,
+    "PumpSwap": 3,
+    "Meteora": 2,
+    "Raydium": 2
    }
   },
   {
    "day": 27,
    "window_hours": 24,
-   "held": 27,
-   "active": 18,
+   "held": 21,
+   "active": 9,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "PumpSwap": 8,
-    "Raydium (CLMM)": 5,
-    "Meteora": 2,
-    "Orca": 2,
-    "Meteora DLMM Pro": 1
+    "PumpSwap": 4,
+    "Raydium (CLMM)": 3,
+    "Raydium": 1,
+    "Meteora": 1
    }
   },
   {
    "day": 28,
    "window_hours": 24,
    "held": 28,
-   "active": 15,
+   "active": 20,
    "active_bonding_curve": 0,
    "capped": false,
    "active_by_dex": {
-    "Raydium (CLMM)": 5,
+    "PumpSwap": 8,
+    "Raydium (CLMM)": 6,
+    "Meteora": 2,
+    "Orca": 2,
+    "Meteora DLMM Pro": 1,
+    "StonkFun": 1
+   }
+  },
+  {
+   "day": 29,
+   "window_hours": 24,
+   "held": 26,
+   "active": 16,
+   "active_bonding_curve": 0,
+   "capped": false,
+   "active_by_dex": {
+    "Raydium (CLMM)": 6,
     "Meteora": 4,
     "Raydium": 2,
     "PumpSwap": 2,
@@ -442,32 +452,19 @@
    }
   },
   {
-   "day": 29,
+   "day": 30,
    "window_hours": 24,
    "held": 19,
-   "active": 12,
-   "active_bonding_curve": 0,
+   "active": 13,
+   "active_bonding_curve": 1,
    "capped": false,
    "active_by_dex": {
     "Raydium (CLMM)": 8,
     "Meteora": 1,
     "PumpSwap": 1,
-    "Orca": 1,
-    "Meteora DLMM Pro": 1
-   }
-  },
-  {
-   "day": 30,
-   "window_hours": 24,
-   "held": 20,
-   "active": 8,
-   "active_bonding_curve": 0,
-   "capped": false,
-   "active_by_dex": {
-    "Raydium (CLMM)": 3,
-    "Meteora": 3,
-    "Raydium": 1,
-    "PumpSwap": 1
+    "Pump.fun": 1,
+    "Meteora DLMM Pro": 1,
+    "Orca": 1
    }
   }
  ]
